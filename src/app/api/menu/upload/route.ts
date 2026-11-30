@@ -1,0 +1,91 @@
+import { NextResponse } from 'next/server';
+import { getAuthenticatedAdmin } from '@/lib/auth';
+import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
+import fs from 'fs';
+import path from 'path';
+
+export async function POST(req: Request) {
+  const admin = getAuthenticatedAdmin(req);
+  if (!admin) {
+    return NextResponse.json(
+      { error: 'Unauthorized: Admin privileges required' },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const formData = await req.formData();
+    const file = formData.get('file') as File | null;
+
+    if (!file) {
+      return NextResponse.json({ error: 'No image file provided' }, { status: 400 });
+    }
+
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const fileExt = file.name.split('.').pop() || 'jpg';
+    const cleanFileName = `cafe7_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+    const contentType = file.type || 'image/jpeg';
+
+    // 1. If Supabase Storage is configured, upload to 'menu-images' bucket
+    if (isSupabaseConfigured && supabaseAdmin) {
+      try {
+        const { error: uploadError } = await supabaseAdmin.storage
+          .from('menu-images')
+          .upload(cleanFileName, buffer, {
+            contentType,
+            upsert: true,
+          });
+
+        if (!uploadError) {
+          const { data } = supabaseAdmin.storage
+            .from('menu-images')
+            .getPublicUrl(cleanFileName);
+
+          if (data && data.publicUrl) {
+            return NextResponse.json({
+              success: true,
+              url: data.publicUrl,
+              filename: cleanFileName,
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Supabase storage upload fallback:', err);
+      }
+    }
+
+    // 2. If running in Vercel serverless without Supabase Storage, return inline Base64 data URL
+    if (process.env.VERCEL) {
+      const base64Data = buffer.toString('base64');
+      const dataUri = `data:${contentType};base64,${base64Data}`;
+      return NextResponse.json({
+        success: true,
+        url: dataUri,
+        filename: cleanFileName,
+        note: 'Saved as optimized data URI. Connect Supabase Storage for cloud CDN delivery.',
+      });
+    }
+
+    // 3. Local filesystem upload
+    const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
+    if (!fs.existsSync(uploadsDir)) {
+      fs.mkdirSync(uploadsDir, { recursive: true });
+    }
+
+    const filePath = path.join(uploadsDir, cleanFileName);
+    fs.writeFileSync(filePath, buffer);
+
+    const publicUrl = `/uploads/${cleanFileName}`;
+    return NextResponse.json({
+      success: true,
+      url: publicUrl,
+      filename: cleanFileName,
+    });
+  } catch (err: any) {
+    console.error('Image upload error:', err);
+    return NextResponse.json(
+      { error: err.message || 'Image upload failed' },
+      { status: 500 }
+    );
+  }
+}
