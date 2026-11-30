@@ -1,0 +1,205 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { ArrowLeft, Plus, Search, Flame } from 'lucide-react';
+import { MenuItem } from '@/types/cafe7';
+import { useCart } from '@/context/CartContext';
+
+interface AsproProductGridProps {
+  categoryTitle: string;
+  products: MenuItem[];
+  onSelectProduct: (product: MenuItem) => void;
+  onBackToCategories: () => void;
+}
+
+export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
+  categoryTitle,
+  products,
+  onSelectProduct,
+  onBackToCategories,
+}) => {
+  const { addToCart, items } = useCart();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [dietary, setDietary] = useState<'all' | 'veg' | 'non-veg'>('all');
+
+  const filtered = products.filter(p => {
+    if (dietary === 'veg' && !p.isVeg) return false;
+    if (dietary === 'non-veg' && p.isVeg) return false;
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      return p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  const handleQuickAdd = (e: React.MouseEvent, product: MenuItem) => {
+    e.stopPropagation();
+    // If product has customization options (add-ons or sizes), open detail view
+    if (product.customizationGroups && product.customizationGroups.length > 0) {
+      onSelectProduct(product);
+    } else {
+      addToCart(product, 1, []);
+    }
+  };
+
+  return (
+    <div className="pb-24 animate-in fade-in duration-300">
+      {/* Aspro Sticky Sub-Header */}
+      <div className="sticky top-12 z-20 bg-white/95 backdrop-blur-xs border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+        <button
+          onClick={onBackToCategories}
+          className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
+          aria-label="Back to categories"
+        >
+          <ArrowLeft className="w-4 h-4" />
+        </button>
+
+        <h2 className="text-sm sm:text-base font-bold font-serif text-[#2F2622] truncate max-w-[240px]">
+          {categoryTitle}
+        </h2>
+
+        <span className="text-[11px] text-stone-500 font-semibold">
+          {filtered.length} {filtered.length === 1 ? 'Item' : 'Items'}
+        </span>
+      </div>
+
+      {/* Search & Dietary Filter */}
+      <div className="p-3 bg-[#FAF8F4] border-b border-[#E8D8C6]/60 space-y-2">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#A97A55]" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            placeholder="Search items..."
+            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-full border border-[#E8D8C6] bg-white focus:outline-none focus:ring-1 focus:ring-[#A97A55] text-[#2F2622]"
+          />
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setDietary('all')}
+            className={`px-3 py-0.5 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+              dietary === 'all'
+                ? 'bg-[#2F2622] text-white'
+                : 'bg-white border border-[#E8D8C6] text-stone-600'
+            }`}
+          >
+            All
+          </button>
+          <button
+            onClick={() => setDietary('veg')}
+            className={`px-3 py-0.5 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 ${
+              dietary === 'veg'
+                ? 'bg-[#009767] text-white'
+                : 'bg-white border border-[#E8D8C6] text-[#009767]'
+            }`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
+            <span>Veg</span>
+          </button>
+          <button
+            onClick={() => setDietary('non-veg')}
+            className={`px-3 py-0.5 rounded-full text-[11px] font-semibold transition cursor-pointer flex items-center gap-1 ${
+              dietary === 'non-veg'
+                ? 'bg-[#E70044] text-white'
+                : 'bg-white border border-[#E8D8C6] text-[#E70044]'
+            }`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
+            <span>Non-Veg</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Aspro 2-Column Product Grid */}
+      <div className="p-3.5 grid grid-cols-2 gap-3">
+        {filtered.map(product => {
+          const qtyInCart = items
+            .filter(i => i.product.id === product.id)
+            .reduce((sum, i) => sum + i.quantity, 0);
+
+          return (
+            <div
+              key={product.id}
+              onClick={() => onSelectProduct(product)}
+              className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between"
+            >
+              <div>
+                {/* Full-bleed Thumbnail */}
+                <div className="relative w-full h-28 bg-[#F4EEE7] overflow-hidden">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 480px) 50vw, 240px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e: any) => {
+                      e.target.src = product.category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
+                    }}
+                  />
+
+                  {/* Veg/Non-Veg Badge */}
+                  <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-xs p-1 rounded-sm shadow-2xs border border-stone-200">
+                    {product.isVeg ? (
+                      <div className="w-3 h-3 rounded-xs border border-[#009767] flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#009767]" />
+                      </div>
+                    ) : (
+                      <div className="w-3 h-3 rounded-xs border border-[#E70044] flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#E70044]" />
+                      </div>
+                    )}
+                  </div>
+
+                  {product.badge && (
+                    <div className="absolute top-2 right-2">
+                      <span className="bg-[#A97A55] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs uppercase">
+                        {product.badge}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Product Name & Description */}
+                <div className="p-2.5">
+                  <h4 className="text-xs sm:text-sm font-bold text-[#2F2622] leading-snug line-clamp-2 group-hover:text-[#A97A55] transition-colors">
+                    {product.name}
+                  </h4>
+                  <p className="mt-1 text-[11px] text-stone-500 line-clamp-2 leading-tight">
+                    {product.description}
+                  </p>
+                </div>
+              </div>
+
+              {/* Card Footer: Price (Left) & Plus Button (Right) */}
+              <div className="px-2.5 pb-2.5 pt-1 flex items-center justify-between border-t border-[#E8D8C6]/50">
+                <span className="text-sm font-bold font-serif text-[#A97A55]">
+                  ₹{product.price}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={e => handleQuickAdd(e, product)}
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-all shadow-2xs cursor-pointer ${
+                    qtyInCart > 0
+                      ? 'bg-[#009767] text-white ring-2 ring-emerald-200'
+                      : 'bg-[#2F2622] text-white hover:bg-[#A97A55]'
+                  }`}
+                  aria-label="Add item"
+                >
+                  {qtyInCart > 0 ? (
+                    <span className="font-bold">{qtyInCart}</span>
+                  ) : (
+                    <Plus className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
