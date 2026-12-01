@@ -86,9 +86,9 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
   };
 
   return (
-    <div className="pb-36 animate-in fade-in duration-300">
+    <div className="pb-36">
       {/* Sticky Sub-Header */}
-      <div className="sticky top-12 z-20 bg-white/95 backdrop-blur-xs border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
         <button
           onClick={onBackToGrid}
           className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
@@ -118,7 +118,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
             }}
           />
 
-          <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs p-1 rounded-md shadow-xs border border-stone-200">
+          <div className="absolute top-3 left-3 bg-white p-1 rounded-md shadow-xs border border-stone-200">
             {product.isVeg ? (
               <div className="w-3.5 h-3.5 rounded-xs border-2 border-[#009767] flex items-center justify-center">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#009767]" />

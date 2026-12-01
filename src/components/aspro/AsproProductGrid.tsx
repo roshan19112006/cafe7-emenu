@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, Plus, Search, Flame } from 'lucide-react';
 import { MenuItem } from '@/types/cafe7';
@@ -29,15 +29,25 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [dietary, setDietary] = useState<'all' | 'veg' | 'non-veg'>('all');
 
-  const filtered = products.filter(p => {
-    if (dietary === 'veg' && !p.isVeg) return false;
-    if (dietary === 'non-veg' && p.isVeg) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      return p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+  const filtered = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return products.filter(p => {
+      if (dietary === 'veg' && !p.isVeg) return false;
+      if (dietary === 'non-veg' && p.isVeg) return false;
+      if (q) {
+        return p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
+      }
+      return true;
+    });
+  }, [products, dietary, searchQuery]);
+
+  const cartQtyMap = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const item of items) {
+      map[item.product.id] = (map[item.product.id] || 0) + item.quantity;
     }
-    return true;
-  });
+    return map;
+  }, [items]);
 
   const handleQuickAdd = (e: React.MouseEvent, product: MenuItem) => {
     e.stopPropagation();
@@ -50,9 +60,9 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
   };
 
   return (
-    <div className="pb-24 animate-in fade-in duration-300">
+    <div className="pb-24">
       {/* Aspro Sticky Sub-Header */}
-      <div className="sticky top-12 z-20 bg-white/95 backdrop-blur-xs border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
         <button
           onClick={onBackToCategories}
           className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
@@ -144,15 +154,13 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
       {/* Aspro 2-Column Product Grid */}
       <div className="p-3.5 grid grid-cols-2 gap-3">
         {filtered.map(product => {
-          const qtyInCart = items
-            .filter(i => i.product.id === product.id)
-            .reduce((sum, i) => sum + i.quantity, 0);
+          const qtyInCart = cartQtyMap[product.id] || 0;
 
           return (
             <div
               key={product.id}
               onClick={() => onSelectProduct(product)}
-              className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between"
+              className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
             >
               <div>
                 {/* Full-bleed Thumbnail */}
@@ -162,14 +170,14 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
                     alt={product.name}
                     fill
                     sizes="(max-width: 480px) 50vw, 240px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover"
                     onError={(e: any) => {
                       e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                     }}
                   />
 
                   {/* Veg/Non-Veg Badge */}
-                  <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-xs p-1 rounded-sm shadow-2xs border border-stone-200">
+                  <div className="absolute top-2 left-2 bg-white p-1 rounded-sm shadow-2xs border border-stone-200">
                     {product.isVeg ? (
                       <div className="w-3 h-3 rounded-xs border border-[#009767] flex items-center justify-center">
                         <div className="w-1.5 h-1.5 rounded-full bg-[#009767]" />

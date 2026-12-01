@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Utensils, Coffee, ChevronRight, X } from 'lucide-react';
+import { Utensils, Coffee, ChevronRight } from 'lucide-react';
 import { MenuCategoryType } from '@/types/cafe7';
 
 interface AsproSelectMenuModalProps {
@@ -19,25 +18,15 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* Dark Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/65 backdrop-blur-xs transition-opacity"
-        />
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Dark Backdrop (no heavy backdrop-blur for zero lag) */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-black/65 transition-opacity duration-150"
+      />
 
-        {/* Aspro Style Modal Dialog */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.93, y: 15 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.93, y: 15 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="relative w-full max-w-[360px] z-10 pt-8"
-        >
+      {/* Aspro Style Modal Dialog */}
+      <div className="relative w-full max-w-[360px] z-10 pt-8 animate-in fade-in zoom-in-95 duration-150">
           {/* 1. Floating Pill Header (Aspro Signature Overlapping Pill) */}
           <div className="absolute top-0 inset-x-0 flex justify-center z-20">
             <div className="bg-white border-2 border-[#A97A55] text-[#2F2622] rounded-full px-8 py-2.5 shadow-xl font-bold font-serif text-sm tracking-wider uppercase flex items-center gap-2">
@@ -103,14 +92,13 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-6 py-1.5 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] text-xs font-semibold transition cursor-pointer"
+                className="px-6 py-1.5 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] text-xs font-semibold transition-colors cursor-pointer"
               >
                 Close
               </button>
             </div>
           </div>
-        </motion.div>
       </div>
-    </AnimatePresence>
+    </div>
   );
 };

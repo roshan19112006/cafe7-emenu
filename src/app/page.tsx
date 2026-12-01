@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import { MenuCategoryType, MenuItem, Order } from '@/types/cafe7';
 import { AsproHeader } from '@/components/aspro/AsproHeader';
@@ -37,6 +37,7 @@ export default function AsproMenuPage() {
   // Menu items from API
   const [products, setProducts] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const lastPayloadRef = useRef<string>('');
 
   useEffect(() => {
     let active = true;
@@ -44,8 +45,12 @@ export default function AsproMenuPage() {
     async function loadMenu() {
       try {
         const res = await fetch(`/api/menu?t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
-        if (active && data.success && data.products) {
+        const raw = await res.text();
+        if (!active || raw === lastPayloadRef.current) return;
+
+        const data = JSON.parse(raw);
+        if (data.success && data.products) {
+          lastPayloadRef.current = raw;
           setProducts(data.products);
           setSelectedProduct(prev =>
             prev ? data.products.find((p: MenuItem) => p.id === prev.id) || prev : null
@@ -81,7 +86,7 @@ export default function AsproMenuPage() {
       if (document.visibilityState === 'visible') {
         loadMenu();
       }
-    }, 4000);
+    }, 15000);
 
     return () => {
       active = false;
@@ -92,20 +97,23 @@ export default function AsproMenuPage() {
     };
   }, []);
 
-  const getCategoryCover = (subCatId: string, fallbackImg: string) => {
-    const customItem = products.find(
-      p =>
-        p.subCategoryId === subCatId &&
-        (p.image?.startsWith('/api/uploads/') ||
-          p.image?.startsWith('/uploads/') ||
-          p.image?.startsWith('data:') ||
-          p.image?.startsWith('http'))
-    );
-    return customItem ? customItem.image : fallbackImg;
-  };
+  const getCategoryCover = useCallback(
+    (subCatId: string, fallbackImg: string) => {
+      const customItem = products.find(
+        p =>
+          p.subCategoryId === subCatId &&
+          (p.image?.startsWith('/api/uploads/') ||
+            p.image?.startsWith('/uploads/') ||
+            p.image?.startsWith('data:') ||
+            p.image?.startsWith('http'))
+      );
+      return customItem ? customItem.image : fallbackImg;
+    },
+    [products]
+  );
 
-  // Category definitions for Aspro Category Grid
-  const savoryCategories: AsproCategoryItem[] = [
+  // Category definitions for Aspro Category Grid (memoized)
+  const savoryCategories: AsproCategoryItem[] = useMemo(() => [
     {
       id: 'chicken-crunch',
       name: 'Chicken Crunch Burgers',
@@ -160,9 +168,9 @@ export default function AsproMenuPage() {
       image: getCategoryCover('combos', '/images/hero_burger.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'combos').length,
     },
-  ];
+  ], [products, getCategoryCover]);
 
-  const beverageCategories: AsproCategoryItem[] = [
+  const beverageCategories: AsproCategoryItem[] = useMemo(() => [
     {
       id: 'hot-coffee',
       name: 'Hot & Cold Coffee',
@@ -199,7 +207,7 @@ export default function AsproMenuPage() {
       image: getCategoryCover('soft-drinks', '/images/items/chilled-beverages.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'soft-drinks').length,
     },
-  ];
+  ], [products, getCategoryCover]);
 
   // Current categories to show
   const currentCategoryList =
@@ -221,30 +229,37 @@ export default function AsproMenuPage() {
     return found ? found.name : 'Menu Items';
   }, [currentCategoryList, selectedSubcategoryId]);
 
+  const scrollTop = () => {
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
   // Handle Menu selection from modal
   const handleSelectMenu = (category: MenuCategoryType) => {
     setActiveCategoryType(category);
     setIsSelectMenuOpen(false);
     setCurrentView('categories');
+    scrollTop();
   };
 
   // Handle Category click from 2-col grid
   const handleSelectCategory = (subcategoryId: string) => {
     setSelectedSubcategoryId(subcategoryId);
     setCurrentView('products');
+    scrollTop();
   };
 
   // Handle Product click
   const handleSelectProduct = (product: MenuItem) => {
     setSelectedProduct(product);
     setCurrentView('product-detail');
+    scrollTop();
   };
 
   return (
     <div className="min-h-screen bg-[#1E1815] text-[#3B312C] flex justify-center relative overflow-x-hidden selection:bg-[#A97A55] selection:text-white">
-      {/* Desktop Ambient Background Image (Aspro Shell Structure) */}
+      {/* Desktop Ambient Background Image (GPU-lightweight without expensive live blur) */}
       <div
-        className="hidden lg:block fixed inset-0 z-0 bg-cover bg-center filter brightness-40 blur-xs"
+        className="hidden lg:block fixed inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
         style={{ backgroundImage: `url('/images/hero_burger.webp')` }}
       />
 

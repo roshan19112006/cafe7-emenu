@@ -31,8 +31,8 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
 
   if (items.length === 0) {
     return (
-      <div className="pb-24 animate-in fade-in duration-300">
-        <div className="sticky top-12 z-20 bg-white/95 backdrop-blur-xs border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <div className="pb-24">
+        <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
           <button
             onClick={onBackToMenu}
             className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
@@ -63,9 +63,9 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
   }
 
   return (
-    <div className="pb-28 animate-in fade-in duration-300">
+    <div className="pb-28">
       {/* Sticky Header */}
-      <div className="sticky top-12 z-20 bg-white/95 backdrop-blur-xs border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
         <button
           onClick={onBackToMenu}
           className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"

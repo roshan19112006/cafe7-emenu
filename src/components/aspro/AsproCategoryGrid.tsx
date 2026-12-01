@@ -26,9 +26,9 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
   onBackToMenuSelect,
 }) => {
   return (
-    <div className="pb-20 animate-in fade-in duration-300">
+    <div className="pb-20">
       {/* Aspro Sticky Sub-Header */}
-      <div className="sticky top-12 z-20 bg-white/95 backdrop-blur-xs border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
+      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
         <button
           onClick={onBackToMenuSelect}
           className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
@@ -67,7 +67,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
           <div
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
-            className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer active:scale-97 flex flex-col justify-between"
+            className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
           >
             {/* Full-bleed Category Image */}
             <div className="relative w-full h-28 bg-[#F4EEE7] overflow-hidden">
@@ -76,7 +76,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
                 alt={cat.name}
                 fill
                 sizes="(max-width: 480px) 50vw, 240px"
-                className="object-cover group-hover:scale-105 transition-transform duration-500"
+                className="object-cover"
                 onError={(e: any) => {
                   e.target.src = categoryType === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                 }}

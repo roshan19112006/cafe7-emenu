@@ -28,11 +28,11 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
       {/* Dark Overlay */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 bg-black/60 transition-opacity duration-150"
       />
 
       {/* Drawer Panel */}
-      <div className="fixed inset-y-0 left-0 max-w-[280px] w-full bg-[#FAF8F4] text-[#3B312C] shadow-2xl flex flex-col justify-between z-10 border-r border-[#E8D8C6] animate-in slide-in-from-left duration-300">
+      <div className="fixed inset-y-0 left-0 max-w-[280px] w-full bg-[#FAF8F4] text-[#3B312C] shadow-2xl flex flex-col justify-between z-10 border-r border-[#E8D8C6]">
         <div>
           {/* Top Brand Block */}
           <div className="p-5 bg-[#2F2622] text-white border-b border-[#A97A55]/30 flex items-center justify-between">
