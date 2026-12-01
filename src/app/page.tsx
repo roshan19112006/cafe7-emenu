@@ -12,7 +12,6 @@ import { AsproProductDetail } from '@/components/aspro/AsproProductDetail';
 import { AsproCartView } from '@/components/aspro/AsproCartView';
 import { AsproCheckoutView } from '@/components/aspro/AsproCheckoutView';
 import { AsproOrderConfirmed } from '@/components/aspro/AsproOrderConfirmed';
-import { useCart } from '@/context/CartContext';
 import { Sparkles, Utensils, Coffee } from 'lucide-react';
 
 type AsproView =
@@ -38,8 +37,6 @@ export default function AsproMenuPage() {
   // Menu items from API
   const [products, setProducts] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const { tableNumber } = useCart();
 
   useEffect(() => {
     async function loadMenu() {
@@ -257,12 +254,6 @@ export default function AsproMenuPage() {
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Digital EMenu Experience</span>
                 </div>
-
-                {tableNumber && (
-                  <div className="p-2 bg-white rounded-xl border border-[#E8D8C6] shadow-2xs text-xs font-bold text-[#2F2622]">
-                    Welcome to {tableNumber}
-                  </div>
-                )}
 
                 <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#2F2622] leading-tight">
                   Freshly Crafted.<br />Served with Care.

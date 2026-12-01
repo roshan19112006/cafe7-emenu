@@ -23,7 +23,6 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
     taxAmount,
     totalAmount,
     totalItemCount,
-    tableNumber,
   } = useCart();
 
   // Group items by category (Savories vs Beverages)
@@ -87,14 +86,6 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
       </div>
 
       <div className="p-4 space-y-5">
-        {/* Table info */}
-        {tableNumber && (
-          <div className="p-2.5 rounded-xl bg-[#F4EEE7] border border-[#E8D8C6] flex items-center justify-between text-xs font-semibold text-[#2F2622]">
-            <span>Ordering for:</span>
-            <span className="font-bold text-[#A97A55]">{tableNumber}</span>
-          </div>
-        )}
-
         {/* Group 1: Savories */}
         {savoryItems.length > 0 && (
           <div>

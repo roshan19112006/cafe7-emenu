@@ -19,7 +19,7 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
   onSelectMenu,
   onOpenCart,
 }) => {
-  const { totalItemCount, tableNumber } = useCart();
+  const { totalItemCount } = useCart();
 
   if (!isOpen) return null;
 
@@ -60,17 +60,6 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
               <X className="w-4 h-4" />
             </button>
           </div>
-
-          {/* Table Info Pill */}
-          {tableNumber && (
-            <div className="mx-4 mt-4 p-2.5 rounded-xl bg-[#F4EEE7] border border-[#E8D8C6] flex items-center gap-2 text-xs text-[#2F2622]">
-              <MapPin className="w-4 h-4 text-[#A97A55]" />
-              <div>
-                <span className="text-[10px] uppercase text-stone-500 font-bold block">Current Location</span>
-                <span className="font-bold text-xs">{tableNumber}</span>
-              </div>
-            </div>
-          )}
 
           {/* Navigation Links (Aspro style) */}
           <div className="mt-4 divide-y divide-[#E8D8C6]/60">

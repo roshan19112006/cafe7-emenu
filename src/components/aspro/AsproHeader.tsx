@@ -16,7 +16,7 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
   isDrawerOpen,
   onOpenCart,
 }) => {
-  const { totalItemCount, tableNumber } = useCart();
+  const { totalItemCount } = useCart();
 
   return (
     <header className="fixed top-0 inset-x-0 z-40 bg-[#2F2622] text-white shadow-md max-w-[480px] mx-auto h-12 flex items-center justify-between px-3.5 border-b border-[#A97A55]/30">
@@ -53,14 +53,8 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
         </div>
       </div>
 
-      {/* Right: Table Badge & Cart Icon */}
-      <div className="flex items-center gap-2">
-        {tableNumber && (
-          <span className="text-[10px] font-bold uppercase tracking-wider bg-[#A97A55]/20 text-[#D2B08A] px-2 py-0.5 rounded-full border border-[#A97A55]/40">
-            {tableNumber}
-          </span>
-        )}
-
+      {/* Right: Cart Icon */}
+      <div className="flex items-center">
         <button
           onClick={onOpenCart}
           className="relative w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition cursor-pointer"
