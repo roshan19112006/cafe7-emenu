@@ -28,7 +28,7 @@ let memoryStore: LocalStore | null = null;
 
 // Initial state generator
 function createInitialStore(): LocalStore {
-  const defaultHash = '$2a$10$K87PqP7a1E4h7gD7oK4.y.Wc7qKxL/47dM7p2tU7O7yF6K0W7z3aO'; // hash of Cafe777
+  const defaultHash = '$2b$10$4BOgOmedsy2U8WwdTqZ5xuqnAzWN8/mAlvXHsE8vVy68i9X7Uw7H2'; // hash of Cafe777
   return {
     admin: {
       username: process.env.ADMIN_USERNAME || 'cafe7',
@@ -121,8 +121,8 @@ function saveStore(store: LocalStore): void {
 // ADMIN AUTH METHODS
 // ==========================================
 export async function verifyAdminCredentials(usernameInput: string, passwordInput: string): Promise<boolean> {
-  const normalizedUser = usernameInput.trim();
-  const envUser = process.env.ADMIN_USERNAME || 'cafe7';
+  const normalizedUser = usernameInput.trim().toLowerCase();
+  const envUser = (process.env.ADMIN_USERNAME || 'cafe7').toLowerCase();
   const envPass = process.env.ADMIN_PASSWORD || 'Cafe777';
 
   // Fast check with env variables if matched directly
@@ -149,7 +149,7 @@ export async function verifyAdminCredentials(usernameInput: string, passwordInpu
 
   // Check local store
   const store = getStore();
-  if (store.admin.username === normalizedUser) {
+  if (store.admin.username.toLowerCase() === normalizedUser) {
     const matches = await comparePassword(passwordInput, store.admin.passwordHash);
     if (matches) return true;
   }
