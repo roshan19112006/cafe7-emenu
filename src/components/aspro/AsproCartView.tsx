@@ -195,7 +195,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
                         fill
                         className="object-cover"
                         onError={(e: any) => {
-                          e.target.src = '/images/items/latte.webp';
+                          e.target.src = '/images/items/spanish-latte.webp';
                         }}
                       />
                     </div>

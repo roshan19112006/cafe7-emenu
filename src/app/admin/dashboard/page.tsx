@@ -168,7 +168,7 @@ export default function AdminDashboardPage() {
       price: category === 'beverages' ? 149 : 249,
       description: '',
       isVeg: category === 'beverages',
-      image: category === 'beverages' ? '/images/items/latte.webp' : '/images/hero_burger.webp',
+      image: category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp',
       badge: '',
       isSpicy: false,
       isAvailable: true,
@@ -604,7 +604,7 @@ export default function AdminDashboardPage() {
                         fill
                         className="object-cover"
                         onError={(e: any) => {
-                          e.target.src = product.category === 'beverages' ? '/images/items/latte.webp' : '/images/hero_burger.webp';
+                          e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                         }}
                       />
                       {/* Veg / Non-Veg badge */}

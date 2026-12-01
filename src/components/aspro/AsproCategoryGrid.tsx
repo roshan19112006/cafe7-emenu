@@ -78,7 +78,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
                 sizes="(max-width: 480px) 50vw, 240px"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 onError={(e: any) => {
-                  e.target.src = categoryType === 'beverages' ? '/images/items/latte.webp' : '/images/hero_burger.webp';
+                  e.target.src = categoryType === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />

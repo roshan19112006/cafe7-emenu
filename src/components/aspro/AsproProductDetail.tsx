@@ -114,7 +114,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
             priority
             className="object-cover"
             onError={(e: any) => {
-              e.target.src = product.category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
+              e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
             }}
           />
 
@@ -293,7 +293,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                     fill
                     className="object-cover"
                     onError={(e: any) => {
-                      e.target.src = sib.category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
+                      e.target.src = sib.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                     }}
                   />
                 </div>

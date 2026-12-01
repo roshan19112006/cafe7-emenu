@@ -164,7 +164,7 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
                     sizes="(max-width: 480px) 50vw, 240px"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e: any) => {
-                      e.target.src = product.category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
+                      e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                     }}
                   />
 
