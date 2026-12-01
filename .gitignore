@@ -26,6 +26,10 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# local runtime data & dynamic uploads
+/data
+/public/uploads
+
 # vercel
 .vercel
 
