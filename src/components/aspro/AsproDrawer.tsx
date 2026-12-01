@@ -37,16 +37,21 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
           {/* Top Brand Block */}
           <div className="p-5 bg-[#2F2622] text-white border-b border-[#A97A55]/30 flex items-center justify-between">
             <div>
-              <div className="relative w-28 h-8 mb-1">
-                <Image
-                  src="/images/cafe7-logo.webp"
-                  alt="Cafe 7"
-                  fill
-                  className="object-contain"
-                  onError={(e: any) => {
-                    e.target.style.display = 'none';
-                  }}
-                />
+              <div className="flex items-center gap-2 mb-1">
+                <div className="relative w-8 h-8 shrink-0">
+                  <Image
+                    src="/images/cafe7-logo.webp"
+                    alt="Cafe 7"
+                    fill
+                    className="object-contain"
+                    onError={(e: any) => {
+                      e.target.style.display = 'none';
+                    }}
+                  />
+                </div>
+                <span className="font-serif font-bold text-xl tracking-wider text-white leading-none">
+                  CAFE <span className="text-[#D2B08A]">7</span>
+                </span>
               </div>
               <p className="text-[10px] text-[#D2B08A] tracking-wider uppercase font-semibold">
                 Premium Digital EMenu

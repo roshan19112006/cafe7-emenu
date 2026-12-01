@@ -37,9 +37,9 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
         )}
       </button>
 
-      {/* Center: Brand Logo */}
+      {/* Center: Brand Logo & Shop Name */}
       <div className="flex items-center gap-2">
-        <div className="relative w-24 h-7">
+        <div className="relative w-8 h-7 shrink-0">
           <Image
             src="/images/cafe7-logo.webp"
             alt="Cafe 7"
@@ -51,6 +51,9 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
             }}
           />
         </div>
+        <span className="font-serif font-bold text-lg tracking-wider text-white leading-none">
+          CAFE <span className="text-[#D2B08A]">7</span>
+        </span>
       </div>
 
       {/* Right: Cart Icon */}

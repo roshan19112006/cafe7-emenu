@@ -47,8 +47,8 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
 
           {/* 2. Card Body */}
           <div className="bg-white rounded-2xl border border-[#E8D8C6] shadow-2xl pt-8 pb-5 px-5">
-            <p className="text-center text-xs text-[#3B312C]/70 mb-4 mt-2">
-              Please choose a menu to start browsing:
+            <p className="text-center text-xs text-[#3B312C]/75 mb-4 mt-2">
+              Welcome to <strong className="text-[#2F2622] font-serif">Cafe 7</strong> — choose a menu to start browsing:
             </p>
 
             {/* ONLY TWO OPTIONS: SAVORIES & BEVERAGES */}
