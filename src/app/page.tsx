@@ -39,76 +39,125 @@ export default function AsproMenuPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
+
     async function loadMenu() {
       try {
-        const res = await fetch('/api/menu');
+        const res = await fetch(`/api/menu?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
-        if (data.success && data.products) {
+        if (active && data.success && data.products) {
           setProducts(data.products);
+          setSelectedProduct(prev =>
+            prev ? data.products.find((p: MenuItem) => p.id === prev.id) || prev : null
+          );
         }
       } catch (err) {
         console.error('Failed to load menu items:', err);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
+
     loadMenu();
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        loadMenu();
+      }
+    };
+
+    window.addEventListener('focus', loadMenu);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== 'undefined') {
+      channel = new BroadcastChannel('cafe7-menu-sync');
+      channel.onmessage = () => {
+        loadMenu();
+      };
+    }
+
+    const pollInterval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        loadMenu();
+      }
+    }, 4000);
+
+    return () => {
+      active = false;
+      window.removeEventListener('focus', loadMenu);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (channel) channel.close();
+      clearInterval(pollInterval);
+    };
   }, []);
+
+  const getCategoryCover = (subCatId: string, fallbackImg: string) => {
+    const customItem = products.find(
+      p =>
+        p.subCategoryId === subCatId &&
+        (p.image?.startsWith('/api/uploads/') ||
+          p.image?.startsWith('/uploads/') ||
+          p.image?.startsWith('data:') ||
+          p.image?.startsWith('http'))
+    );
+    return customItem ? customItem.image : fallbackImg;
+  };
 
   // Category definitions for Aspro Category Grid
   const savoryCategories: AsproCategoryItem[] = [
     {
       id: 'chicken-crunch',
       name: 'Chicken Crunch Burgers',
-      image: '/images/hero_burger.webp',
+      image: getCategoryCover('chicken-crunch', '/images/hero_burger.webp'),
       count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'chicken-crunch').length,
     },
     {
       id: 'grilled-chicken',
       name: 'Gourmet Grilled Burgers',
-      image: '/images/items/signature-grilled-burger.webp',
+      image: getCategoryCover('grilled-chicken', '/images/items/signature-grilled-burger.webp'),
       count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'grilled-chicken').length,
     },
     {
       id: 'veg-burgers',
       name: 'Veg Delight Burgers',
-      image: '/images/items/panner-burger.webp',
+      image: getCategoryCover('veg-burgers', '/images/items/panner-burger.webp'),
       count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'veg-burgers').length,
     },
     {
       id: 'wraps',
       name: 'Wraps & Shawarma',
-      image: '/images/items/persian-shawarma-wrap.webp',
+      image: getCategoryCover('wraps', '/images/items/persian-shawarma-wrap.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'wraps').length,
     },
     {
       id: 'appetizers',
       name: 'Appetizers & Starters',
-      image: '/images/items/chicken-nuggets.webp',
+      image: getCategoryCover('appetizers', '/images/items/paneer-fire-bites.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'appetizers').length,
     },
     {
       id: 'chicken-wings',
       name: 'Crispy Wings',
-      image: '/images/items/volcano-peri-peri-wings.webp',
+      image: getCategoryCover('chicken-wings', '/images/items/volcano-peri-peri-wings.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'chicken-wings').length,
     },
     {
       id: 'chicken-tenders',
       name: 'Chicken Tenders',
-      image: '/images/items/seoul-spice-tender.webp',
+      image: getCategoryCover('chicken-tenders', '/images/items/seoul-spice-tender.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'chicken-tenders').length,
     },
     {
       id: 'fries',
       name: 'Fries & Loaded Fries',
-      image: '/images/items/volcano-spicy-loaded-fries.webp',
+      image: getCategoryCover('fries', '/images/items/volcano-spicy-loaded-fries.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'fries').length,
     },
     {
       id: 'combos',
       name: 'Chef Combos & Meals',
-      image: '/images/hero_burger.webp',
+      image: getCategoryCover('combos', '/images/hero_burger.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'combos').length,
     },
   ];
@@ -116,44 +165,38 @@ export default function AsproMenuPage() {
   const beverageCategories: AsproCategoryItem[] = [
     {
       id: 'hot-coffee',
-      name: 'Hot Coffee',
-      image: '/images/items/cappuccino.webp',
+      name: 'Hot & Cold Coffee',
+      image: getCategoryCover('hot-coffee', '/images/items/cappuccino.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'hot-coffee').length,
-    },
-    {
-      id: 'cold-coffee',
-      name: 'Cold Coffee',
-      image: '/images/items/spanish-velvet-ice-latte.webp',
-      count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'cold-coffee').length,
     },
     {
       id: 'milkshakes',
       name: 'Signature Milkshakes',
-      image: '/images/items/midnight-chocolate-shake.webp',
+      image: getCategoryCover('milkshakes', '/images/items/vanilla-velvet-milkshake.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'milkshakes').length,
     },
     {
       id: 'mojitos',
       name: 'Sparkling Mojitos',
-      image: '/images/items/classic-mint-mojito.webp',
+      image: getCategoryCover('mojitos', '/images/items/classic-mint-mojito.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'mojitos').length,
     },
     {
       id: 'fresh-juices',
       name: 'Fresh Juices & Coolers',
-      image: '/images/items/classic-citrus-lemonade.webp',
+      image: getCategoryCover('fresh-juices', '/images/items/classic-citrus-lemonade.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'fresh-juices').length,
     },
     {
       id: 'iced-tea',
       name: 'Artisan Iced Tea',
-      image: '/images/items/peach-breeze-iced-tea.webp',
+      image: getCategoryCover('iced-tea', '/images/items/peach-breeze-iced-tea.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'iced-tea').length,
     },
     {
       id: 'soft-drinks',
       name: 'Chilled Soft Drinks',
-      image: '/images/items/chilled-beverages.webp',
+      image: getCategoryCover('soft-drinks', '/images/items/chilled-beverages.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'soft-drinks').length,
     },
   ];

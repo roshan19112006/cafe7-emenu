@@ -4,6 +4,8 @@ import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
 import fs from 'fs';
 import path from 'path';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(req: Request) {
   const admin = getAuthenticatedAdmin(req);
   if (!admin) {
@@ -66,8 +68,8 @@ export async function POST(req: Request) {
       });
     }
 
-    // 3. Local filesystem upload
-    const uploadsDir = path.join(process.cwd(), 'public', 'uploads');
+    // 3. Local filesystem upload (stored in data/uploads and served via /api/uploads for live availability)
+    const uploadsDir = path.join(process.cwd(), 'data', 'uploads');
     if (!fs.existsSync(uploadsDir)) {
       fs.mkdirSync(uploadsDir, { recursive: true });
     }
@@ -75,7 +77,7 @@ export async function POST(req: Request) {
     const filePath = path.join(uploadsDir, cleanFileName);
     fs.writeFileSync(filePath, buffer);
 
-    const publicUrl = `/uploads/${cleanFileName}`;
+    const publicUrl = `/api/uploads/${cleanFileName}`;
     return NextResponse.json({
       success: true,
       url: publicUrl,

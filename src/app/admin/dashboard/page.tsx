@@ -100,9 +100,17 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const notifyLiveMenu = () => {
+    if (typeof BroadcastChannel !== 'undefined') {
+      const ch = new BroadcastChannel('cafe7-menu-sync');
+      ch.postMessage({ type: 'menu-updated', at: Date.now() });
+      ch.close();
+    }
+  };
+
   const loadProducts = async () => {
     try {
-      const res = await fetch('/api/menu');
+      const res = await fetch(`/api/menu?t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json();
       if (res.ok && data.success && data.products) {
         setProducts(data.products);
@@ -251,6 +259,7 @@ export default function AdminDashboardPage() {
 
       setIsProductModalOpen(false);
       await loadProducts();
+      notifyLiveMenu();
     } catch (err: any) {
       setModalError(err.message || 'Failed to save product');
     }
@@ -268,6 +277,7 @@ export default function AdminDashboardPage() {
         setProducts(prev =>
           prev.map(p => (p.id === product.id ? { ...p, isAvailable: !p.isAvailable } : p))
         );
+        notifyLiveMenu();
       }
     } catch (err) {
       console.error('Toggle error:', err);
@@ -286,6 +296,7 @@ export default function AdminDashboardPage() {
       });
       if (res.ok) {
         setProducts(prev => prev.filter(p => p.id !== productId));
+        notifyLiveMenu();
       }
     } catch (err) {
       console.error('Delete error:', err);
