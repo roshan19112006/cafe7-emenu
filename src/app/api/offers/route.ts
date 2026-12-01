@@ -1,66 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { put, list } from "@vercel/blob";
+import os from "os";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const CLOUD_DB_URL = "https://api.restful-api.dev/objects/ff808181a09d98f701a19cfb2f361157";
-const DATA_FILE = path.join(process.cwd(), "src", "data", "offers.json");
+const isVercel = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_FILE = isVercel
+  ? path.join(os.tmpdir(), "cafe7_offers.json")
+  : path.join(process.cwd(), "src", "data", "offers.json");
 
-// 1. Vercel Blob Helpers (Active when user connects Blob in Vercel)
-async function getFromBlob(): Promise<any[] | null> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return null;
-  try {
-    const { blobs } = await list({ prefix: "cafe7-offers.json" });
-    if (blobs && blobs.length > 0) {
-      const targetBlob = blobs.find((b) => b.pathname === "cafe7-offers.json") || blobs[0];
-      const res = await fetch(`${targetBlob.url}?t=${Date.now()}`, {
-        cache: "no-store",
-        headers: { "Cache-Control": "no-cache", Pragma: "no-cache" },
-      });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          return data.filter((o: any) => o && o.id !== "offer-1" && o.id !== "offer-2");
-        }
-      }
-    }
-    return [];
-  } catch (err) {
-    console.warn("Vercel Blob read error:", err);
-    return null;
-  }
-}
-
-async function saveToBlob(offers: any[]): Promise<boolean> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return false;
-  try {
-    const clean = offers.filter((o: any) => o && o.id !== "offer-1" && o.id !== "offer-2");
-    await put("cafe7-offers.json", JSON.stringify(clean), {
-      access: "public",
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      contentType: "application/json",
-      cacheControlMaxAge: 0,
-    });
-    return true;
-  } catch (err) {
-    console.error("Vercel Blob save error:", err);
-    return false;
-  }
-}
-
-// 2. Cloud DB Helpers
+// Cloud DB Helpers
 async function getCloudOffers(): Promise<any[]> {
-  // 1. Check Vercel Blob first
-  const blobOffers = await getFromBlob();
-  if (blobOffers && blobOffers.length > 0) {
-    return blobOffers;
-  }
-
-  // 2. Cloud DB fallback (Primary persistent storage)
   try {
     const res = await fetch(`${CLOUD_DB_URL}?t=${Date.now()}`, {
       cache: "no-store",
@@ -72,17 +25,12 @@ async function getCloudOffers(): Promise<any[]> {
       if (Array.isArray(list)) {
         const clean = list.filter((o: any) => o && o.id !== "offer-1" && o.id !== "offer-2");
         if (clean.length > 0) {
-          saveToBlob(clean).catch(() => {});
           return clean;
         }
       }
     }
   } catch (err) {
     console.warn("Could not read from cloud DB, trying local fallback:", err);
-  }
-
-  if (blobOffers !== null) {
-    return blobOffers;
   }
 
   // Local file fallback
@@ -103,9 +51,6 @@ async function getCloudOffers(): Promise<any[]> {
 
 async function saveCloudOffers(offers: any[]): Promise<any[]> {
   const clean = offers.filter((o: any) => o && o.id !== "offer-1" && o.id !== "offer-2");
-
-  // Save to Vercel Blob if available
-  await saveToBlob(clean);
 
   // Always sync to Cloud DB
   try {
