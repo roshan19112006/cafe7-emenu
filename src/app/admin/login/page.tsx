@@ -175,14 +175,6 @@ export default function AdminLoginPage() {
               )}
             </button>
           </form>
-
-          {/* Credentials Info Helper */}
-          <div className="mt-6 pt-4 border-t border-[#E8D8C6] text-center">
-            <p className="text-[11px] text-stone-500">
-              Default credentials: <span className="font-mono font-semibold text-[#2F2622]">cafe7</span> /{' '}
-              <span className="font-mono font-semibold text-[#2F2622]">Cafe777</span>
-            </p>
-          </div>
         </div>
       </div>
 
