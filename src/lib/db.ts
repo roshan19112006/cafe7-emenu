@@ -46,9 +46,9 @@ function createInitialStore(): LocalStore {
         specialInstructions: 'Please make the burger extra crispy',
         items: [
           {
-            productId: 'prod-burger-1',
+            productId: 'prod-savories-1',
             name: 'Classic Big Crunch Burger',
-            category: 'burgers',
+            category: 'savories',
             price: 259,
             quantity: 2,
             selectedOptions: [
@@ -231,7 +231,7 @@ export async function createProduct(productData: Partial<MenuItem>): Promise<Men
   const newProduct: MenuItem = {
     id: `prod-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     name: productData.name || 'New Item',
-    category: productData.category || 'burgers',
+    category: productData.category || 'savories',
     subCategory: productData.subCategory || 'Specials',
     subCategoryId: productData.subCategoryId || 'specials',
     price: Number(productData.price) || 0,

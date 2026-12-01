@@ -26,8 +26,8 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
     tableNumber,
   } = useCart();
 
-  // Group items by category (Burgers vs Beverages)
-  const burgerItems = items.filter(i => i.product.category === 'burgers');
+  // Group items by category (Savories vs Beverages)
+  const savoryItems = items.filter(i => i.product.category !== 'beverages');
   const beverageItems = items.filter(i => i.product.category === 'beverages');
 
   if (items.length === 0) {
@@ -50,7 +50,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
           </div>
           <h3 className="text-base font-bold font-serif text-[#2F2622]">Your Cart is Empty</h3>
           <p className="text-xs text-stone-500 mt-1 max-w-xs mx-auto">
-            Choose from our authentic Burgers and artisan Beverages to place an order.
+            Choose from our authentic Savories and artisan Beverages to place an order.
           </p>
           <button
             onClick={onBackToMenu}
@@ -95,14 +95,14 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
           </div>
         )}
 
-        {/* Group 1: Burgers */}
-        {burgerItems.length > 0 && (
+        {/* Group 1: Savories */}
+        {savoryItems.length > 0 && (
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#A97A55] mb-2 px-1">
-              Burgers
+              Savories
             </h3>
             <div className="space-y-3">
-              {burgerItems.map(item => (
+              {savoryItems.map(item => (
                 <div
                   key={item.cartItemId}
                   className="bg-white rounded-xl border border-[#E8D8C6] p-3 shadow-xs space-y-2.5"

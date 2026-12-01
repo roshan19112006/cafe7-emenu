@@ -36,11 +36,11 @@ import {
 } from 'lucide-react';
 import { MenuItem, MenuCategoryType, Order, OrderStatus } from '@/types/cafe7';
 
-type AdminTab = 'burgers' | 'beverages' | 'orders' | 'qr' | 'settings';
+type AdminTab = 'savories' | 'beverages' | 'orders' | 'qr' | 'settings';
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AdminTab>('burgers');
+  const [activeTab, setActiveTab] = useState<AdminTab>('savories');
   const [products, setProducts] = useState<MenuItem[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
@@ -56,8 +56,8 @@ export default function AdminDashboardPage() {
   const [editingProduct, setEditingProduct] = useState<MenuItem | null>(null);
   const [modalFormData, setModalFormData] = useState({
     name: '',
-    category: 'burgers' as MenuCategoryType,
-    subCategory: 'Chicken Crunch',
+    category: 'savories' as MenuCategoryType,
+    subCategory: 'Chicken Crunch Burgers',
     subCategoryId: 'chicken-crunch',
     price: 250,
     description: '',
@@ -155,12 +155,12 @@ export default function AdminDashboardPage() {
     setModalFormData({
       name: '',
       category,
-      subCategory: category === 'burgers' ? 'Chicken Crunch' : 'Hot Coffee',
-      subCategoryId: category === 'burgers' ? 'chicken-crunch' : 'hot-coffee',
-      price: category === 'burgers' ? 249 : 149,
+      subCategory: category === 'beverages' ? 'Hot & Cold Coffee' : 'Chicken Crunch Burgers',
+      subCategoryId: category === 'beverages' ? 'hot-coffee' : 'chicken-crunch',
+      price: category === 'beverages' ? 149 : 249,
       description: '',
       isVeg: category === 'beverages',
-      image: category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp',
+      image: category === 'beverages' ? '/images/items/latte.webp' : '/images/hero_burger.webp',
       badge: '',
       isSpicy: false,
       isAvailable: true,
@@ -364,9 +364,9 @@ export default function AdminDashboardPage() {
     img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
   };
 
-  // Filtered Products for burger/beverage tabs
+  // Filtered Products for savories/beverage tabs
   const displayedProducts = products.filter(p => {
-    if (activeTab === 'burgers' && p.category !== 'burgers') return false;
+    if (activeTab === 'savories' && p.category === 'beverages') return false;
     if (activeTab === 'beverages' && p.category !== 'beverages') return false;
     if (productSearch.trim()) {
       const q = productSearch.toLowerCase();
@@ -464,19 +464,19 @@ export default function AdminDashboardPage() {
         <div className="max-w-7xl mx-auto flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2">
           <button
             onClick={() => {
-              setActiveTab('burgers');
+              setActiveTab('savories');
               setProductSearch('');
             }}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
-              activeTab === 'burgers'
+              activeTab === 'savories'
                 ? 'bg-[#A97A55] text-white shadow-sm'
                 : 'hover:bg-white/5 text-stone-300'
             }`}
           >
             <Utensils className="w-4 h-4" />
-            <span>Burger Management</span>
+            <span>Savories Management</span>
             <span className="text-[11px] bg-black/30 px-1.5 py-0.2 rounded-full">
-              {products.filter(p => p.category === 'burgers').length}
+              {products.filter(p => p.category !== 'beverages').length}
             </span>
           </button>
 
@@ -544,9 +544,9 @@ export default function AdminDashboardPage() {
       {/* Main Container Content */}
       <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 w-full flex-1">
         {/* ========================================================= */}
-        {/* TAB 1 & 2: BURGER & BEVERAGES MANAGEMENT                  */}
+        {/* TAB 1 & 2: SAVORIES & BEVERAGES MANAGEMENT                */}
         {/* ========================================================= */}
-        {(activeTab === 'burgers' || activeTab === 'beverages') && (
+        {(activeTab === 'savories' || activeTab === 'beverages') && (
           <div className="space-y-6">
             {/* Action Bar */}
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8D8C6] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -556,7 +556,7 @@ export default function AdminDashboardPage() {
                   type="text"
                   value={productSearch}
                   onChange={e => setProductSearch(e.target.value)}
-                  placeholder={`Search ${activeTab === 'burgers' ? 'burgers, patties...' : 'beverages, coffees...'}`}
+                  placeholder={`Search ${activeTab === 'savories' ? 'burgers, wraps, wings, fries...' : 'beverages, coffees...'}`}
                   className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#E8D8C6] focus:outline-none focus:ring-2 focus:ring-[#A97A55] text-[#2F2622]"
                 />
               </div>
@@ -570,7 +570,7 @@ export default function AdminDashboardPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A97A55] hover:bg-[#8E643F] text-white text-xs font-bold shadow-sm transition cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add {activeTab === 'burgers' ? 'Burger' : 'Beverage'}</span>
+                  <span>Add {activeTab === 'savories' ? 'Savory Item' : 'Beverage'}</span>
                 </button>
               </div>
             </div>
@@ -593,7 +593,7 @@ export default function AdminDashboardPage() {
                         fill
                         className="object-cover"
                         onError={(e: any) => {
-                          e.target.src = product.category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
+                          e.target.src = product.category === 'beverages' ? '/images/items/latte.webp' : '/images/hero_burger.webp';
                         }}
                       />
                       {/* Veg / Non-Veg badge */}
@@ -1037,7 +1037,7 @@ export default function AdminDashboardPage() {
           <div className="bg-white rounded-3xl border border-[#E8D8C6] shadow-2xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="p-5 border-b border-[#E8D8C6] flex items-center justify-between bg-[#FAF8F4]">
               <h3 className="text-base font-bold font-serif text-[#2F2622]">
-                {editingProduct ? 'Edit Menu Product' : `Add New ${modalFormData.category === 'burgers' ? 'Burger' : 'Beverage'}`}
+                {editingProduct ? 'Edit Menu Product' : `Add New ${modalFormData.category === 'beverages' ? 'Beverage' : 'Savory Item'}`}
               </h3>
               <button
                 onClick={() => setIsProductModalOpen(false)}

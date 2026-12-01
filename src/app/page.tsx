@@ -26,7 +26,7 @@ type AsproView =
 
 export default function AsproMenuPage() {
   const [currentView, setCurrentView] = useState<AsproView>('landing');
-  const [activeCategoryType, setActiveCategoryType] = useState<MenuCategoryType>('burgers');
+  const [activeCategoryType, setActiveCategoryType] = useState<MenuCategoryType>('savories');
   const [selectedSubcategoryId, setSelectedSubcategoryId] = useState<string>('chicken-crunch');
   const [selectedProduct, setSelectedProduct] = useState<MenuItem | null>(null);
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
@@ -59,24 +59,60 @@ export default function AsproMenuPage() {
   }, []);
 
   // Category definitions for Aspro Category Grid
-  const burgerCategories: AsproCategoryItem[] = [
+  const savoryCategories: AsproCategoryItem[] = [
     {
       id: 'chicken-crunch',
       name: 'Chicken Crunch Burgers',
       image: '/images/hero_burger.webp',
-      count: products.filter(p => p.category === 'burgers' && p.subCategoryId === 'chicken-crunch').length,
+      count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'chicken-crunch').length,
     },
     {
       id: 'grilled-chicken',
       name: 'Gourmet Grilled Burgers',
       image: '/images/items/signature-grilled-burger.webp',
-      count: products.filter(p => p.category === 'burgers' && p.subCategoryId === 'grilled-chicken').length,
+      count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'grilled-chicken').length,
     },
     {
       id: 'veg-burgers',
       name: 'Veg Delight Burgers',
       image: '/images/items/panner-burger.webp',
-      count: products.filter(p => p.category === 'burgers' && p.subCategoryId === 'veg-burgers').length,
+      count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'veg-burgers').length,
+    },
+    {
+      id: 'wraps',
+      name: 'Wraps & Shawarma',
+      image: '/images/items/persian-shawarma-wrap.webp',
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'wraps').length,
+    },
+    {
+      id: 'appetizers',
+      name: 'Appetizers & Starters',
+      image: '/images/items/chicken-nuggets.webp',
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'appetizers').length,
+    },
+    {
+      id: 'chicken-wings',
+      name: 'Crispy Wings',
+      image: '/images/items/volcano-peri-peri-wings.webp',
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'chicken-wings').length,
+    },
+    {
+      id: 'chicken-tenders',
+      name: 'Chicken Tenders',
+      image: '/images/items/seoul-spice-tender.webp',
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'chicken-tenders').length,
+    },
+    {
+      id: 'fries',
+      name: 'Fries & Loaded Fries',
+      image: '/images/items/volcano-spicy-loaded-fries.webp',
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'fries').length,
+    },
+    {
+      id: 'combos',
+      name: 'Chef Combos & Meals',
+      image: '/images/hero_burger.webp',
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'combos').length,
     },
   ];
 
@@ -127,12 +163,15 @@ export default function AsproMenuPage() {
 
   // Current categories to show
   const currentCategoryList =
-    activeCategoryType === 'burgers' ? burgerCategories : beverageCategories;
+    activeCategoryType === 'beverages' ? beverageCategories : savoryCategories;
 
   // Products under the active subcategory
   const currentSubcategoryProducts = useMemo(() => {
     return products.filter(
-      p => p.category === activeCategoryType && p.subCategoryId === selectedSubcategoryId
+      p =>
+        (p.category === activeCategoryType ||
+          (activeCategoryType === 'savories' && p.category === 'burgers')) &&
+        p.subCategoryId === selectedSubcategoryId
     );
   }, [products, activeCategoryType, selectedSubcategoryId]);
 
@@ -260,6 +299,9 @@ export default function AsproMenuPage() {
               products={currentSubcategoryProducts}
               onSelectProduct={handleSelectProduct}
               onBackToCategories={() => setCurrentView('categories')}
+              allCategories={currentCategoryList}
+              activeCategoryId={selectedSubcategoryId}
+              onSwitchCategory={setSelectedSubcategoryId}
             />
           )}
 

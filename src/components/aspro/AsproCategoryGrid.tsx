@@ -38,7 +38,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
         </button>
 
         <h2 className="text-base font-bold font-serif text-[#2F2622] capitalize">
-          {categoryType === 'burgers' ? 'Burgers Menu' : 'Beverages Menu'}
+          {categoryType === 'beverages' ? 'Beverages Menu' : 'Savories Menu'}
         </h2>
 
         <div className="w-8" /> {/* Placeholder balance */}
@@ -52,7 +52,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
               Cafe 7 Artisan Categories
             </span>
             <h3 className="text-lg font-bold font-serif text-white mt-0.5">
-              {categoryType === 'burgers' ? 'Explore Gourmet Burgers' : 'Explore Artisan Beverages'}
+              {categoryType === 'beverages' ? 'Explore Artisan Beverages' : 'Explore Handcrafted Savories'}
             </h3>
             <p className="text-[11px] text-stone-300 mt-1">
               Select a category below to browse items and customize your order.
@@ -78,7 +78,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
                 sizes="(max-width: 480px) 50vw, 240px"
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 onError={(e: any) => {
-                  e.target.src = categoryType === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
+                  e.target.src = categoryType === 'beverages' ? '/images/items/latte.webp' : '/images/hero_burger.webp';
                 }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />

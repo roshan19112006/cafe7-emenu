@@ -11,6 +11,9 @@ interface AsproProductGridProps {
   products: MenuItem[];
   onSelectProduct: (product: MenuItem) => void;
   onBackToCategories: () => void;
+  allCategories?: { id: string; name: string }[];
+  activeCategoryId?: string;
+  onSwitchCategory?: (subcategoryId: string) => void;
 }
 
 export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
@@ -18,6 +21,9 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
   products,
   onSelectProduct,
   onBackToCategories,
+  allCategories,
+  activeCategoryId,
+  onSwitchCategory,
 }) => {
   const { addToCart, items } = useCart();
   const [searchQuery, setSearchQuery] = useState('');
@@ -111,6 +117,28 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
             <span>Non-Veg</span>
           </button>
         </div>
+
+        {/* Aspro Horizontal Category Selector Pills */}
+        {allCategories && allCategories.length > 1 && onSwitchCategory && (
+          <div className="pt-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth pb-0.5">
+            {allCategories.map(cat => {
+              const isActive = activeCategoryId === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => onSwitchCategory(cat.id)}
+                  className={`shrink-0 px-3 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
+                    isActive
+                      ? 'bg-[#A97A55] text-white shadow-xs font-semibold'
+                      : 'bg-white border border-[#E8D8C6] text-[#2F2622] hover:bg-[#F4EEE7]'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Aspro 2-Column Product Grid */}

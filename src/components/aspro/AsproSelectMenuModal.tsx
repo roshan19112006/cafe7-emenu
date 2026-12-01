@@ -51,12 +51,12 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
               Please choose a menu to start browsing:
             </p>
 
-            {/* ONLY TWO OPTIONS: BURGERS & BEVERAGES */}
+            {/* ONLY TWO OPTIONS: SAVORIES & BEVERAGES */}
             <div className="divide-y divide-[#E8D8C6]">
-              {/* Option 1: BURGERS */}
+              {/* Option 1: SAVORIES */}
               <button
                 type="button"
-                onClick={() => onSelect('burgers')}
+                onClick={() => onSelect('savories')}
                 className="w-full py-4 px-3 flex items-center justify-between text-left hover:bg-[#F4EEE7] rounded-xl transition cursor-pointer group"
               >
                 <div className="flex items-center gap-3.5">
@@ -65,10 +65,10 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
                   </div>
                   <div>
                     <h4 className="text-base font-bold font-serif text-[#2F2622] group-hover:text-[#A97A55] transition-colors">
-                      Burgers
+                      Savories
                     </h4>
                     <p className="text-[11px] text-stone-500">
-                      Crunchy, grilled & vegetarian brioche burgers
+                      Burgers, Wraps, Appetizers, Wings, Fries & Combos
                     </p>
                   </div>
                 </div>
