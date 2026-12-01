@@ -35,13 +35,13 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
       <div className="fixed inset-y-0 left-0 max-w-[280px] w-full bg-[#FAF8F4] text-[#3B312C] shadow-2xl flex flex-col justify-between z-10 border-r border-[#E8D8C6]">
         <div>
           {/* Top Brand Block */}
-          <div className="p-5 bg-[#2F2622] text-white border-b border-[#A97A55]/30 flex items-center justify-between">
+          <div className="p-5 bg-[#FBF8F4] text-[#2F2622] border-b border-[#E8D8C6] flex items-center justify-between">
             <div>
-              <div className="flex items-center gap-2 mb-1">
+              <div className="flex items-center gap-2.5 mb-1">
                 <div className="relative w-8 h-8 shrink-0">
                   <Image
                     src="/images/cafe7-logo.webp"
-                    alt="Cafe 7"
+                    alt="Cafe 7 Logo"
                     fill
                     className="object-contain"
                     onError={(e: any) => {
@@ -49,18 +49,18 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
                     }}
                   />
                 </div>
-                <span className="font-serif font-bold text-xl tracking-wider text-white leading-none">
-                  CAFE <span className="text-[#D2B08A]">7</span>
+                <span className="font-serif font-semibold text-lg tracking-[0.2em] text-[#2F2622] leading-none">
+                  CAFE 7
                 </span>
               </div>
-              <p className="text-[10px] text-[#D2B08A] tracking-wider uppercase font-semibold">
+              <p className="text-[10px] text-[#A97A55] tracking-wider uppercase font-semibold">
                 Premium Digital EMenu
               </p>
             </div>
 
             <button
               onClick={onClose}
-              className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+              className="w-7 h-7 rounded-full bg-[#F4EEE7] hover:bg-[#E8D8C6] flex items-center justify-center text-[#2F2622] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

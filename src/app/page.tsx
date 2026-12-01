@@ -298,18 +298,18 @@ export default function AsproMenuPage() {
               </div>
 
               <div className="relative z-10 max-w-xs mx-auto space-y-4">
-                <div className="flex items-center justify-center gap-2.5">
-                  <div className="relative w-12 h-12">
+                <div className="flex items-center justify-center gap-3">
+                  <div className="relative w-11 h-11 shrink-0">
                     <Image
                       src="/images/cafe7-logo.webp"
-                      alt="Cafe 7"
+                      alt="Cafe 7 Logo"
                       fill
                       className="object-contain"
                       priority
                     />
                   </div>
-                  <span className="text-3xl font-bold font-serif tracking-wider text-[#2F2622]">
-                    CAFE <span className="text-[#A97A55]">7</span>
+                  <span className="text-2xl sm:text-3xl font-semibold font-serif tracking-[0.2em] text-[#2F2622]">
+                    CAFE 7
                   </span>
                 </div>
 

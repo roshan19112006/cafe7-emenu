@@ -73,17 +73,22 @@ export default function AdminLoginPage() {
         <div className="bg-[#FAF8F4] text-[#3B312C] rounded-3xl p-6 sm:p-8 shadow-2xl border border-[#E8D8C6]">
           {/* Logo & Heading */}
           <div className="text-center mb-6">
-            <div className="relative w-28 h-12 mx-auto mb-3">
-              <Image
-                src="/images/cafe7-logo.webp"
-                alt="Cafe 7"
-                fill
-                className="object-contain"
-                priority
-                onError={(e: any) => {
-                  e.target.style.display = 'none';
-                }}
-              />
+            <div className="flex items-center justify-center gap-2.5 mb-3">
+              <div className="relative w-9 h-9 shrink-0">
+                <Image
+                  src="/images/cafe7-logo.webp"
+                  alt="Cafe 7 Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                  onError={(e: any) => {
+                    e.target.style.display = 'none';
+                  }}
+                />
+              </div>
+              <span className="text-xl font-semibold tracking-[0.2em] text-[#2F2622] font-serif">
+                CAFE 7
+              </span>
             </div>
             <div className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#A97A55] bg-[#F4EEE7] px-3 py-1 rounded-full mb-1">
               <Lock className="w-3 h-3 text-[#A97A55]" />
