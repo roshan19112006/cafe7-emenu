@@ -71,7 +71,14 @@ export default function AsproMenuPage() {
       }
     };
 
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'cafe7-menu-updated') {
+        loadMenu();
+      }
+    };
+
     window.addEventListener('focus', loadMenu);
+    window.addEventListener('storage', handleStorage);
     document.addEventListener('visibilitychange', handleVisibility);
 
     let channel: BroadcastChannel | null = null;
@@ -86,11 +93,12 @@ export default function AsproMenuPage() {
       if (document.visibilityState === 'visible') {
         loadMenu();
       }
-    }, 15000);
+    }, 10000);
 
     return () => {
       active = false;
       window.removeEventListener('focus', loadMenu);
+      window.removeEventListener('storage', handleStorage);
       document.removeEventListener('visibilitychange', handleVisibility);
       if (channel) channel.close();
       clearInterval(pollInterval);
@@ -99,15 +107,16 @@ export default function AsproMenuPage() {
 
   const getCategoryCover = useCallback(
     (subCatId: string, fallbackImg: string) => {
-      const customItem = products.find(
+      const updatedOrCustomItem = products.find(
         p =>
           p.subCategoryId === subCatId &&
-          (p.image?.startsWith('/api/uploads/') ||
+          (p.updatedAt ||
+            p.image?.startsWith('/api/uploads/') ||
             p.image?.startsWith('/uploads/') ||
             p.image?.startsWith('data:') ||
             p.image?.startsWith('http'))
       );
-      return customItem ? customItem.image : fallbackImg;
+      return updatedOrCustomItem ? updatedOrCustomItem.image : fallbackImg;
     },
     [products]
   );

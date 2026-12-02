@@ -23,8 +23,9 @@ const DATA_DIR = isVercel
 
 const STORE_PATH = path.join(DATA_DIR, 'cafe7_store.json');
 
-// In-memory cache for fast response and warm lambdas
+// In-memory cache for fast response and warm lambdas (tracks file mtime to never serve stale reads)
 let memoryStore: LocalStore | null = null;
+let lastStoreMtimeMs = 0;
 
 // Initial state generator
 function createInitialStore(): LocalStore {
@@ -79,28 +80,32 @@ function createInitialStore(): LocalStore {
 
 // Ensure data folder and file exist with initial seed
 function getStore(): LocalStore {
-  if (memoryStore) {
-    return memoryStore;
-  }
-
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
 
     if (!fs.existsSync(STORE_PATH)) {
+      if (memoryStore) return memoryStore;
       const initialStore = createInitialStore();
       fs.writeFileSync(STORE_PATH, JSON.stringify(initialStore, null, 2), 'utf-8');
+      lastStoreMtimeMs = fs.statSync(STORE_PATH).mtimeMs;
       memoryStore = initialStore;
       return initialStore;
     }
 
+    const stat = fs.statSync(STORE_PATH);
+    if (memoryStore && stat.mtimeMs === lastStoreMtimeMs) {
+      return memoryStore;
+    }
+
     const content = fs.readFileSync(STORE_PATH, 'utf-8');
     memoryStore = JSON.parse(content) as LocalStore;
+    lastStoreMtimeMs = stat.mtimeMs;
     return memoryStore;
   } catch (err) {
     console.warn('Filesystem read note (using in-memory store):', err);
-    memoryStore = createInitialStore();
+    if (!memoryStore) memoryStore = createInitialStore();
     return memoryStore;
   }
 }
@@ -112,6 +117,7 @@ function saveStore(store: LocalStore): void {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
     fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), 'utf-8');
+    lastStoreMtimeMs = fs.statSync(STORE_PATH).mtimeMs;
   } catch (err) {
     console.warn('Filesystem save note (in-memory cached):', err);
   }
@@ -182,33 +188,77 @@ export async function updateAdminPassword(username: string, newPassword: string)
 // ==========================================
 // PRODUCT METHODS
 // ==========================================
+const SUBCATEGORY_LABEL_MAP: Record<string, string> = {
+  'chicken-crunch': 'Chicken Crunch Burgers',
+  'grilled-chicken': 'Gourmet Grilled Burgers',
+  'veg-burgers': 'Veg Delight Burgers',
+  'wraps': 'Wraps & Shawarma',
+  'appetizers': 'Appetizers & Starters',
+  'chicken-wings': 'Crispy Wings',
+  'chicken-tenders': 'Chicken Tenders',
+  'fries': 'Fries & Loaded Fries',
+  'combos': 'Chef Combos & Meals',
+  'hot-coffee': 'Hot & Cold Coffee',
+  'milkshakes': 'Signature Milkshakes',
+  'mojitos': 'Sparkling Mojitos',
+  'fresh-juices': 'Fresh Juices & Coolers',
+  'iced-tea': 'Artisan Iced Tea',
+  'soft-drinks': 'Chilled Soft Drinks',
+};
+
 export async function getProducts(category?: MenuCategoryType): Promise<MenuItem[]> {
   // If Supabase configured, attempt to fetch from Supabase
   if (isSupabaseConfigured && supabase) {
     try {
-      let query = supabase.from('products').select('*');
+      const client = supabaseAdmin || supabase;
+      let query = client.from('products').select('*');
       if (category) {
         query = query.eq('category_id', category);
       }
       const { data, error } = await query;
-      if (!error && data && data.length > 0) {
-        return data.map((row: any) => ({
-          id: row.id,
-          name: row.name,
-          category: row.category_id as MenuCategoryType,
-          subCategory: row.subcategory_id || 'Specials',
-          subCategoryId: row.subcategory_id || 'specials',
-          price: Number(row.price),
-          description: row.description || '',
-          isVeg: Boolean(row.is_veg),
-          image: row.image_url || '/images/hero_burger.webp',
-          badge: row.badge,
-          isSpicy: Boolean(row.is_spicy),
-          isAvailable: Boolean(row.is_available),
-          customizationGroups: row.customization_groups || [],
-          createdAt: row.created_at,
-          updatedAt: row.updated_at,
-        }));
+      if (!error && data) {
+        // Auto-seed Supabase on first run if empty
+        if (data.length === 0 && !category && supabaseAdmin) {
+          try {
+            const rowsToSeed = SEED_PRODUCTS.map(p => ({
+              id: p.id,
+              category_id: p.category,
+              subcategory_id: p.subCategoryId,
+              name: p.name,
+              description: p.description,
+              price: p.price,
+              is_veg: p.isVeg,
+              image_url: p.image,
+              badge: p.badge || null,
+              is_spicy: Boolean(p.isSpicy),
+              is_available: p.isAvailable,
+              customization_groups: p.customizationGroups || [],
+            }));
+            await supabaseAdmin.from('products').upsert(rowsToSeed, { onConflict: 'id' });
+            return SEED_PRODUCTS;
+          } catch (seedErr) {
+            console.warn('Supabase auto-seed skipped:', seedErr);
+          }
+        }
+        if (data.length > 0) {
+          return data.map((row: any) => ({
+            id: row.id,
+            name: row.name,
+            category: row.category_id as MenuCategoryType,
+            subCategory: SUBCATEGORY_LABEL_MAP[row.subcategory_id] || row.subcategory_id || 'Specials',
+            subCategoryId: row.subcategory_id || 'specials',
+            price: Number(row.price),
+            description: row.description || '',
+            isVeg: Boolean(row.is_veg),
+            image: row.image_url || '/images/hero_burger.webp',
+            badge: row.badge || undefined,
+            isSpicy: Boolean(row.is_spicy),
+            isAvailable: Boolean(row.is_available),
+            customizationGroups: row.customization_groups || [],
+            createdAt: row.created_at,
+            updatedAt: row.updated_at,
+          }));
+        }
       }
     } catch (err) {
       console.warn('Supabase getProducts fallback to local store:', err);
@@ -288,18 +338,21 @@ export async function updateProduct(id: string, updates: Partial<MenuItem>): Pro
 
   if (isSupabaseConfigured && supabaseAdmin) {
     try {
-      await supabaseAdmin.from('products').update({
+      await supabaseAdmin.from('products').upsert({
+        id: updated.id,
+        category_id: updated.category,
+        subcategory_id: updated.subCategoryId,
         name: updated.name,
         description: updated.description,
         price: updated.price,
         is_veg: updated.isVeg,
         image_url: updated.image,
-        badge: updated.badge,
+        badge: updated.badge || null,
         is_spicy: updated.isSpicy,
         is_available: updated.isAvailable,
-        customization_groups: updated.customizationGroups,
+        customization_groups: updated.customizationGroups || [],
         updated_at: updated.updatedAt,
-      }).eq('id', id);
+      }, { onConflict: 'id' });
     } catch (err) {
       console.warn('Supabase updateProduct fallback:', err);
     }

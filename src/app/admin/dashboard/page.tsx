@@ -69,6 +69,8 @@ export default function AdminDashboardPage() {
   });
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
+  const [storageMode, setStorageMode] = useState<string>('local-file');
+  const [saveToast, setSaveToast] = useState<string | null>(null);
 
   // QR Code State
   const [qrTableNumber, setQrTableNumber] = useState('Table 1');
@@ -100,11 +102,20 @@ export default function AdminDashboardPage() {
     }
   };
 
-  const notifyLiveMenu = () => {
-    if (typeof BroadcastChannel !== 'undefined') {
-      const ch = new BroadcastChannel('cafe7-menu-sync');
-      ch.postMessage({ type: 'menu-updated', at: Date.now() });
-      ch.close();
+  const notifyLiveMenu = (toastText?: string) => {
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        const ch = new BroadcastChannel('cafe7-menu-sync');
+        ch.postMessage({ type: 'menu-updated', at: Date.now() });
+        ch.close();
+      }
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem('cafe7-menu-updated', String(Date.now()));
+      }
+    } catch {}
+    if (toastText) {
+      setSaveToast(toastText);
+      setTimeout(() => setSaveToast(null), 4000);
     }
   };
 
@@ -114,6 +125,7 @@ export default function AdminDashboardPage() {
       const data = await res.json();
       if (res.ok && data.success && data.products) {
         setProducts(data.products);
+        if (data.storageMode) setStorageMode(data.storageMode);
       }
     } catch (err) {
       console.error('Failed to load products:', err);
@@ -197,6 +209,50 @@ export default function AdminDashboardPage() {
     setIsProductModalOpen(true);
   };
 
+  // Compress large images client-side (keeps payload well below Vercel 4.5MB limit & fast on mobile)
+  const compressImageFile = (file: File): Promise<File | Blob> => {
+    return new Promise(resolve => {
+      const img = new window.Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxDim = 900;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          blob => {
+            if (blob) resolve(blob);
+            else resolve(file);
+          },
+          'image/webp',
+          0.82
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve(file);
+      };
+      img.src = url;
+    });
+  };
+
   // Handle Image Upload
   const handleImageFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -205,10 +261,12 @@ export default function AdminDashboardPage() {
     setIsUploadingImage(true);
     setModalError(null);
 
-    const formData = new FormData();
-    formData.append('file', file);
-
     try {
+      const compressed = await compressImageFile(file);
+      const formData = new FormData();
+      const uploadName = file.name.replace(/\.[^.]+$/, '') + '.webp';
+      formData.append('file', compressed, uploadName);
+
       const res = await fetch('/api/menu/upload', {
         method: 'POST',
         body: formData,
@@ -226,7 +284,7 @@ export default function AdminDashboardPage() {
     }
   };
 
-  // Save Product (Create or Update)
+  // Save Product (Create or Update via /api/menu so Vercel shares same store)
   const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     setModalError(null);
@@ -238,16 +296,14 @@ export default function AdminDashboardPage() {
 
     try {
       if (editingProduct) {
-        // Update
-        const res = await fetch(`/api/menu/${editingProduct.id}`, {
+        const res = await fetch('/api/menu', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(modalFormData),
+          body: JSON.stringify({ id: editingProduct.id, ...modalFormData }),
         });
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.error || 'Failed to update product');
       } else {
-        // Create
         const res = await fetch('/api/menu', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -259,7 +315,7 @@ export default function AdminDashboardPage() {
 
       setIsProductModalOpen(false);
       await loadProducts();
-      notifyLiveMenu();
+      notifyLiveMenu('Saved! Menu updates are now live on the customer menu.');
     } catch (err: any) {
       setModalError(err.message || 'Failed to save product');
     }
@@ -268,16 +324,16 @@ export default function AdminDashboardPage() {
   // Toggle Product Availability
   const handleToggleAvailability = async (product: MenuItem) => {
     try {
-      const res = await fetch(`/api/menu/${product.id}`, {
+      const res = await fetch('/api/menu', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ isAvailable: !product.isAvailable }),
+        body: JSON.stringify({ id: product.id, isAvailable: !product.isAvailable }),
       });
       if (res.ok) {
         setProducts(prev =>
           prev.map(p => (p.id === product.id ? { ...p, isAvailable: !p.isAvailable } : p))
         );
-        notifyLiveMenu();
+        notifyLiveMenu(`"${product.name}" marked ${!product.isAvailable ? 'available' : 'sold out'}.`);
       }
     } catch (err) {
       console.error('Toggle error:', err);
@@ -291,12 +347,12 @@ export default function AdminDashboardPage() {
     }
 
     try {
-      const res = await fetch(`/api/menu/${productId}`, {
+      const res = await fetch(`/api/menu?id=${encodeURIComponent(productId)}`, {
         method: 'DELETE',
       });
       if (res.ok) {
         setProducts(prev => prev.filter(p => p.id !== productId));
-        notifyLiveMenu();
+        notifyLiveMenu(`"${productName}" removed from menu.`);
       }
     } catch (err) {
       console.error('Delete error:', err);
@@ -553,7 +609,22 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Main Container Content */}
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 w-full flex-1">
+      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8 w-full flex-1 space-y-4">
+        {saveToast && (
+          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-xs">
+            <CheckCircle2 className="w-4 h-4 text-[#009767] shrink-0" />
+            <span>{saveToast}</span>
+          </div>
+        )}
+
+        {storageMode === 'vercel-ephemeral' && (
+          <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-start gap-2 shadow-xs">
+            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <span>
+              <strong>Cloud Database Not Connected Yet:</strong> Edits sync within active serverless instances, but to permanently save photos and product changes across all customer devices on Vercel, connect Supabase environment variables (<code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code>, <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code className="font-mono">SUPABASE_SERVICE_ROLE_KEY</code>).
+            </span>
+          </div>
+        )}
         {/* ========================================================= */}
         {/* TAB 1 & 2: SAVORIES & BEVERAGES MANAGEMENT                */}
         {/* ========================================================= */}
@@ -1139,7 +1210,19 @@ export default function AdminDashboardPage() {
                   </label>
                 </div>
                 {isUploadingImage && (
-                  <p className="text-[11px] text-[#A97A55] mt-1">Uploading image...</p>
+                  <p className="text-[11px] text-[#A97A55] mt-1">Compressing & uploading image...</p>
+                )}
+                {modalFormData.image && (
+                  <div className="mt-2 flex items-center gap-3 p-2 rounded-xl bg-[#FAF8F4] border border-[#E8D8C6]">
+                    <div className="relative w-14 h-14 rounded-lg overflow-hidden bg-white border border-stone-200 shrink-0">
+                      <img
+                        src={modalFormData.image}
+                        alt="Preview"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <span className="text-[11px] text-stone-500">Live image preview ready — click Save Changes to publish to customer view.</span>
+                  </div>
                 )}
               </div>
 

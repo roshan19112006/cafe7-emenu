@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { getProducts, createProduct } from '@/lib/db';
+import { getProducts, createProduct, updateProduct, deleteProduct } from '@/lib/db';
 import { getAuthenticatedAdmin } from '@/lib/auth';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { MenuCategoryType } from '@/types/cafe7';
 
 export const dynamic = 'force-dynamic';
@@ -20,9 +21,16 @@ export async function GET(req: Request) {
       products = products.filter(p => p.isAvailable);
     }
 
+    const storageMode = isSupabaseConfigured
+      ? 'supabase'
+      : process.env.VERCEL
+      ? 'vercel-ephemeral'
+      : 'local-file';
+
     return NextResponse.json(
       {
         success: true,
+        storageMode,
         count: products.length,
         products,
       },
@@ -69,6 +77,80 @@ export async function POST(req: Request) {
     console.error('API menu POST error:', err);
     return NextResponse.json(
       { error: 'Failed to create product' },
+      { status: 500 }
+    );
+  }
+}
+
+// Protected PUT: only admin can update products (co-located on /api/menu so Vercel lambdas share store)
+export async function PUT(req: Request) {
+  const admin = getAuthenticatedAdmin(req);
+  if (!admin) {
+    return NextResponse.json(
+      { error: 'Unauthorized: Admin privileges required' },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const body = await req.json();
+    const { id, ...updates } = body;
+    if (!id) {
+      return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
+    }
+
+    const updated = await updateProduct(id, updates);
+    if (!updated) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      success: true,
+      product: updated,
+    });
+  } catch (err: any) {
+    console.error('API menu PUT error:', err);
+    return NextResponse.json(
+      { error: 'Failed to update product' },
+      { status: 500 }
+    );
+  }
+}
+
+// Protected DELETE: only admin can delete products
+export async function DELETE(req: Request) {
+  const admin = getAuthenticatedAdmin(req);
+  if (!admin) {
+    return NextResponse.json(
+      { error: 'Unauthorized: Admin privileges required' },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const { searchParams } = new URL(req.url);
+    let id = searchParams.get('id');
+    if (!id) {
+      try {
+        const body = await req.json();
+        id = body?.id;
+      } catch {}
+    }
+
+    if (!id) {
+      return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
+    }
+
+    const success = await deleteProduct(id);
+    if (!success) {
+      return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, message: 'Product deleted' });
+  } catch (err: any) {
+    console.error('API menu DELETE error:', err);
+    return NextResponse.json(
+      { error: 'Failed to delete product' },
       { status: 500 }
     );
   }

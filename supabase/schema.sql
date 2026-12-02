@@ -121,33 +121,40 @@ CREATE POLICY "Public can view specific order items" ON public.order_items
 -- 9. SEED DEFAULT CATEGORIES
 INSERT INTO public.categories (id, name, slug, display_order)
 VALUES 
-    ('burgers', 'Burgers', 'burgers', 1),
-    ('beverages', 'Beverages', 'beverages', 2)
+    ('savories', 'Savories', 'savories', 1),
+    ('burgers', 'Burgers', 'burgers', 2),
+    ('beverages', 'Beverages', 'beverages', 3)
 ON CONFLICT (id) DO NOTHING;
 
--- Seed Subcategories for Burgers
+-- Seed Subcategories for Savories
 INSERT INTO public.subcategories (id, category_id, name, slug, display_order)
 VALUES 
-    ('chicken-crunch', 'burgers', 'Chicken Crunch Burgers', 'chicken-crunch', 1),
-    ('grilled-chicken', 'burgers', 'Gourmet Grilled Burgers', 'grilled-chicken', 2),
-    ('veg-burgers', 'burgers', 'Veg Delight Burgers', 'veg-burgers', 3)
+    ('chicken-crunch', 'savories', 'Chicken Crunch Burgers', 'chicken-crunch', 1),
+    ('grilled-chicken', 'savories', 'Gourmet Grilled Burgers', 'grilled-chicken', 2),
+    ('veg-burgers', 'savories', 'Veg Delight Burgers', 'veg-burgers', 3),
+    ('wraps', 'savories', 'Wraps & Shawarma', 'wraps', 4),
+    ('appetizers', 'savories', 'Appetizers & Starters', 'appetizers', 5),
+    ('chicken-wings', 'savories', 'Crispy Wings', 'chicken-wings', 6),
+    ('chicken-tenders', 'savories', 'Chicken Tenders', 'chicken-tenders', 7),
+    ('fries', 'savories', 'Fries & Loaded Fries', 'fries', 8),
+    ('combos', 'savories', 'Chef Combos & Meals', 'combos', 9)
 ON CONFLICT (id) DO NOTHING;
 
 -- Seed Subcategories for Beverages
 INSERT INTO public.subcategories (id, category_id, name, slug, display_order)
 VALUES 
-    ('hot-coffee', 'beverages', 'Hot Coffee', 'hot-coffee', 1),
+    ('hot-coffee', 'beverages', 'Hot & Cold Coffee', 'hot-coffee', 1),
     ('cold-coffee', 'beverages', 'Cold Coffee', 'cold-coffee', 2),
-    ('milkshakes', 'beverages', 'Milkshakes', 'milkshakes', 3),
-    ('mojitos', 'beverages', 'Mojitos', 'mojitos', 4),
+    ('milkshakes', 'beverages', 'Signature Milkshakes', 'milkshakes', 3),
+    ('mojitos', 'beverages', 'Sparkling Mojitos', 'mojitos', 4),
     ('fresh-juices', 'beverages', 'Fresh Juices & Coolers', 'fresh-juices', 5),
-    ('iced-tea', 'beverages', 'Iced Tea', 'iced-tea', 6),
-    ('soft-drinks', 'beverages', 'Soft Drinks & Sodas', 'soft-drinks', 7)
+    ('iced-tea', 'beverages', 'Artisan Iced Tea', 'iced-tea', 6),
+    ('soft-drinks', 'beverages', 'Chilled Soft Drinks', 'soft-drinks', 7)
 ON CONFLICT (id) DO NOTHING;
 
--- Default Admin initial user: cafe7 / Cafe777 (bcrypt hash: $2a$10$vPZ50W1h.0jYxKjZlQ6bSuJ0ZkLp6g5t9N6O7W5sP5tU6f8W0Y7Xe)
+-- Default Admin initial user: cafe7
 INSERT INTO public.admin_users (username, password_hash, role)
-VALUES ('cafe7', '$2a$10$K87PqP7a1E4h7gD7oK4.y.Wc7qKxL/47dM7p2tU7O7yF6K0W7z3aO', 'admin')
+VALUES ('cafe7', '$2b$10$8QnR2B.cC1v/htddU7KfuOa6SW/MxRXmd.81TUYIXOjxARhZFknTu', 'admin')
 ON CONFLICT (username) DO NOTHING;
 
 -- Supabase Storage bucket for product images:
