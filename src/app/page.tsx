@@ -256,20 +256,19 @@ export default function AsproMenuPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1E1815] text-[#3B312C] flex justify-center relative overflow-x-hidden selection:bg-[#A97A55] selection:text-white">
-      {/* Desktop Ambient Background Image (GPU-lightweight without expensive live blur) */}
-      <div
-        className="hidden lg:block fixed inset-0 z-0 bg-cover bg-center opacity-25 pointer-events-none"
-        style={{ backgroundImage: `url('/images/hero_burger.webp')` }}
-      />
-
-      {/* Aspro Phone Frame / Digital Kiosk Rail */}
-      <div className="relative z-10 w-full max-w-[480px] min-h-screen bg-[#FAF8F4] shadow-2xl border-x border-[#E8D8C6] flex flex-col justify-between">
-        {/* 1. Fixed Aspro Top Header */}
+    <div className="min-h-screen bg-[#FAF8F4] text-[#3B312C] flex flex-col relative overflow-x-hidden selection:bg-[#A97A55] selection:text-white">
+      {/* Main Responsive Shell (Full-width Phone + Centered Max-Width Desktop) */}
+      <div className="relative z-10 w-full min-h-screen bg-[#FAF8F4] flex flex-col justify-between">
+        {/* 1. Fixed Top Header */}
         <AsproHeader
           onToggleDrawer={() => setIsDrawerOpen(prev => !prev)}
           isDrawerOpen={isDrawerOpen}
-          onOpenCart={() => setCurrentView('cart')}
+          onOpenCart={() => {
+            setCurrentView('cart');
+            scrollTop();
+          }}
+          onQuickSelectMenu={handleSelectMenu}
+          activeCategoryType={activeCategoryType}
         />
 
         {/* 2. Slide-out Navigation Drawer */}

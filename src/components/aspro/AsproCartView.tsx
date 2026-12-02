@@ -32,15 +32,17 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
   if (items.length === 0) {
     return (
       <div className="pb-24">
-        <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
-          <button
-            onClick={onBackToMenu}
-            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <h2 className="text-sm font-bold font-serif text-[#2F2622]">Your Cart</h2>
-          <div className="w-8" />
+        <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+          <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
+            <button
+              onClick={onBackToMenu}
+              className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </button>
+            <h2 className="text-sm sm:text-base font-bold font-serif text-[#2F2622]">Your Cart</h2>
+            <div className="w-8" />
+          </div>
         </div>
 
         <div className="p-8 text-center my-12">
@@ -65,27 +67,30 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
   return (
     <div className="pb-28">
       {/* Sticky Header */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] px-4 py-2.5 flex items-center justify-between shadow-2xs">
-        <button
-          onClick={onBackToMenu}
-          className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </button>
+      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+        <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
+          <button
+            onClick={onBackToMenu}
+            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
 
-        <h2 className="text-sm font-bold font-serif text-[#2F2622]">
-          Your Cart ({totalItemCount})
-        </h2>
+          <h2 className="text-sm sm:text-base font-bold font-serif text-[#2F2622]">
+            Your Cart ({totalItemCount})
+          </h2>
 
-        <button
-          onClick={clearCart}
-          className="text-xs text-stone-400 hover:text-rose-600 transition"
-        >
-          Clear
-        </button>
+          <button
+            onClick={clearCart}
+            className="text-xs text-stone-400 hover:text-rose-600 transition-colors cursor-pointer"
+          >
+            Clear
+          </button>
+        </div>
       </div>
 
-      <div className="p-4 space-y-5">
+      <div className="max-w-5xl mx-auto p-4 sm:p-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start space-y-5 lg:space-y-0">
+        <div className="lg:col-span-7 space-y-5">
         {/* Group 1: Savories */}
         {savoryItems.length > 0 && (
           <div>
@@ -263,43 +268,48 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
           </div>
         )}
 
-        {/* Aspro Centered Total Box */}
-        <div className="bg-white rounded-xl border border-[#E8D8C6] p-4 text-center shadow-xs space-y-1">
-          <div className="flex justify-between text-xs text-stone-500">
-            <span>Subtotal</span>
-            <span>₹{subtotal.toFixed(2)}</span>
-          </div>
-          <div className="flex justify-between text-xs text-stone-500">
-            <span>Taxes & GST (5%)</span>
-            <span>₹{taxAmount.toFixed(2)}</span>
-          </div>
-          <div className="pt-2 border-t border-[#E8D8C6] flex justify-between items-baseline font-bold text-[#2F2622]">
-            <span className="text-sm">Total</span>
-            <span className="text-xl font-serif text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
-          </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="space-y-2 pt-1">
-          <button
-            type="button"
-            onClick={onProceedToCheckout}
-            className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2F2622] to-[#443833] hover:from-[#A97A55] hover:to-[#8E643F] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-between cursor-pointer"
-          >
-            <span>Proceed to Checkout</span>
-            <span className="flex items-center gap-1 font-serif text-[#D2B08A]">
-              ₹{totalAmount.toFixed(2)}
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </span>
-          </button>
+        {/* Right Column Summary & Checkout (Sticky on Desktop) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+          {/* Aspro Centered Total Box */}
+          <div className="bg-white rounded-xl border border-[#E8D8C6] p-4 sm:p-5 text-center shadow-xs space-y-1.5">
+            <div className="flex justify-between text-xs sm:text-sm text-stone-500">
+              <span>Subtotal</span>
+              <span>₹{subtotal.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between text-xs sm:text-sm text-stone-500">
+              <span>Taxes & GST (5%)</span>
+              <span>₹{taxAmount.toFixed(2)}</span>
+            </div>
+            <div className="pt-2 border-t border-[#E8D8C6] flex justify-between items-baseline font-bold text-[#2F2622]">
+              <span className="text-sm">Total</span>
+              <span className="text-xl font-serif text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
+            </div>
+          </div>
 
-          <button
-            type="button"
-            onClick={onBackToMenu}
-            className="w-full py-2.5 rounded-full border border-stone-300 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer"
-          >
-            Add More Items
-          </button>
+          {/* Action Buttons */}
+          <div className="space-y-2 pt-1">
+            <button
+              type="button"
+              onClick={onProceedToCheckout}
+              className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2F2622] to-[#443833] hover:from-[#A97A55] hover:to-[#8E643F] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-between cursor-pointer"
+            >
+              <span>Proceed to Checkout</span>
+              <span className="flex items-center gap-1 font-serif text-[#D2B08A]">
+                ₹{totalAmount.toFixed(2)}
+                <ArrowRight className="w-4 h-4 ml-1" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onBackToMenu}
+              className="w-full py-2.5 rounded-full border border-stone-300 text-xs font-semibold text-stone-600 hover:bg-stone-100 transition cursor-pointer"
+            >
+              Add More Items
+            </button>
+          </div>
         </div>
       </div>
     </div>
