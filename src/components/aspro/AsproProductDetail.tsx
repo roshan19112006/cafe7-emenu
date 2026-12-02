@@ -86,7 +86,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
   };
 
   return (
-    <div className="pb-36">
+    <div className="pb-36 md:pb-10">
       {/* Sticky Sub-Header */}
       <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
         <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
@@ -274,12 +274,13 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
         </div>
       </div>
 
-      {/* Aspro Signature Bottom Sibling Carousel */}
-      <div className="fixed bottom-0 inset-x-0 z-30 bg-[#2F2622] text-white border-t border-[#A97A55]/30">
-        <div className="max-w-5xl mx-auto p-2 sm:px-6">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#D2B08A] px-2 block mb-1">
-            More from this category:
-          </span>
+      {/* Aspro Signature Bottom Sibling Carousel (Fixed on mobile, clean inline section on desktop) */}
+      <div className="fixed bottom-0 inset-x-0 z-30 md:static md:z-auto md:max-w-5xl md:mx-auto md:px-6 md:mt-4">
+        <div className="bg-[#2F2622] text-white border-t border-[#A97A55]/30 md:rounded-2xl md:border p-2 sm:p-3">
+          <div className="max-w-5xl mx-auto">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#D2B08A] px-2 block mb-1">
+              More from this category:
+            </span>
         <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
           {siblingProducts.map(sib => {
             const isCurrent = sib.id === product.id;
@@ -313,6 +314,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
               </button>
             );
           })}
+            </div>
           </div>
         </div>
       </div>

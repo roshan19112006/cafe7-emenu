@@ -256,7 +256,7 @@ export default function AsproMenuPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#3B312C] flex flex-col relative overflow-x-hidden selection:bg-[#A97A55] selection:text-white">
+    <div className="min-h-screen bg-[#FAF8F4] text-[#3B312C] flex flex-col relative overflow-x-clip selection:bg-[#A97A55] selection:text-white">
       {/* Main Responsive Shell (Full-width Phone + Centered Max-Width Desktop) */}
       <div className="relative z-10 w-full min-h-screen bg-[#FAF8F4] flex flex-col justify-between">
         {/* 1. Fixed Top Header */}
