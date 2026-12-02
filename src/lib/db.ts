@@ -211,7 +211,7 @@ export async function getProducts(category?: MenuCategoryType): Promise<MenuItem
   if (isSupabaseConfigured && supabase) {
     try {
       const client = supabaseAdmin || supabase;
-      let query = client.from('products').select('*');
+      let query = client.from('products').select('*').order('id', { ascending: true });
       if (category) {
         query = query.eq('category_id', category);
       }

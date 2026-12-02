@@ -28,15 +28,26 @@ export async function POST(req: Request) {
     const cleanFileName = `cafe7_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
     const contentType = file.type || 'image/jpeg';
 
-    // 1. If Supabase Storage is configured, upload to 'menu-images' bucket
+    // 1. If Supabase Storage is configured, upload to 'menu-images' bucket (auto-creating bucket if missing)
     if (isSupabaseConfigured && supabaseAdmin) {
       try {
-        const { error: uploadError } = await supabaseAdmin.storage
+        let { error: uploadError } = await supabaseAdmin.storage
           .from('menu-images')
           .upload(cleanFileName, buffer, {
             contentType,
             upsert: true,
           });
+
+        if (uploadError) {
+          await supabaseAdmin.storage.createBucket('menu-images', { public: true }).catch(() => {});
+          const retry = await supabaseAdmin.storage
+            .from('menu-images')
+            .upload(cleanFileName, buffer, {
+              contentType,
+              upsert: true,
+            });
+          uploadError = retry.error;
+        }
 
         if (!uploadError) {
           const { data } = supabaseAdmin.storage
