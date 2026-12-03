@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getProducts, createProduct, updateProduct, deleteProduct, getLastSupabaseReadError } from '@/lib/db';
 import { getAuthenticatedAdmin } from '@/lib/auth';
-import { isSupabaseConfigured, hasSupabaseServiceRole, getSupabaseDiagnostics } from '@/lib/supabase';
+import { isSupabaseConfigured, hasSupabaseServiceRole, getSupabaseDiagnostics, sanitizeSupabaseError } from '@/lib/supabase';
 import { MenuCategoryType } from '@/types/cafe7';
 
 export const dynamic = 'force-dynamic';
@@ -79,9 +79,9 @@ export async function POST(req: Request) {
       product: newProduct,
     }, { status: 201 });
   } catch (err: any) {
-    console.error('API menu POST error:', err);
+    console.error('API menu POST error:', sanitizeSupabaseError(err?.message));
     return NextResponse.json(
-      { error: err?.message || 'Failed to create product' },
+      { error: sanitizeSupabaseError(err?.message) || 'Failed to create product' },
       { status: 500 }
     );
   }
@@ -114,9 +114,9 @@ export async function PUT(req: Request) {
       product: updated,
     });
   } catch (err: any) {
-    console.error('API menu PUT error:', err);
+    console.error('API menu PUT error:', sanitizeSupabaseError(err?.message));
     return NextResponse.json(
-      { error: err?.message || 'Failed to update product' },
+      { error: sanitizeSupabaseError(err?.message) || 'Failed to update product' },
       { status: 500 }
     );
   }
@@ -153,9 +153,9 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ success: true, message: 'Product deleted' });
   } catch (err: any) {
-    console.error('API menu DELETE error:', err);
+    console.error('API menu DELETE error:', sanitizeSupabaseError(err?.message));
     return NextResponse.json(
-      { error: err?.message || 'Failed to delete product' },
+      { error: sanitizeSupabaseError(err?.message) || 'Failed to delete product' },
       { status: 500 }
     );
   }

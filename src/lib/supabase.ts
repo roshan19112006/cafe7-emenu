@@ -1,7 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
 
 const cleanEnv = (val?: string) =>
-  val?.trim().replace(/^["'`]+|["'`]+$/g, '').trim() || undefined;
+  val?.replace(/[\s"'`]+/g, '').trim() || undefined;
+
+export const sanitizeSupabaseError = (msg?: string) =>
+  (msg || 'Unexpected database error').replace(/sb_secret_[A-Za-z0-9_\-\s]+|eyJ[A-Za-z0-9_\-.]+/g, '[redacted-key]');
 
 const supabaseUrl = cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL);
 const supabaseAnonKey = cleanEnv(

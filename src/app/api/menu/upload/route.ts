@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAuthenticatedAdmin } from '@/lib/auth';
-import { supabaseAdmin, isSupabaseConfigured, hasSupabaseServiceRole } from '@/lib/supabase';
+import { supabaseAdmin, isSupabaseConfigured, hasSupabaseServiceRole, sanitizeSupabaseError } from '@/lib/supabase';
 import fs from 'fs';
 import path from 'path';
 
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
 
       if (uploadError) {
         return NextResponse.json(
-          { error: `Supabase Storage upload failed: ${uploadError.message}` },
+          { error: `Supabase Storage upload failed: ${sanitizeSupabaseError(uploadError.message)}` },
           { status: 500 }
         );
       }
