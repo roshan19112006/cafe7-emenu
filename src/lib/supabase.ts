@@ -1,8 +1,41 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = (process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL)?.trim();
-const supabaseAnonKey = (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY)?.trim();
-const supabaseServiceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY)?.trim();
+const cleanEnv = (val?: string) =>
+  val?.trim().replace(/^["'`]+|["'`]+$/g, '').trim() || undefined;
+
+const supabaseUrl = cleanEnv(process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL);
+const supabaseAnonKey = cleanEnv(
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY
+);
+const supabaseServiceKey = cleanEnv(
+  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY
+);
+
+const classifyKey = (key?: string) => {
+  if (!key) return 'missing';
+  if (key.startsWith('eyJ')) return `jwt(${key.length})`;
+  if (key.startsWith('sb_publishable_')) return `sb_publishable(${key.length})`;
+  if (key.startsWith('sb_secret_')) return `sb_secret(${key.length})`;
+  return `other(${key.length})`;
+};
+
+export const getSupabaseDiagnostics = () => {
+  let urlHost = 'missing';
+  if (supabaseUrl) {
+    try {
+      urlHost = new URL(supabaseUrl).host;
+    } catch {
+      urlHost = 'invalid-url';
+    }
+  }
+  return {
+    urlHost,
+    anonKey: classifyKey(supabaseAnonKey),
+    serviceKey: classifyKey(supabaseServiceKey),
+  };
+};
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && (supabaseServiceKey || supabaseAnonKey));
 export const hasSupabaseServiceRole = Boolean(supabaseUrl && supabaseServiceKey);

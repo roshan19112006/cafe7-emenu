@@ -206,6 +206,11 @@ const SUBCATEGORY_LABEL_MAP: Record<string, string> = {
   'soft-drinks': 'Chilled Soft Drinks',
 };
 
+let lastSupabaseReadError: string | null = null;
+export function getLastSupabaseReadError(): string | null {
+  return lastSupabaseReadError;
+}
+
 export async function getProducts(category?: MenuCategoryType): Promise<MenuItem[]> {
   // If Supabase configured, attempt to fetch from Supabase
   if (isSupabaseConfigured && supabase) {
@@ -226,7 +231,10 @@ export async function getProducts(category?: MenuCategoryType): Promise<MenuItem
         error = retry.error;
       }
       if (error) {
+        lastSupabaseReadError = error.message;
         console.error('Supabase getProducts error:', error.message);
+      } else {
+        lastSupabaseReadError = null;
       }
       if (!error && data) {
         // Auto-seed Supabase on first run if empty
@@ -272,7 +280,8 @@ export async function getProducts(category?: MenuCategoryType): Promise<MenuItem
           }));
         }
       }
-    } catch (err) {
+    } catch (err: any) {
+      lastSupabaseReadError = err?.message || String(err);
       console.warn('Supabase getProducts fallback to local store:', err);
     }
   }

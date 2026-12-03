@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
-import { getProducts, createProduct, updateProduct, deleteProduct } from '@/lib/db';
+import { getProducts, createProduct, updateProduct, deleteProduct, getLastSupabaseReadError } from '@/lib/db';
 import { getAuthenticatedAdmin } from '@/lib/auth';
-import { isSupabaseConfigured, hasSupabaseServiceRole } from '@/lib/supabase';
+import { isSupabaseConfigured, hasSupabaseServiceRole, getSupabaseDiagnostics } from '@/lib/supabase';
 import { MenuCategoryType } from '@/types/cafe7';
 
 export const dynamic = 'force-dynamic';
@@ -32,6 +32,10 @@ export async function GET(req: Request) {
         success: true,
         storageMode,
         serviceRoleConfigured: hasSupabaseServiceRole,
+        supabaseDiagnostics: {
+          ...getSupabaseDiagnostics(),
+          lastReadError: getLastSupabaseReadError(),
+        },
         count: products.length,
         products,
       },
