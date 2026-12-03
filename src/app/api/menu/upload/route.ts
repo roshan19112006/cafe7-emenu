@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAuthenticatedAdmin } from '@/lib/auth';
-import { supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
+import { supabaseAdmin, isSupabaseConfigured, hasSupabaseServiceRole } from '@/lib/supabase';
 import fs from 'fs';
 import path from 'path';
 
@@ -28,42 +28,49 @@ export async function POST(req: Request) {
     const cleanFileName = `cafe7_${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
     const contentType = file.type || 'image/jpeg';
 
-    // 1. If Supabase Storage is configured, upload to 'menu-images' bucket (auto-creating bucket if missing)
-    if (isSupabaseConfigured && supabaseAdmin) {
-      try {
-        let { error: uploadError } = await supabaseAdmin.storage
+    // 1. If Supabase is configured, upload to 'menu-images' bucket (requires SUPABASE_SERVICE_ROLE_KEY)
+    if (isSupabaseConfigured) {
+      if (!hasSupabaseServiceRole || !supabaseAdmin) {
+        return NextResponse.json(
+          { error: 'Supabase Storage blocked: SUPABASE_SERVICE_ROLE_KEY environment variable is missing.' },
+          { status: 500 }
+        );
+      }
+      let { error: uploadError } = await supabaseAdmin.storage
+        .from('menu-images')
+        .upload(cleanFileName, buffer, {
+          contentType,
+          upsert: true,
+        });
+
+      if (uploadError) {
+        await supabaseAdmin.storage.createBucket('menu-images', { public: true }).catch(() => {});
+        const retry = await supabaseAdmin.storage
           .from('menu-images')
           .upload(cleanFileName, buffer, {
             contentType,
             upsert: true,
           });
+        uploadError = retry.error;
+      }
 
-        if (uploadError) {
-          await supabaseAdmin.storage.createBucket('menu-images', { public: true }).catch(() => {});
-          const retry = await supabaseAdmin.storage
-            .from('menu-images')
-            .upload(cleanFileName, buffer, {
-              contentType,
-              upsert: true,
-            });
-          uploadError = retry.error;
-        }
+      if (uploadError) {
+        return NextResponse.json(
+          { error: `Supabase Storage upload failed: ${uploadError.message}` },
+          { status: 500 }
+        );
+      }
 
-        if (!uploadError) {
-          const { data } = supabaseAdmin.storage
-            .from('menu-images')
-            .getPublicUrl(cleanFileName);
+      const { data } = supabaseAdmin.storage
+        .from('menu-images')
+        .getPublicUrl(cleanFileName);
 
-          if (data && data.publicUrl) {
-            return NextResponse.json({
-              success: true,
-              url: data.publicUrl,
-              filename: cleanFileName,
-            });
-          }
-        }
-      } catch (err) {
-        console.warn('Supabase storage upload fallback:', err);
+      if (data && data.publicUrl) {
+        return NextResponse.json({
+          success: true,
+          url: data.publicUrl,
+          filename: cleanFileName,
+        });
       }
     }
 

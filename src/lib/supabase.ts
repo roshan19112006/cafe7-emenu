@@ -5,6 +5,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && (supabaseServiceKey || supabaseAnonKey));
+export const hasSupabaseServiceRole = Boolean(supabaseUrl && supabaseServiceKey);
 
 // Public client for client-side reads
 export const supabase = isSupabaseConfigured

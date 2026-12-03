@@ -3,7 +3,7 @@ import path from 'path';
 import os from 'os';
 import { MenuItem, MenuCategoryType, Order, OrderStatus } from '@/types/cafe7';
 import { SEED_PRODUCTS } from '@/lib/seedData';
-import { supabase, supabaseAdmin, isSupabaseConfigured } from '@/lib/supabase';
+import { supabase, supabaseAdmin, isSupabaseConfigured, hasSupabaseServiceRole } from '@/lib/supabase';
 import { hashPassword, comparePassword } from '@/lib/auth';
 
 interface LocalStore {
@@ -296,24 +296,26 @@ export async function createProduct(productData: Partial<MenuItem>): Promise<Men
     updatedAt: new Date().toISOString(),
   };
 
-  if (isSupabaseConfigured && supabaseAdmin) {
-    try {
-      await supabaseAdmin.from('products').insert({
-        id: newProduct.id,
-        category_id: newProduct.category,
-        subcategory_id: newProduct.subCategoryId,
-        name: newProduct.name,
-        description: newProduct.description,
-        price: newProduct.price,
-        is_veg: newProduct.isVeg,
-        image_url: newProduct.image,
-        badge: newProduct.badge,
-        is_spicy: newProduct.isSpicy,
-        is_available: newProduct.isAvailable,
-        customization_groups: newProduct.customizationGroups,
-      });
-    } catch (err) {
-      console.warn('Supabase createProduct fallback to local store:', err);
+  if (isSupabaseConfigured) {
+    if (!hasSupabaseServiceRole || !supabaseAdmin) {
+      throw new Error('Supabase write blocked: SUPABASE_SERVICE_ROLE_KEY environment variable is missing.');
+    }
+    const { error } = await supabaseAdmin.from('products').insert({
+      id: newProduct.id,
+      category_id: newProduct.category,
+      subcategory_id: newProduct.subCategoryId,
+      name: newProduct.name,
+      description: newProduct.description,
+      price: newProduct.price,
+      is_veg: newProduct.isVeg,
+      image_url: newProduct.image,
+      badge: newProduct.badge,
+      is_spicy: newProduct.isSpicy,
+      is_available: newProduct.isAvailable,
+      customization_groups: newProduct.customizationGroups,
+    });
+    if (error) {
+      throw new Error(`Supabase createProduct failed: ${error.message}`);
     }
   }
 
@@ -326,37 +328,47 @@ export async function createProduct(productData: Partial<MenuItem>): Promise<Men
 export async function updateProduct(id: string, updates: Partial<MenuItem>): Promise<MenuItem | null> {
   const store = getStore();
   const index = store.products.findIndex(p => p.id === id);
-  if (index === -1) return null;
+  const existing = index !== -1
+    ? store.products[index]
+    : (isSupabaseConfigured ? await getProductById(id) : null);
+  if (!existing) return null;
 
   const updated: MenuItem = {
-    ...store.products[index],
+    ...existing,
     ...updates,
     updatedAt: new Date().toISOString(),
   };
-  store.products[index] = updated;
-  saveStore(store);
 
-  if (isSupabaseConfigured && supabaseAdmin) {
-    try {
-      await supabaseAdmin.from('products').upsert({
-        id: updated.id,
-        category_id: updated.category,
-        subcategory_id: updated.subCategoryId,
-        name: updated.name,
-        description: updated.description,
-        price: updated.price,
-        is_veg: updated.isVeg,
-        image_url: updated.image,
-        badge: updated.badge || null,
-        is_spicy: updated.isSpicy,
-        is_available: updated.isAvailable,
-        customization_groups: updated.customizationGroups || [],
-        updated_at: updated.updatedAt,
-      }, { onConflict: 'id' });
-    } catch (err) {
-      console.warn('Supabase updateProduct fallback:', err);
+  if (isSupabaseConfigured) {
+    if (!hasSupabaseServiceRole || !supabaseAdmin) {
+      throw new Error('Supabase write blocked: SUPABASE_SERVICE_ROLE_KEY environment variable is missing.');
+    }
+    const { error } = await supabaseAdmin.from('products').upsert({
+      id: updated.id,
+      category_id: updated.category,
+      subcategory_id: updated.subCategoryId,
+      name: updated.name,
+      description: updated.description,
+      price: updated.price,
+      is_veg: updated.isVeg,
+      image_url: updated.image,
+      badge: updated.badge || null,
+      is_spicy: updated.isSpicy,
+      is_available: updated.isAvailable,
+      customization_groups: updated.customizationGroups || [],
+      updated_at: updated.updatedAt,
+    }, { onConflict: 'id' });
+    if (error) {
+      throw new Error(`Supabase updateProduct failed: ${error.message}`);
     }
   }
+
+  if (index !== -1) {
+    store.products[index] = updated;
+  } else {
+    store.products.unshift(updated);
+  }
+  saveStore(store);
 
   return updated;
 }
@@ -364,18 +376,24 @@ export async function updateProduct(id: string, updates: Partial<MenuItem>): Pro
 export async function deleteProduct(id: string): Promise<boolean> {
   const store = getStore();
   const initialLen = store.products.length;
-  store.products = store.products.filter(p => p.id !== id);
-  saveStore(store);
+  const existedInStore = store.products.some(p => p.id === id);
+  const existed = existedInStore || (isSupabaseConfigured ? Boolean(await getProductById(id)) : false);
+  if (!existed) return false;
 
-  if (isSupabaseConfigured && supabaseAdmin) {
-    try {
-      await supabaseAdmin.from('products').delete().eq('id', id);
-    } catch (err) {
-      console.warn('Supabase deleteProduct fallback:', err);
+  if (isSupabaseConfigured) {
+    if (!hasSupabaseServiceRole || !supabaseAdmin) {
+      throw new Error('Supabase delete blocked: SUPABASE_SERVICE_ROLE_KEY environment variable is missing.');
+    }
+    const { error } = await supabaseAdmin.from('products').delete().eq('id', id);
+    if (error) {
+      throw new Error(`Supabase deleteProduct failed: ${error.message}`);
     }
   }
 
-  return store.products.length < initialLen;
+  store.products = store.products.filter(p => p.id !== id);
+  saveStore(store);
+
+  return store.products.length < initialLen || existed;
 }
 
 // ==========================================
@@ -513,23 +531,32 @@ export async function createOrder(orderInput: {
 
 export async function updateOrderStatus(orderId: string, status: OrderStatus): Promise<Order | null> {
   const store = getStore();
-  const order = store.orders.find(o => o.id === orderId || o.orderNumber === orderId);
+  let order = store.orders.find(o => o.id === orderId || o.orderNumber === orderId);
+  if (!order && isSupabaseConfigured) {
+    order = (await getOrderById(orderId)) || undefined;
+    if (order) {
+      store.orders.unshift(order);
+    }
+  }
   if (!order) return null;
 
   order.status = status;
   order.updatedAt = new Date().toISOString();
-  saveStore(store);
 
-  if (isSupabaseConfigured && supabaseAdmin) {
-    try {
-      await supabaseAdmin
-        .from('orders')
-        .update({ status, updated_at: order.updatedAt })
-        .eq('id', orderId);
-    } catch (err) {
-      console.warn('Supabase updateOrderStatus fallback:', err);
+  if (isSupabaseConfigured) {
+    if (!hasSupabaseServiceRole || !supabaseAdmin) {
+      throw new Error('Supabase order update blocked: SUPABASE_SERVICE_ROLE_KEY environment variable is missing.');
+    }
+    const { error } = await supabaseAdmin
+      .from('orders')
+      .update({ status, updated_at: order.updatedAt })
+      .eq('id', order.id);
+    if (error) {
+      throw new Error(`Supabase updateOrderStatus failed: ${error.message}`);
     }
   }
+
+  saveStore(store);
 
   return order;
 }

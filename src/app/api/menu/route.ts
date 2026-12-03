@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getProducts, createProduct, updateProduct, deleteProduct } from '@/lib/db';
 import { getAuthenticatedAdmin } from '@/lib/auth';
-import { isSupabaseConfigured } from '@/lib/supabase';
+import { isSupabaseConfigured, hasSupabaseServiceRole } from '@/lib/supabase';
 import { MenuCategoryType } from '@/types/cafe7';
 
 export const dynamic = 'force-dynamic';
@@ -31,6 +31,7 @@ export async function GET(req: Request) {
       {
         success: true,
         storageMode,
+        serviceRoleConfigured: hasSupabaseServiceRole,
         count: products.length,
         products,
       },
@@ -76,7 +77,7 @@ export async function POST(req: Request) {
   } catch (err: any) {
     console.error('API menu POST error:', err);
     return NextResponse.json(
-      { error: 'Failed to create product' },
+      { error: err?.message || 'Failed to create product' },
       { status: 500 }
     );
   }
@@ -111,7 +112,7 @@ export async function PUT(req: Request) {
   } catch (err: any) {
     console.error('API menu PUT error:', err);
     return NextResponse.json(
-      { error: 'Failed to update product' },
+      { error: err?.message || 'Failed to update product' },
       { status: 500 }
     );
   }
@@ -150,7 +151,7 @@ export async function DELETE(req: Request) {
   } catch (err: any) {
     console.error('API menu DELETE error:', err);
     return NextResponse.json(
-      { error: 'Failed to delete product' },
+      { error: err?.message || 'Failed to delete product' },
       { status: 500 }
     );
   }
