@@ -2389,7 +2389,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Americano prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/latte.webp",
+    "image": "/images/items/spanish-latte.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [

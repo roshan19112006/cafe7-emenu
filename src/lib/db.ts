@@ -211,11 +211,23 @@ export async function getProducts(category?: MenuCategoryType): Promise<MenuItem
   if (isSupabaseConfigured && supabase) {
     try {
       const client = supabaseAdmin || supabase;
-      let query = client.from('products').select('*').order('id', { ascending: true });
-      if (category) {
-        query = query.eq('category_id', category);
+      const runQuery = async (c: typeof supabase) => {
+        let q = c!.from('products').select('*').order('id', { ascending: true });
+        if (category) {
+          q = q.eq('category_id', category);
+        }
+        return q;
+      };
+      let { data, error } = await runQuery(client);
+      if (error && supabase && client !== supabase) {
+        console.warn('Supabase admin query failed, retrying with public client:', error.message);
+        const retry = await runQuery(supabase);
+        data = retry.data;
+        error = retry.error;
       }
-      const { data, error } = await query;
+      if (error) {
+        console.error('Supabase getProducts error:', error.message);
+      }
       if (!error && data) {
         // Auto-seed Supabase on first run if empty
         if (data.length === 0 && !category && supabaseAdmin) {
