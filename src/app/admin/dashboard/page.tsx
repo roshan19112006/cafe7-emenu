@@ -38,6 +38,28 @@ import { MenuItem, MenuCategoryType, Order, OrderStatus, CustomizationGroup } fr
 
 type AdminTab = 'savories' | 'beverages' | 'orders' | 'qr' | 'settings';
 
+const SUBCATEGORY_OPTIONS: Record<'savories' | 'beverages', { id: string; name: string }[]> = {
+  savories: [
+    { id: 'chicken-crunch', name: 'Chicken Crunch Burgers' },
+    { id: 'grilled-chicken', name: 'Gourmet Grilled Burgers' },
+    { id: 'veg-burgers', name: 'Veg Delight Burgers' },
+    { id: 'wraps', name: 'Wraps & Shawarma' },
+    { id: 'appetizers', name: 'Appetizers & Starters' },
+    { id: 'chicken-wings', name: 'Crispy Wings' },
+    { id: 'chicken-tenders', name: 'Chicken Tenders' },
+    { id: 'fries', name: 'Fries & Loaded Fries' },
+    { id: 'combos', name: 'Chef Combos & Meals' },
+  ],
+  beverages: [
+    { id: 'hot-coffee', name: 'Hot & Cold Coffee' },
+    { id: 'milkshakes', name: 'Signature Milkshakes' },
+    { id: 'mojitos', name: 'Sparkling Mojitos' },
+    { id: 'fresh-juices', name: 'Fresh Juices & Coolers' },
+    { id: 'iced-tea', name: 'Artisan Iced Tea' },
+    { id: 'soft-drinks', name: 'Chilled Soft Drinks' },
+  ],
+};
+
 export default function AdminDashboardPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<AdminTab>('savories');
@@ -197,12 +219,17 @@ export default function AdminDashboardPage() {
 
   // Open Edit Product Modal
   const handleOpenEditModal = (product: MenuItem) => {
+    const normalizedCategory: 'savories' | 'beverages' =
+      product.category === 'beverages' ? 'beverages' : 'savories';
+    const validSubs = SUBCATEGORY_OPTIONS[normalizedCategory];
+    const matchedSub =
+      validSubs.find(s => s.id === product.subCategoryId) || validSubs[0];
     setEditingProduct(product);
     setModalFormData({
       name: product.name,
-      category: product.category,
-      subCategory: product.subCategory,
-      subCategoryId: product.subCategoryId,
+      category: normalizedCategory,
+      subCategory: matchedSub.name,
+      subCategoryId: matchedSub.id,
       price: product.price,
       description: product.description,
       isVeg: product.isVeg,
@@ -1329,7 +1356,7 @@ export default function AdminDashboardPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-[#2F2622] mb-1">
                     Price (₹) *
@@ -1346,15 +1373,91 @@ export default function AdminDashboardPage() {
 
                 <div>
                   <label className="block text-xs font-bold text-[#2F2622] mb-1">
-                    Subcategory
+                    Menu Section *
                   </label>
-                  <input
-                    type="text"
-                    value={modalFormData.subCategory}
-                    onChange={e => setModalFormData({ ...modalFormData, subCategory: e.target.value })}
-                    placeholder="e.g. Chicken Crunch"
-                    className="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-[#E8D8C6] focus:outline-none focus:ring-2 focus:ring-[#A97A55] text-[#2F2622]"
-                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const firstSub = SUBCATEGORY_OPTIONS.savories[0];
+                        setModalFormData(prev => ({
+                          ...prev,
+                          category: 'savories',
+                          subCategoryId:
+                            prev.category !== 'beverages' ? prev.subCategoryId : firstSub.id,
+                          subCategory:
+                            prev.category !== 'beverages' ? prev.subCategory : firstSub.name,
+                        }));
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                        modalFormData.category !== 'beverages'
+                          ? 'bg-[#2F2622] text-white border-[#2F2622] shadow-xs'
+                          : 'bg-[#FAF8F4] text-[#2F2622] border-[#E8D8C6] hover:bg-[#F4EEE7]'
+                      }`}
+                    >
+                      <Utensils className="w-3.5 h-3.5" />
+                      <span>Food</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const firstSub = SUBCATEGORY_OPTIONS.beverages[0];
+                        setModalFormData(prev => ({
+                          ...prev,
+                          category: 'beverages',
+                          subCategoryId:
+                            prev.category === 'beverages' ? prev.subCategoryId : firstSub.id,
+                          subCategory:
+                            prev.category === 'beverages' ? prev.subCategory : firstSub.name,
+                        }));
+                      }}
+                      className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                        modalFormData.category === 'beverages'
+                          ? 'bg-[#2F2622] text-white border-[#2F2622] shadow-xs'
+                          : 'bg-[#FAF8F4] text-[#2F2622] border-[#E8D8C6] hover:bg-[#F4EEE7]'
+                      }`}
+                    >
+                      <Coffee className="w-3.5 h-3.5" />
+                      <span>Beverage</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#2F2622] mb-1.5">
+                  Select Category *{' '}
+                  <span className="font-normal text-stone-500">
+                    (shows under &ldquo;{modalFormData.subCategory}&rdquo; in Customer Menu)
+                  </span>
+                </label>
+                <div className="flex flex-wrap gap-1.5">
+                  {(modalFormData.category === 'beverages'
+                    ? SUBCATEGORY_OPTIONS.beverages
+                    : SUBCATEGORY_OPTIONS.savories
+                  ).map(sub => {
+                    const isSelected = modalFormData.subCategoryId === sub.id;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() =>
+                          setModalFormData(prev => ({
+                            ...prev,
+                            subCategoryId: sub.id,
+                            subCategory: sub.name,
+                          }))
+                        }
+                        className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#A97A55] text-white border-[#A97A55] shadow-xs'
+                            : 'bg-[#FAF8F4] text-[#2F2622] border-[#E8D8C6] hover:bg-[#F4EEE7]'
+                        }`}
+                      >
+                        {sub.name}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
