@@ -417,6 +417,92 @@ export async function deleteProduct(id: string): Promise<boolean> {
   return store.products.length < initialLen || existed;
 }
 
+export async function bulkUpdateAddonOption(params: {
+  action: 'remove' | 'edit';
+  optionName: string;
+  category?: MenuCategoryType;
+  newName?: string;
+  newPrice?: number;
+}): Promise<number> {
+  const targetName = params.optionName.trim().toLowerCase();
+  if (!targetName) return 0;
+
+  const allProducts = await getProducts();
+  const now = new Date().toISOString();
+  const changedProducts: MenuItem[] = [];
+
+  for (const product of allProducts) {
+    if (params.category === 'beverages' && product.category !== 'beverages') continue;
+    if (params.category && params.category !== 'beverages' && product.category === 'beverages') continue;
+    if (!product.customizationGroups || product.customizationGroups.length === 0) continue;
+
+    let modified = false;
+    const nextGroups = product.customizationGroups
+      .map(grp => {
+        const nextOptions = grp.options.flatMap(opt => {
+          if (opt.name.trim().toLowerCase() !== targetName) {
+            return [opt];
+          }
+          modified = true;
+          if (params.action === 'remove') {
+            return [];
+          }
+          return [
+            {
+              ...opt,
+              name: params.newName?.trim() || opt.name,
+              price: params.newPrice !== undefined ? Number(params.newPrice) : opt.price,
+            },
+          ];
+        });
+        return { ...grp, options: nextOptions };
+      })
+      .filter(grp => grp.options.length > 0);
+
+    if (modified) {
+      changedProducts.push({
+        ...product,
+        customizationGroups: nextGroups,
+        updatedAt: now,
+      });
+    }
+  }
+
+  if (changedProducts.length === 0) return 0;
+
+  if (isSupabaseConfigured) {
+    if (!hasSupabaseServiceRole || !supabaseAdmin) {
+      throw new Error('Supabase write blocked: SUPABASE_SERVICE_ROLE_KEY environment variable is missing.');
+    }
+    const rows = changedProducts.map(updated => ({
+      id: updated.id,
+      category_id: updated.category,
+      subcategory_id: updated.subCategoryId,
+      name: updated.name,
+      description: updated.description,
+      price: updated.price,
+      is_veg: updated.isVeg,
+      image_url: updated.image,
+      badge: updated.badge || null,
+      is_spicy: Boolean(updated.isSpicy),
+      is_available: updated.isAvailable,
+      customization_groups: updated.customizationGroups || [],
+      updated_at: updated.updatedAt,
+    }));
+    const { error } = await supabaseAdmin.from('products').upsert(rows, { onConflict: 'id' });
+    if (error) {
+      throw new Error(`Supabase bulkUpdateAddonOption failed: ${error.message}`);
+    }
+  }
+
+  const store = getStore();
+  const changedMap = new Map(changedProducts.map(p => [p.id, p]));
+  store.products = store.products.map(p => changedMap.get(p.id) || p);
+  saveStore(store);
+
+  return changedProducts.length;
+}
+
 // ==========================================
 // ORDER METHODS
 // ==========================================

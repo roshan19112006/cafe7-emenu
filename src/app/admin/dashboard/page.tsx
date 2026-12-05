@@ -34,7 +34,7 @@ import {
   User,
   MapPin
 } from 'lucide-react';
-import { MenuItem, MenuCategoryType, Order, OrderStatus } from '@/types/cafe7';
+import { MenuItem, MenuCategoryType, Order, OrderStatus, CustomizationGroup } from '@/types/cafe7';
 
 type AdminTab = 'savories' | 'beverages' | 'orders' | 'qr' | 'settings';
 
@@ -66,7 +66,12 @@ export default function AdminDashboardPage() {
     badge: '',
     isSpicy: false,
     isAvailable: true,
+    customizationGroups: [] as CustomizationGroup[],
   });
+  const [isAddonsManagerOpen, setIsAddonsManagerOpen] = useState(false);
+  const [addonEditTarget, setAddonEditTarget] = useState<{ originalName: string; name: string; price: number } | null>(null);
+  const [addonBusy, setAddonBusy] = useState(false);
+  const [addonManagerError, setAddonManagerError] = useState<string | null>(null);
   const [isUploadingImage, setIsUploadingImage] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
   const [storageMode, setStorageMode] = useState<string>('local-file');
@@ -184,6 +189,7 @@ export default function AdminDashboardPage() {
       badge: '',
       isSpicy: false,
       isAvailable: true,
+      customizationGroups: [],
     });
     setModalError(null);
     setIsProductModalOpen(true);
@@ -204,9 +210,142 @@ export default function AdminDashboardPage() {
       badge: product.badge || '',
       isSpicy: Boolean(product.isSpicy),
       isAvailable: product.isAvailable,
+      customizationGroups: product.customizationGroups
+        ? JSON.parse(JSON.stringify(product.customizationGroups))
+        : [],
     });
     setModalError(null);
     setIsProductModalOpen(true);
+  };
+
+  // Add-ons editor helpers (per item)
+  const handleAddAddonGroup = () => {
+    setModalFormData(prev => ({
+      ...prev,
+      customizationGroups: [
+        ...prev.customizationGroups,
+        {
+          id: `grp-${Date.now()}`,
+          name: 'Add-Ons & Extras',
+          required: false,
+          options: [{ id: `opt-${Date.now()}`, name: 'New Add-On', price: 30 }],
+        },
+      ],
+    }));
+  };
+
+  const handleRemoveAddonGroup = (groupIdx: number) => {
+    setModalFormData(prev => ({
+      ...prev,
+      customizationGroups: prev.customizationGroups.filter((_, i) => i !== groupIdx),
+    }));
+  };
+
+  const handleUpdateAddonGroupName = (groupIdx: number, name: string) => {
+    setModalFormData(prev => ({
+      ...prev,
+      customizationGroups: prev.customizationGroups.map((g, i) => (i === groupIdx ? { ...g, name } : g)),
+    }));
+  };
+
+  const handleAddAddonOption = (groupIdx: number) => {
+    setModalFormData(prev => ({
+      ...prev,
+      customizationGroups: prev.customizationGroups.map((g, i) =>
+        i === groupIdx
+          ? {
+              ...g,
+              options: [...g.options, { id: `opt-${Date.now()}-${g.options.length}`, name: '', price: 0 }],
+            }
+          : g
+      ),
+    }));
+  };
+
+  const handleUpdateAddonOption = (
+    groupIdx: number,
+    optIdx: number,
+    field: 'name' | 'price',
+    value: string | number
+  ) => {
+    setModalFormData(prev => ({
+      ...prev,
+      customizationGroups: prev.customizationGroups.map((g, gi) =>
+        gi === groupIdx
+          ? {
+              ...g,
+              options: g.options.map((o, oi) => (oi === optIdx ? { ...o, [field]: value } : o)),
+            }
+          : g
+      ),
+    }));
+  };
+
+  const handleRemoveAddonOption = (groupIdx: number, optIdx: number) => {
+    setModalFormData(prev => ({
+      ...prev,
+      customizationGroups: prev.customizationGroups
+        .map((g, gi) =>
+          gi === groupIdx ? { ...g, options: g.options.filter((_, oi) => oi !== optIdx) } : g
+        )
+        .filter(g => g.options.length > 0),
+    }));
+  };
+
+  // Global Add-Ons bulk actions (across all items in active tab)
+  const handleBulkRemoveAddon = async (optionName: string) => {
+    if (!confirm(`Remove "${optionName}" from all ${activeTab === 'beverages' ? 'Beverage' : 'Food'} items?`)) {
+      return;
+    }
+    setAddonBusy(true);
+    setAddonManagerError(null);
+    try {
+      const res = await fetch('/api/menu', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'bulk-remove-addon',
+          category: activeTab === 'beverages' ? 'beverages' : 'savories',
+          optionName,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to remove add-on');
+      await loadProducts();
+      notifyLiveMenu(`Removed "${optionName}" from ${data.updatedCount} menu items.`);
+    } catch (err: any) {
+      setAddonManagerError(err.message || 'Failed to remove add-on');
+    } finally {
+      setAddonBusy(false);
+    }
+  };
+
+  const handleBulkSaveAddon = async () => {
+    if (!addonEditTarget || !addonEditTarget.name.trim()) return;
+    setAddonBusy(true);
+    setAddonManagerError(null);
+    try {
+      const res = await fetch('/api/menu', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'bulk-edit-addon',
+          category: activeTab === 'beverages' ? 'beverages' : 'savories',
+          optionName: addonEditTarget.originalName,
+          newName: addonEditTarget.name.trim(),
+          newPrice: Number(addonEditTarget.price) || 0,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Failed to update add-on');
+      setAddonEditTarget(null);
+      await loadProducts();
+      notifyLiveMenu(`Updated "${addonEditTarget.name.trim()}" across ${data.updatedCount} menu items.`);
+    } catch (err: any) {
+      setAddonManagerError(err.message || 'Failed to update add-on');
+    } finally {
+      setAddonBusy(false);
+    }
   };
 
   // Compress large images client-side (keeps payload well below Vercel 4.5MB limit & fast on mobile)
@@ -295,11 +434,22 @@ export default function AdminDashboardPage() {
     }
 
     try {
+      const cleanedGroups = modalFormData.customizationGroups
+        .map(g => ({
+          ...g,
+          name: g.name.trim() || 'Add-Ons & Extras',
+          options: g.options
+            .filter(o => o.name.trim().length > 0)
+            .map(o => ({ ...o, name: o.name.trim(), price: Number(o.price) || 0 })),
+        }))
+        .filter(g => g.options.length > 0);
+      const payload = { ...modalFormData, customizationGroups: cleanedGroups };
+
       if (editingProduct) {
         const res = await fetch('/api/menu', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id: editingProduct.id, ...modalFormData }),
+          body: JSON.stringify({ id: editingProduct.id, ...payload }),
         });
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.error || 'Failed to update product');
@@ -307,7 +457,7 @@ export default function AdminDashboardPage() {
         const res = await fetch('/api/menu', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(modalFormData),
+          body: JSON.stringify(payload),
         });
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.error || 'Failed to create product');
@@ -446,6 +596,36 @@ export default function AdminDashboardPage() {
     return true;
   });
 
+  // Unique Add-on options across the active tab (for bulk removal / editing)
+  const uniqueTabAddons = React.useMemo(() => {
+    const map = new Map<string, { name: string; price: number; groupName: string; count: number }>();
+    const tabItems = products.filter(p =>
+      activeTab === 'beverages' ? p.category === 'beverages' : p.category !== 'beverages'
+    );
+    for (const p of tabItems) {
+      const seenInItem = new Set<string>();
+      for (const grp of p.customizationGroups || []) {
+        for (const opt of grp.options || []) {
+          const key = opt.name.trim().toLowerCase();
+          if (!key || seenInItem.has(key)) continue;
+          seenInItem.add(key);
+          const existing = map.get(key);
+          if (existing) {
+            existing.count += 1;
+          } else {
+            map.set(key, {
+              name: opt.name.trim(),
+              price: Number(opt.price) || 0,
+              groupName: grp.name,
+              count: 1,
+            });
+          }
+        }
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }, [products, activeTab]);
+
   // Filtered Orders
   const displayedOrders = orders.filter(o => {
     if (orderStatusFilter !== 'all' && o.status !== orderStatusFilter) {
@@ -541,7 +721,7 @@ export default function AdminDashboardPage() {
             }`}
           >
             <Utensils className="w-4 h-4" />
-            <span>Savories Management</span>
+            <span>Food Management</span>
             <span className="text-[11px] bg-black/30 px-1.5 py-0.2 rounded-full">
               {products.filter(p => p.category !== 'beverages').length}
             </span>
@@ -559,7 +739,7 @@ export default function AdminDashboardPage() {
             }`}
           >
             <Coffee className="w-4 h-4" />
-            <span>Beverages Management</span>
+            <span>Beverage Management</span>
             <span className="text-[11px] bg-black/30 px-1.5 py-0.2 rounded-full">
               {products.filter(p => p.category === 'beverages').length}
             </span>
@@ -643,16 +823,28 @@ export default function AdminDashboardPage() {
                 />
               </div>
 
-              <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+              <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
                 <span className="text-xs text-stone-500 font-medium">
                   Showing {displayedProducts.length} items
                 </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAddonEditTarget(null);
+                    setAddonManagerError(null);
+                    setIsAddonsManagerOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F4EEE7] hover:bg-[#E8D8C6] border border-[#E8D8C6] text-[#2F2622] text-xs font-bold transition cursor-pointer"
+                >
+                  <Edit2 className="w-3.5 h-3.5 text-[#A97A55]" />
+                  <span>Manage Add-Ons</span>
+                </button>
                 <button
                   onClick={() => handleOpenAddModal(activeTab)}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A97A55] hover:bg-[#8E643F] text-white text-xs font-bold shadow-sm transition cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add {activeTab === 'savories' ? 'Savory Item' : 'Beverage'}</span>
+                  <span>Add {activeTab === 'savories' ? 'Food Item' : 'Beverage'}</span>
                 </button>
               </div>
             </div>
@@ -756,18 +948,11 @@ export default function AdminDashboardPage() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => handleOpenEditModal(product)}
-                        className="p-1.5 rounded-lg border border-[#E8D8C6] hover:bg-[#F4EEE7] text-[#2F2622] transition cursor-pointer"
-                        title="Edit product"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E8D8C6] bg-[#FAF8F4] hover:bg-[#F4EEE7] text-[#2F2622] text-xs font-semibold transition cursor-pointer"
+                        title="Edit item, price, image & add-ons"
                       >
-                        <Edit2 className="w-4 h-4 text-[#A97A55]" />
-                      </button>
-
-                      <button
-                        onClick={() => handleDeleteProduct(product.id, product.name)}
-                        className="p-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 transition cursor-pointer"
-                        title="Delete product"
-                      >
-                        <Trash2 className="w-4 h-4" />
+                        <Edit2 className="w-3.5 h-3.5 text-[#A97A55]" />
+                        <span>Edit</span>
                       </button>
                     </div>
                   </div>
@@ -1272,6 +1457,101 @@ export default function AdminDashboardPage() {
                 />
               </div>
 
+              {/* Per-Item Add-Ons & Extras Editor */}
+              <div className="pt-3 border-t border-[#E8D8C6] space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-bold text-[#2F2622]">
+                    Add-Ons &amp; Extras ({modalFormData.customizationGroups.length})
+                  </label>
+                  <button
+                    type="button"
+                    onClick={handleAddAddonGroup}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F4EEE7] hover:bg-[#E8D8C6] border border-[#E8D8C6] text-[11px] font-semibold text-[#2F2622] cursor-pointer"
+                  >
+                    <Plus className="w-3 h-3 text-[#A97A55]" />
+                    <span>Add Group</span>
+                  </button>
+                </div>
+
+                {modalFormData.customizationGroups.length === 0 ? (
+                  <p className="text-[11px] text-stone-400 italic">
+                    No add-ons attached to this item.
+                  </p>
+                ) : (
+                  <div className="space-y-3">
+                    {modalFormData.customizationGroups.map((grp, gIdx) => (
+                      <div
+                        key={grp.id || gIdx}
+                        className="rounded-xl border border-[#E8D8C6] bg-[#FAF8F4] p-3 space-y-2"
+                      >
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="text"
+                            value={grp.name}
+                            onChange={e => handleUpdateAddonGroupName(gIdx, e.target.value)}
+                            placeholder="Group Name (e.g. Add-Ons & Extras)"
+                            className="flex-1 px-2.5 py-1 text-xs font-bold rounded-lg border border-[#E8D8C6] bg-white text-[#2F2622]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveAddonGroup(gIdx)}
+                            className="p-1 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                            title="Remove entire group"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
+                        <div className="space-y-1.5">
+                          {grp.options.map((opt, oIdx) => (
+                            <div key={opt.id || oIdx} className="flex items-center gap-1.5">
+                              <input
+                                type="text"
+                                value={opt.name}
+                                onChange={e => handleUpdateAddonOption(gIdx, oIdx, 'name', e.target.value)}
+                                placeholder="Add-on name"
+                                className="flex-1 px-2.5 py-1 text-xs rounded-lg border border-[#E8D8C6] bg-white text-[#2F2622]"
+                              />
+                              <div className="relative w-20">
+                                <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-stone-400">
+                                  ₹
+                                </span>
+                                <input
+                                  type="number"
+                                  min={0}
+                                  value={opt.price}
+                                  onChange={e =>
+                                    handleUpdateAddonOption(gIdx, oIdx, 'price', Number(e.target.value))
+                                  }
+                                  className="w-full pl-5 pr-1.5 py-1 text-xs rounded-lg border border-[#E8D8C6] bg-white text-[#2F2622]"
+                                />
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveAddonOption(gIdx, oIdx)}
+                                className="p-1 rounded-lg text-stone-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                                title="Remove add-on option"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleAddAddonOption(gIdx)}
+                          className="text-[11px] font-semibold text-[#A97A55] hover:text-[#2F2622] inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Plus className="w-3 h-3" />
+                          <span>Add Option</span>
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {modalError && (
                 <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs">
                   {modalError}
@@ -1294,6 +1574,145 @@ export default function AdminDashboardPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================= */}
+      {/* MANAGE ADD-ONS ACROSS ALL ITEMS MODAL DIALOG              */}
+      {/* ========================================================= */}
+      {isAddonsManagerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs overflow-y-auto">
+          <div className="bg-white rounded-3xl border border-[#E8D8C6] shadow-2xl max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+            <div className="p-5 border-b border-[#E8D8C6] flex items-center justify-between bg-[#FAF8F4]">
+              <div>
+                <h3 className="text-base font-bold font-serif text-[#2F2622]">
+                  Manage {activeTab === 'beverages' ? 'Beverage' : 'Food'} Add-Ons
+                </h3>
+                <p className="text-[11px] text-stone-500 mt-0.5">
+                  Edit or remove any add-on across all items in this menu at once.
+                </p>
+              </div>
+              <button
+                onClick={() => setIsAddonsManagerOpen(false)}
+                className="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 flex items-center justify-center text-[#2F2622] transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 overflow-y-auto flex-1 space-y-2.5">
+              {addonManagerError && (
+                <div className="p-3 rounded-xl bg-rose-50 text-rose-700 text-xs">
+                  {addonManagerError}
+                </div>
+              )}
+
+              {uniqueTabAddons.length === 0 ? (
+                <p className="text-center text-xs text-stone-500 py-8">
+                  No add-ons found in this category.
+                </p>
+              ) : (
+                uniqueTabAddons.map(addon => {
+                  const isEditingThis = addonEditTarget?.originalName === addon.name;
+                  return (
+                    <div
+                      key={addon.name}
+                      className="p-3 rounded-xl border border-[#E8D8C6] bg-[#FAF8F4] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
+                    >
+                      {isEditingThis && addonEditTarget ? (
+                        <div className="flex-1 flex flex-wrap items-center gap-2">
+                          <input
+                            type="text"
+                            value={addonEditTarget.name}
+                            onChange={e =>
+                              setAddonEditTarget({ ...addonEditTarget, name: e.target.value })
+                            }
+                            className="flex-1 min-w-[160px] px-2.5 py-1 text-xs rounded-lg border border-[#E8D8C6] bg-white text-[#2F2622]"
+                          />
+                          <div className="relative w-20">
+                            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-stone-400">
+                              ₹
+                            </span>
+                            <input
+                              type="number"
+                              min={0}
+                              value={addonEditTarget.price}
+                              onChange={e =>
+                                setAddonEditTarget({
+                                  ...addonEditTarget,
+                                  price: Number(e.target.value),
+                                })
+                              }
+                              className="w-full pl-5 pr-1.5 py-1 text-xs rounded-lg border border-[#E8D8C6] bg-white text-[#2F2622]"
+                            />
+                          </div>
+                          <button
+                            type="button"
+                            disabled={addonBusy}
+                            onClick={handleBulkSaveAddon}
+                            className="px-3 py-1 rounded-lg bg-[#009767] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                          >
+                            Save
+                          </button>
+                          <button
+                            type="button"
+                            disabled={addonBusy}
+                            onClick={() => setAddonEditTarget(null)}
+                            className="px-2.5 py-1 rounded-lg bg-stone-200 text-stone-700 text-xs font-semibold cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs sm:text-sm font-bold text-[#2F2622]">
+                                {addon.name}
+                              </span>
+                              <span className="text-xs font-serif font-bold text-[#A97A55]">
+                                {addon.price > 0 ? `+₹${addon.price}` : 'Free'}
+                              </span>
+                            </div>
+                            <span className="text-[11px] text-stone-500">
+                              {addon.groupName} · Used on {addon.count} {addon.count === 1 ? 'item' : 'items'}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              disabled={addonBusy}
+                              onClick={() =>
+                                setAddonEditTarget({
+                                  originalName: addon.name,
+                                  name: addon.name,
+                                  price: addon.price,
+                                })
+                              }
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#E8D8C6] bg-white hover:bg-[#F4EEE7] text-[#2F2622] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                            >
+                              <Edit2 className="w-3 h-3 text-[#A97A55]" />
+                              <span>Edit</span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={addonBusy}
+                              onClick={() => handleBulkRemoveAddon(addon.name)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                            >
+                              <X className="w-3 h-3" />
+                              <span>Remove All</span>
+                            </button>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
           </div>
         </div>
       )}

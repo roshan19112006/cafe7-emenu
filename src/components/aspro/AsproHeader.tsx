@@ -95,7 +95,7 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
                     : 'text-[#3B312C] hover:text-[#A97A55]'
                 }`}
               >
-                Savories
+                Food
               </button>
               <button
                 type="button"
@@ -106,7 +106,7 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
                     : 'text-[#3B312C] hover:text-[#A97A55]'
                 }`}
               >
-                Beverages
+                Beverage
               </button>
             </nav>
           )}

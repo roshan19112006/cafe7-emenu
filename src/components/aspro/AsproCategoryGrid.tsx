@@ -39,7 +39,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
           </button>
 
           <h2 className="text-base sm:text-lg font-bold font-serif text-[#2F2622] capitalize">
-            {categoryType === 'beverages' ? 'Beverages Menu' : 'Savories Menu'}
+            {categoryType === 'beverages' ? 'Beverage Menu' : 'Food Menu'}
           </h2>
 
           <div className="w-8" /> {/* Placeholder balance */}
@@ -54,7 +54,7 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
               Cafe 7 Artisan Categories
             </span>
             <h3 className="text-lg sm:text-2xl font-bold font-serif text-white mt-0.5">
-              {categoryType === 'beverages' ? 'Explore Artisan Beverages' : 'Explore Handcrafted Savories'}
+              {categoryType === 'beverages' ? 'Explore Artisan Beverages' : 'Explore Handcrafted Food'}
             </h3>
             <p className="text-[11px] sm:text-xs text-stone-300 mt-1">
               Select a category below to browse items and customize your order.

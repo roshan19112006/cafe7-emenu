@@ -27,22 +27,18 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
 
       {/* Aspro Style Modal Dialog */}
       <div className="relative w-full max-w-[360px] z-10 pt-8 animate-in fade-in zoom-in-95 duration-150">
-          {/* 1. Floating Pill Header (Aspro Signature Overlapping Pill) */}
+          {/* 1. Floating Pill Header */}
           <div className="absolute top-0 inset-x-0 flex justify-center z-20">
             <div className="bg-white border-2 border-[#A97A55] text-[#2F2622] rounded-full px-8 py-2.5 shadow-xl font-bold font-serif text-sm tracking-wider uppercase flex items-center gap-2">
-              <span>Select Menu</span>
+              <span>Cafe 7 Menu</span>
             </div>
           </div>
 
           {/* 2. Card Body */}
           <div className="bg-white rounded-2xl border border-[#E8D8C6] shadow-2xl pt-8 pb-5 px-5">
-            <p className="text-center text-xs text-[#3B312C]/75 mb-4 mt-2">
-              Welcome to <strong className="text-[#2F2622] font-serif">Cafe 7</strong> — choose a menu to start browsing:
-            </p>
-
-            {/* ONLY TWO OPTIONS: SAVORIES & BEVERAGES */}
-            <div className="divide-y divide-[#E8D8C6]">
-              {/* Option 1: SAVORIES */}
+            {/* ONLY TWO OPTIONS: FOOD & BEVERAGE */}
+            <div className="divide-y divide-[#E8D8C6] mt-1">
+              {/* Option 1: FOOD */}
               <button
                 type="button"
                 onClick={() => onSelect('savories')}
@@ -52,19 +48,14 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
                   <div className="w-11 h-11 rounded-xl bg-[#2F2622] text-[#D2B08A] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                     <Utensils className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-base font-bold font-serif text-[#2F2622] group-hover:text-[#A97A55] transition-colors">
-                      Savories
-                    </h4>
-                    <p className="text-[11px] text-stone-500">
-                      Burgers, Wraps, Appetizers, Wings, Fries & Combos
-                    </p>
-                  </div>
+                  <h4 className="text-base font-bold font-serif text-[#2F2622] group-hover:text-[#A97A55] transition-colors">
+                    Food
+                  </h4>
                 </div>
                 <ChevronRight className="w-5 h-5 text-stone-400 group-hover:text-[#A97A55] group-hover:translate-x-0.5 transition-all" />
               </button>
 
-              {/* Option 2: BEVERAGES */}
+              {/* Option 2: BEVERAGE */}
               <button
                 type="button"
                 onClick={() => onSelect('beverages')}
@@ -74,14 +65,9 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
                   <div className="w-11 h-11 rounded-xl bg-[#A97A55] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                     <Coffee className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-base font-bold font-serif text-[#2F2622] group-hover:text-[#A97A55] transition-colors">
-                      Beverages
-                    </h4>
-                    <p className="text-[11px] text-stone-500">
-                      Hot & iced coffee, shakes, mojitos & coolers
-                    </p>
-                  </div>
+                  <h4 className="text-base font-bold font-serif text-[#2F2622] group-hover:text-[#A97A55] transition-colors">
+                    Beverage
+                  </h4>
                 </div>
                 <ChevronRight className="w-5 h-5 text-stone-400 group-hover:text-[#A97A55] group-hover:translate-x-0.5 transition-all" />
               </button>

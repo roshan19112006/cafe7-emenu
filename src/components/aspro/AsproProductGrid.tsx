@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, Plus, Search, Flame } from 'lucide-react';
+import { ArrowLeft, Plus } from 'lucide-react';
 import { MenuItem } from '@/types/cafe7';
 import { useCart } from '@/context/CartContext';
 
@@ -21,25 +21,17 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
   products,
   onSelectProduct,
   onBackToCategories,
-  allCategories,
-  activeCategoryId,
-  onSwitchCategory,
 }) => {
   const { addToCart, items } = useCart();
-  const [searchQuery, setSearchQuery] = useState('');
   const [dietary, setDietary] = useState<'all' | 'veg' | 'non-veg'>('all');
 
   const filtered = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
     return products.filter(p => {
       if (dietary === 'veg' && !p.isVeg) return false;
       if (dietary === 'non-veg' && p.isVeg) return false;
-      if (q) {
-        return p.name.toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
-      }
       return true;
     });
-  }, [products, dietary, searchQuery]);
+  }, [products, dietary]);
 
   const cartQtyMap = useMemo(() => {
     const map: Record<string, number> = {};
@@ -82,78 +74,41 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
         </div>
       </div>
 
-      {/* Search & Dietary Filter */}
+      {/* Dietary Filter */}
       <div className="bg-[#FAF8F4] border-b border-[#E8D8C6]/60">
-        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 space-y-2.5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-            <div className="relative sm:w-80">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#A97A55]" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search items..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm rounded-full border border-[#E8D8C6] bg-white focus:outline-none focus:ring-1 focus:ring-[#A97A55] text-[#2F2622]"
-              />
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => setDietary('all')}
-                className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
-                  dietary === 'all'
-                    ? 'bg-[#2F2622] text-white'
-                    : 'bg-white border border-[#E8D8C6] text-stone-600'
-                }`}
-              >
-                All
-              </button>
-              <button
-                onClick={() => setDietary('veg')}
-                className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
-                  dietary === 'veg'
-                    ? 'bg-[#009767] text-white'
-                    : 'bg-white border border-[#E8D8C6] text-[#009767]'
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                <span>Veg</span>
-              </button>
-              <button
-                onClick={() => setDietary('non-veg')}
-                className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
-                  dietary === 'non-veg'
-                    ? 'bg-[#E70044] text-white'
-                    : 'bg-white border border-[#E8D8C6] text-[#E70044]'
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-current" />
-                <span>Non-Veg</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Aspro Horizontal Category Selector Pills */}
-          {allCategories && allCategories.length > 1 && onSwitchCategory && (
-            <div className="pt-0.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              {allCategories.map(cat => {
-                const isActive = activeCategoryId === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => onSwitchCategory(cat.id)}
-                    className={`shrink-0 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[#A97A55] text-white shadow-xs font-semibold'
-                        : 'bg-white border border-[#E8D8C6] text-[#2F2622] hover:bg-[#F4EEE7]'
-                    }`}
-                  >
-                    {cat.name}
-                  </button>
-                );
-              })}
-            </div>
-          )}
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center gap-1.5">
+          <button
+            onClick={() => setDietary('all')}
+            className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+              dietary === 'all'
+                ? 'bg-[#2F2622] text-white'
+                : 'bg-white border border-[#E8D8C6] text-stone-600'
+            }`}
+          >
+            All
+          </button>
+          <button
+            onClick={() => setDietary('veg')}
+            className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
+              dietary === 'veg'
+                ? 'bg-[#009767] text-white'
+                : 'bg-white border border-[#E8D8C6] text-[#009767]'
+            }`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
+            <span>Veg</span>
+          </button>
+          <button
+            onClick={() => setDietary('non-veg')}
+            className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
+              dietary === 'non-veg'
+                ? 'bg-[#E70044] text-white'
+                : 'bg-white border border-[#E8D8C6] text-[#E70044]'
+            }`}
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-current" />
+            <span>Non-Veg</span>
+          </button>
         </div>
       </div>
 

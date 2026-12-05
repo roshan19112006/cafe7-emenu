@@ -95,7 +95,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
         {savoryItems.length > 0 && (
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#A97A55] mb-2 px-1">
-              Savories
+              Food
             </h3>
             <div className="space-y-3">
               {savoryItems.map(item => (
@@ -184,7 +184,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
         {beverageItems.length > 0 && (
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#A97A55] mb-2 px-1">
-              Beverages
+              Beverage
             </h3>
             <div className="space-y-3">
               {beverageItems.map(item => (

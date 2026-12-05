@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getProducts, createProduct, updateProduct, deleteProduct, getLastSupabaseReadError } from '@/lib/db';
+import { getProducts, createProduct, updateProduct, deleteProduct, bulkUpdateAddonOption, getLastSupabaseReadError } from '@/lib/db';
 import { getAuthenticatedAdmin } from '@/lib/auth';
 import { isSupabaseConfigured, hasSupabaseServiceRole, getSupabaseDiagnostics, sanitizeSupabaseError } from '@/lib/supabase';
 import { MenuCategoryType } from '@/types/cafe7';
@@ -99,6 +99,21 @@ export async function PUT(req: Request) {
 
   try {
     const body = await req.json();
+
+    if (body.action === 'bulk-remove-addon' || body.action === 'bulk-edit-addon') {
+      if (!body.optionName) {
+        return NextResponse.json({ error: 'Add-on optionName is required' }, { status: 400 });
+      }
+      const updatedCount = await bulkUpdateAddonOption({
+        action: body.action === 'bulk-remove-addon' ? 'remove' : 'edit',
+        optionName: String(body.optionName),
+        category: body.category,
+        newName: body.newName,
+        newPrice: body.newPrice,
+      });
+      return NextResponse.json({ success: true, updatedCount });
+    }
+
     const { id, ...updates } = body;
     if (!id) {
       return NextResponse.json({ error: 'Product ID is required' }, { status: 400 });
