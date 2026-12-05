@@ -71,20 +71,20 @@ export const AsproOrderConfirmed: React.FC<AsproOrderConfirmedProps> = ({
   return (
     <div className="pb-24">
       {/* Sticky Header */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+      <div className="sticky top-12 z-20 bg-[#FCF7EC] border-b border-[#E8D5B7] shadow-2xs">
         <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
           <button
             onClick={onOrderMore}
-            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F3E7D2] hover:bg-[#EBDCB8] border border-[#E3CAA5] text-[#5B3A12] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <h2 className="text-sm sm:text-base font-bold font-serif text-[#2F2622]">Order Confirmation</h2>
+          <h2 className="text-sm sm:text-base font-bold font-serif text-[#91540A]">Order Confirmation</h2>
 
           <button
             onClick={handleManualRefresh}
-            className="text-stone-500 hover:text-[#2F2622] transition-colors cursor-pointer"
+            className="text-[#7A6144] hover:text-[#91540A] transition-colors cursor-pointer"
             title="Refresh status"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -95,26 +95,26 @@ export const AsproOrderConfirmed: React.FC<AsproOrderConfirmedProps> = ({
       <div className="max-w-4xl mx-auto p-4 sm:p-6 md:grid md:grid-cols-12 md:gap-6 md:items-start space-y-4 md:space-y-0">
         <div className="md:col-span-7 space-y-4">
           {/* Confirmed Banner */}
-          <div className="bg-white rounded-2xl border border-[#E8D8C6] p-5 text-center shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E8D5B7] p-5 text-center shadow-xs">
             <div className="w-12 h-12 rounded-full bg-emerald-100 text-[#009767] flex items-center justify-center mx-auto mb-2">
               <CheckCircle2 className="w-7 h-7" />
             </div>
 
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#A97A55] bg-[#F4EEE7] px-2.5 py-0.5 rounded-full inline-block mb-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#A15E06] bg-[#F3DDB9] px-2.5 py-0.5 rounded-full inline-block mb-1">
               Order Transmitted
             </span>
 
-            <h3 className="text-lg font-bold font-serif text-[#2F2622]">
+            <h3 className="text-lg font-bold font-serif text-[#91540A]">
               Thank You, {order.customerName}!
             </h3>
-            <p className="text-xs text-stone-500 mt-0.5">
+            <p className="text-xs text-[#6F583D] mt-0.5">
               Your order has been sent directly to the Cafe 7 kitchen.
             </p>
 
-            <div className="mt-4 p-3 rounded-xl bg-[#F4EEE7] border border-[#E8D8C6] flex items-center justify-around text-center">
+            <div className="mt-4 p-3 rounded-xl bg-[#F6EDE0] border border-[#E8D5B7] flex items-center justify-around text-center">
               <div>
-                <span className="text-[10px] text-stone-500 uppercase font-semibold block">Order ID</span>
-                <span className="text-base font-bold font-serif text-[#A97A55]">#{order.orderNumber}</span>
+                <span className="text-[10px] text-[#7A6144] uppercase font-semibold block">Order ID</span>
+                <span className="text-base font-bold font-serif text-[#C47709]">#{order.orderNumber}</span>
               </div>
               <div className="w-px h-6 bg-stone-300" />
               <div>
@@ -236,7 +236,7 @@ export const AsproOrderConfirmed: React.FC<AsproOrderConfirmedProps> = ({
             <button
               type="button"
               onClick={onOrderMore}
-              className="w-full py-3 rounded-full bg-[#A97A55] hover:bg-[#8E643F] text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
+              className="w-full py-3 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
             >
               Order More Items
             </button>

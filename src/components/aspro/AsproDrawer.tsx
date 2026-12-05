@@ -32,10 +32,10 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
       />
 
       {/* Drawer Panel */}
-      <div className="fixed inset-y-0 left-0 max-w-[280px] w-full bg-[#FAF8F4] text-[#3B312C] shadow-2xl flex flex-col justify-between z-10 border-r border-[#E8D8C6]">
+      <div className="fixed inset-y-0 left-0 max-w-[280px] w-full bg-[#FDFBF6] text-[#3D2A15] shadow-2xl flex flex-col justify-between z-10 border-r border-[#E8D5B7]">
         <div>
           {/* Top Brand Block */}
-          <div className="p-5 bg-[#FBF8F4] text-[#2F2622] border-b border-[#E8D8C6] flex items-center justify-between">
+          <div className="p-5 bg-[#FCF7EC] text-[#3D2A15] border-b border-[#E8D5B7] flex items-center justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
                 <div className="relative w-8 h-8 shrink-0">
@@ -49,39 +49,39 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
                     }}
                   />
                 </div>
-                <span className="font-serif font-semibold text-lg tracking-[0.2em] text-[#2F2622] leading-none">
-                  CAFE 7
+                <span className="font-serif font-bold text-lg tracking-[0.18em] text-[#9A5C08] leading-none">
+                  CAFÉ 7
                 </span>
               </div>
-              <p className="text-[10px] text-[#A97A55] tracking-wider uppercase font-semibold">
+              <p className="text-[10px] text-[#A15E06] tracking-wider uppercase font-semibold">
                 Premium Digital EMenu
               </p>
             </div>
 
             <button
               onClick={onClose}
-              className="w-7 h-7 rounded-full bg-[#F4EEE7] hover:bg-[#E8D8C6] flex items-center justify-center text-[#2F2622] cursor-pointer"
+              className="w-7 h-7 rounded-full bg-[#F3E7D2] hover:bg-[#EBDCB8] border border-[#E3CAA5] flex items-center justify-center text-[#5B3A12] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Navigation Links (Aspro style) */}
-          <div className="mt-4 divide-y divide-[#E8D8C6]/60">
+          {/* Navigation Links */}
+          <div className="mt-4 divide-y divide-[#E8D5B7]/60">
             <button
               onClick={() => {
                 onSelectMenu();
                 onClose();
               }}
-              className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-semibold text-[#2F2622] hover:bg-[#F4EEE7] transition cursor-pointer"
+              className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-semibold text-[#5B3A12] hover:bg-[#F6EDE0] transition cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#2F2622] text-[#D2B08A] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#F3DDB9] text-[#9A5C08] flex items-center justify-center border border-[#E4C89A]">
                   <Utensils className="w-4 h-4" />
                 </div>
                 <span>Digital Menu</span>
               </div>
-              <ArrowRight className="w-4 h-4 text-stone-400" />
+              <ArrowRight className="w-4 h-4 text-[#A58964]" />
             </button>
 
             <button
@@ -89,16 +89,16 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
                 onOpenCart();
                 onClose();
               }}
-              className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-semibold text-[#2F2622] hover:bg-[#F4EEE7] transition cursor-pointer"
+              className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-semibold text-[#5B3A12] hover:bg-[#F6EDE0] transition cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-[#A97A55] text-white flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#C47709] text-white flex items-center justify-center">
                   <ShoppingBag className="w-4 h-4" />
                 </div>
                 <span>My Cart</span>
               </div>
               {totalItemCount > 0 && (
-                <span className="text-xs bg-[#E70044] text-white font-bold px-2 py-0.5 rounded-full">
+                <span className="text-xs bg-[#C47709] text-white font-bold px-2 py-0.5 rounded-full">
                   {totalItemCount}
                 </span>
               )}
@@ -107,15 +107,15 @@ export const AsproDrawer: React.FC<AsproDrawerProps> = ({
             <Link
               href="/admin/login"
               onClick={onClose}
-              className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-semibold text-[#2F2622] hover:bg-[#F4EEE7] transition cursor-pointer"
+              className="w-full px-5 py-3.5 flex items-center justify-between text-sm font-semibold text-[#5B3A12] hover:bg-[#F6EDE0] transition cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-stone-200 text-stone-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-[#F3E7D2] text-[#7A5934] flex items-center justify-center border border-[#E3CAA5]">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <span>Staff Portal</span>
               </div>
-              <ArrowRight className="w-4 h-4 text-stone-400" />
+              <ArrowRight className="w-4 h-4 text-[#A58964]" />
             </Link>
           </div>
         </div>

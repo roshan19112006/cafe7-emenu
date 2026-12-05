@@ -87,16 +87,16 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
   return (
     <div className="pb-28">
       {/* Sticky Header */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+      <div className="sticky top-12 z-20 bg-[#FCF7EC] border-b border-[#E8D5B7] shadow-2xs">
         <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
           <button
             onClick={onBackToCart}
-            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F3E7D2] hover:bg-[#EBDCB8] border border-[#E3CAA5] text-[#5B3A12] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <h2 className="text-sm sm:text-base font-bold font-serif text-[#2F2622]">Checkout</h2>
+          <h2 className="text-sm sm:text-base font-bold font-serif text-[#91540A]">Checkout</h2>
 
           <div className="w-8" />
         </div>
@@ -105,18 +105,18 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
       <form onSubmit={handlePlaceOrder} className="max-w-5xl mx-auto p-4 sm:p-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start space-y-4 lg:space-y-0">
         <div className="lg:col-span-7 space-y-4">
         {/* Dining Type */}
-        <div className="bg-white rounded-xl border border-[#E8D8C6] p-3.5 shadow-2xs space-y-3">
-          <label className="block text-xs font-bold text-[#2F2622] uppercase tracking-wide">
+        <div className="bg-white rounded-xl border border-[#E8D5B7] p-3.5 shadow-2xs space-y-3">
+          <label className="block text-xs font-bold text-[#91540A] uppercase tracking-wide">
             Dining Option
           </label>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => setOrderType('dine-in')}
-              className={`py-2 px-3 rounded-lg text-xs font-bold transition ${
+              className={`py-2 px-3 rounded-lg text-xs font-bold transition cursor-pointer ${
                 orderType === 'dine-in'
-                  ? 'bg-[#2F2622] text-white shadow-xs'
-                  : 'bg-[#F4EEE7] text-stone-700 hover:bg-stone-200'
+                  ? 'bg-[#C47709] text-white shadow-xs'
+                  : 'bg-[#F6EDE0] text-[#5B3A12] hover:bg-[#EBDCB8]'
               }`}
             >
               Dine-In
@@ -124,10 +124,10 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
             <button
               type="button"
               onClick={() => setOrderType('takeaway')}
-              className={`py-2 px-3 rounded-lg text-xs font-bold transition ${
+              className={`py-2 px-3 rounded-lg text-xs font-bold transition cursor-pointer ${
                 orderType === 'takeaway'
-                  ? 'bg-[#2F2622] text-white shadow-xs'
-                  : 'bg-[#F4EEE7] text-stone-700 hover:bg-stone-200'
+                  ? 'bg-[#C47709] text-white shadow-xs'
+                  : 'bg-[#F6EDE0] text-[#5B3A12] hover:bg-[#EBDCB8]'
               }`}
             >
               Takeaway
@@ -216,18 +216,18 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
         {/* Right Summary Column (Sticky on Desktop) */}
         <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
           {/* Order Summary Pill */}
-          <div className="bg-[#F4EEE7] rounded-xl border border-[#E8D8C6] p-4 text-xs sm:text-sm space-y-1.5 text-[#3B312C]/80">
+          <div className="bg-[#F6EDE0] rounded-xl border border-[#E8D5B7] p-4 text-xs sm:text-sm space-y-1.5 text-[#5B3A12]">
             <div className="flex justify-between">
               <span>Subtotal ({items.length} items)</span>
               <span>₹{subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
-              <span>Taxes & GST (5%)</span>
+              <span>Taxes &amp; GST (5%)</span>
               <span>₹{taxAmount.toFixed(2)}</span>
             </div>
-            <div className="pt-2 border-t border-[#E8D8C6] flex justify-between font-bold text-[#2F2622]">
+            <div className="pt-2 border-t border-[#E8D5B7] flex justify-between font-bold text-[#3D2A15]">
               <span>Total Payable</span>
-              <span className="font-serif text-base text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
+              <span className="font-serif text-base text-[#C47709]">₹{totalAmount.toFixed(2)}</span>
             </div>
           </div>
 
@@ -242,7 +242,7 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2F2622] to-[#443833] hover:from-[#A97A55] hover:to-[#8E643F] text-white font-bold text-sm tracking-wide shadow-md transition disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
+            className="w-full py-3.5 px-6 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white font-bold text-sm tracking-wide shadow-md transition disabled:opacity-50 cursor-pointer flex items-center justify-center gap-2"
           >
             {loading ? (
               <div className="flex items-center gap-2">
@@ -251,7 +251,7 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
               </div>
             ) : (
               <>
-                <CheckCircle2 className="w-4 h-4 text-[#D2B08A]" />
+                <CheckCircle2 className="w-4 h-4 text-[#FFF4DE]" />
                 <span>PLACE ORDER • ₹{totalAmount.toFixed(2)}</span>
               </>
             )}

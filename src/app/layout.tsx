@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full scroll-smooth ${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-full bg-[#FAF8F4] text-[#3B312C] antialiased">
+      <body className="min-h-full bg-[#FDFBF6] text-[#3D2A15] antialiased">
         <Providers>
           {children}
         </Providers>

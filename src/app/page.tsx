@@ -265,9 +265,9 @@ export default function AsproMenuPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F4] text-[#3B312C] flex flex-col relative overflow-x-clip selection:bg-[#A97A55] selection:text-white">
+    <div className="min-h-screen bg-[#FDFBF6] text-[#3D2A15] flex flex-col relative overflow-x-clip selection:bg-[#C47709] selection:text-white">
       {/* Main Responsive Shell (Full-width Phone + Centered Max-Width Desktop) */}
-      <div className="relative z-10 w-full min-h-screen bg-[#FAF8F4] flex flex-col justify-between">
+      <div className="relative z-10 w-full min-h-screen bg-[#FDFBF6] flex flex-col justify-between">
         {/* 1. Fixed Top Header */}
         <AsproHeader
           onToggleDrawer={() => setIsDrawerOpen(prev => !prev)}
@@ -316,28 +316,28 @@ export default function AsproMenuPage() {
                       priority
                     />
                   </div>
-                  <span className="text-2xl sm:text-3xl font-semibold font-serif tracking-[0.2em] text-[#2F2622]">
-                    CAFE 7
+                  <span className="text-2xl sm:text-3xl font-bold font-serif tracking-[0.18em] text-[#9A5C08]">
+                    CAFÉ 7
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4EEE7] border border-[#E8D8C6] text-[#A97A55] text-xs font-semibold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3DDB9] border border-[#E4C89A] text-[#9A5C08] text-xs font-bold uppercase tracking-wider">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Digital EMenu Experience</span>
+                  <span>Signature Cafe Menu</span>
                 </div>
 
-                <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#2F2622] leading-tight">
+                <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#91540A] leading-tight">
                   Freshly Crafted.<br />Served with Care.
                 </h1>
 
-                {/* Aspro Floating Menu Button */}
+                {/* Primary Golden CTA */}
                 <div className="pt-6">
                   <button
                     type="button"
                     onClick={() => setIsSelectMenuOpen(true)}
-                    className="w-48 h-14 rounded-full bg-white hover:bg-[#A97A55] text-[#2F2622] hover:text-white border-2 border-[#A97A55] font-serif font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer flex items-center justify-center mx-auto"
+                    className="w-52 h-12 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white font-serif font-bold text-base shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer flex items-center justify-center mx-auto"
                   >
-                    <span>Menu</span>
+                    <span>Cafe 7 Menu →</span>
                   </button>
                 </div>
               </div>

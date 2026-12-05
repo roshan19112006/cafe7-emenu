@@ -27,18 +27,18 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
 }) => {
   return (
     <div className="pb-20">
-      {/* Aspro Sticky Sub-Header */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+      {/* Sticky Sub-Header */}
+      <div className="sticky top-12 z-20 bg-[#FCF7EC] border-b border-[#E8D5B7] shadow-2xs">
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
           <button
             onClick={onBackToMenuSelect}
-            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F3E7D2] hover:bg-[#EBDCB8] border border-[#E3CAA5] text-[#5B3A12] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Back to menu selection"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <h2 className="text-base sm:text-lg font-bold font-serif text-[#2F2622] capitalize">
+          <h2 className="text-base sm:text-lg font-bold font-serif text-[#91540A] capitalize">
             {categoryType === 'beverages' ? 'Beverage Menu' : 'Food Menu'}
           </h2>
 
@@ -46,17 +46,17 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
         </div>
       </div>
 
-      {/* Hero Category Banner */}
+      {/* Warm Champagne & Gold Hero Category Banner (matching cafe7 theme) */}
       <div className="max-w-6xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 pb-3.5">
-        <div className="relative rounded-2xl overflow-hidden bg-[#2F2622] text-white p-4 sm:p-6 shadow-sm border border-[#E8D8C6]">
+        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#FAF3E6] to-[#F3E6D0] text-[#3D2A15] p-4 sm:p-6 shadow-xs border border-[#E8D5B7]">
           <div className="relative z-10">
-            <span className="text-[10px] sm:text-xs uppercase font-bold tracking-widest text-[#D2B08A]">
-              Cafe 7 Artisan Categories
+            <span className="inline-block text-[10px] sm:text-xs uppercase font-bold tracking-wider bg-[#F3DDB9] text-[#A15E06] px-2.5 py-0.5 rounded-full border border-[#E4C89A]">
+              Cafe 7 Artisan Selection
             </span>
-            <h3 className="text-lg sm:text-2xl font-bold font-serif text-white mt-0.5">
-              {categoryType === 'beverages' ? 'Explore Artisan Beverages' : 'Explore Handcrafted Food'}
+            <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#91540A] mt-1.5 leading-tight">
+              {categoryType === 'beverages' ? 'Specialty Coffee & Artisan Drinks' : 'Handcrafted Burgers, Wraps & Bites'}
             </h3>
-            <p className="text-[11px] sm:text-xs text-stone-300 mt-1">
+            <p className="text-[11px] sm:text-xs text-[#6F583D] mt-1">
               Select a category below to browse items and customize your order.
             </p>
           </div>
@@ -69,10 +69,10 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
           <div
             key={cat.id}
             onClick={() => onSelectCategory(cat.id)}
-            className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
+            className="group bg-white rounded-xl border border-[#E8D5B7] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
           >
             {/* Full-bleed Category Image */}
-            <div className="relative w-full h-28 sm:h-36 lg:h-40 bg-[#F4EEE7] overflow-hidden">
+            <div className="relative w-full h-28 sm:h-36 lg:h-40 bg-[#F6EDE0] overflow-hidden">
               <Image
                 src={cat.image}
                 alt={cat.name}
@@ -83,15 +83,15 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
                   e.target.src = categoryType === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60" />
             </div>
 
             {/* Category Title & Item Count */}
             <div className="p-2.5 sm:p-3.5 bg-white">
-              <h4 className="text-xs sm:text-sm font-bold text-[#2F2622] leading-tight line-clamp-1 group-hover:text-[#A97A55] transition-colors">
+              <h4 className="text-xs sm:text-sm font-bold font-serif text-[#5B3A12] leading-tight line-clamp-1 group-hover:text-[#C47709] transition-colors">
                 {cat.name}
               </h4>
-              <span className="text-[10px] sm:text-xs text-stone-500 mt-0.5 block font-medium">
+              <span className="text-[10px] sm:text-xs text-[#7A6144] mt-0.5 block font-medium">
                 {cat.count} {cat.count === 1 ? 'item' : 'items'}
               </span>
             </div>

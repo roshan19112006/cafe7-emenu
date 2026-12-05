@@ -88,17 +88,17 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
   return (
     <div className="pb-36 md:pb-10">
       {/* Sticky Sub-Header */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+      <div className="sticky top-12 z-20 bg-[#FCF7EC] border-b border-[#E8D5B7] shadow-2xs">
         <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
           <button
             onClick={onBackToGrid}
-            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F3E7D2] hover:bg-[#EBDCB8] border border-[#E3CAA5] text-[#5B3A12] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Back to items list"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <h2 className="text-sm sm:text-base font-bold font-serif text-[#2F2622] truncate max-w-[240px] sm:max-w-md">
+          <h2 className="text-sm sm:text-base font-bold font-serif text-[#91540A] truncate max-w-[240px] sm:max-w-md">
             {product.subCategory}
           </h2>
 
@@ -109,7 +109,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
       <div className="max-w-5xl mx-auto p-4 sm:p-6 md:grid md:grid-cols-12 md:gap-8 md:items-start space-y-4 md:space-y-0">
         {/* Large Hero Image (Sticky Left Column on Desktop) */}
         <div className="md:col-span-5 md:sticky md:top-28">
-          <div className="relative w-full h-56 sm:h-72 md:h-[360px] rounded-2xl overflow-hidden bg-[#F4EEE7] shadow-md border border-[#E8D8C6]">
+          <div className="relative w-full h-56 sm:h-72 md:h-[360px] rounded-2xl overflow-hidden bg-[#F6EDE0] shadow-md border border-[#E8D5B7]">
             <Image
               src={product.image}
               alt={product.name}
@@ -139,10 +139,10 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
         <div className="md:col-span-7 space-y-4">
           {/* Title & Description */}
           <div className="text-center md:text-left">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif text-[#2F2622]">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif text-[#91540A]">
               {product.name}
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#3B312C]/75 leading-relaxed max-w-sm md:max-w-none mx-auto md:mx-0">
+            <p className="mt-1.5 text-xs sm:text-sm text-[#6F583D] leading-relaxed max-w-sm md:max-w-none mx-auto md:mx-0">
               {product.description}
             </p>
           </div>
@@ -150,49 +150,49 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
           {/* Quantity Stepper & Price Summary */}
           <div className="flex flex-col sm:flex-row sm:items-center md:justify-between gap-3 my-3">
             <div className="flex justify-center md:justify-start">
-              <div className="inline-flex items-center bg-[#F4EEE7] border border-[#E8D8C6] rounded-full p-1 shadow-2xs">
+              <div className="inline-flex items-center bg-[#F6EDE0] border border-[#E8D5B7] rounded-full p-1 shadow-2xs">
                 <button
                   type="button"
                   onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                  className="w-8 h-8 rounded-full bg-[#2F2622] hover:bg-[#A97A55] text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <span className="w-12 text-center text-base font-bold text-[#2F2622]">
+                <span className="w-12 text-center text-base font-bold text-[#3D2A15]">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity(q => q + 1)}
-                  className="w-8 h-8 rounded-full bg-[#2F2622] hover:bg-[#A97A55] text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
-            <div className="bg-white border border-[#E8D8C6] rounded-xl px-5 py-2.5 text-center sm:text-right w-full max-w-xs sm:w-auto mx-auto sm:mx-0 shadow-xs">
-              <span className="text-[10px] uppercase font-bold text-stone-400 tracking-wider block">Total Price</span>
-              <span className="text-2xl font-bold font-serif text-[#A97A55]">
+            <div className="bg-white border border-[#E8D5B7] rounded-xl px-5 py-2.5 text-center sm:text-right w-full max-w-xs sm:w-auto mx-auto sm:mx-0 shadow-xs">
+              <span className="text-[10px] uppercase font-bold text-[#9A7F5E] tracking-wider block">Total Price</span>
+              <span className="text-2xl font-bold font-serif text-[#C47709]">
                 ₹{totalPrice}
               </span>
             </div>
           </div>
 
-        {/* Aspro Customizations / Pill Chips */}
+        {/* Customizations / Pill Chips */}
         {product.customizationGroups && product.customizationGroups.length > 0 && (
           <div className="space-y-4 pt-2">
             {product.customizationGroups.map(grp => {
               const isRadio = grp.required || grp.maxSelect === 1;
 
               return (
-                <div key={grp.id} className="bg-white rounded-xl border border-[#E8D8C6] p-3.5 shadow-2xs">
+                <div key={grp.id} className="bg-white rounded-xl border border-[#E8D5B7] p-3.5 shadow-2xs">
                   <div className="flex justify-between items-center mb-2.5">
-                    <h4 className="text-xs font-bold text-[#2F2622] uppercase tracking-wide">
+                    <h4 className="text-xs font-bold text-[#91540A] uppercase tracking-wide">
                       {grp.name}
                     </h4>
                     {grp.required && (
-                      <span className="text-[9px] font-bold text-[#A97A55] uppercase bg-[#A97A55]/10 px-2 py-0.5 rounded-full">
+                      <span className="text-[9px] font-bold text-[#A15E06] uppercase bg-[#F3DDB9] px-2 py-0.5 rounded-full">
                         Required
                       </span>
                     )}
@@ -221,14 +221,14 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                           }
                           className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs ${
                             isSelected
-                              ? 'bg-[#A97A55] text-white shadow-xs scale-102'
-                              : 'bg-[#F4EEE7] border border-[#E8D8C6] text-[#3B312C] hover:bg-stone-200'
+                              ? 'bg-[#C47709] text-white shadow-xs scale-102'
+                              : 'bg-[#F6EDE0] border border-[#E8D5B7] text-[#3D2A15] hover:bg-[#EBDCB8]'
                           }`}
                         >
                           {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                           <span>{opt.name}</span>
                           {opt.price > 0 && (
-                            <span className="text-[10px] opacity-80 font-serif">
+                            <span className="text-[10px] opacity-85 font-serif">
                               (+₹{opt.price})
                             </span>
                           )}
@@ -242,9 +242,9 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
           </div>
         )}
 
-        {/* Aspro Comments Input */}
-        <div className="bg-white rounded-xl border border-[#E8D8C6] p-3.5 shadow-2xs">
-          <label className="block text-xs font-bold text-[#2F2622] mb-1.5">
+        {/* Comments Input */}
+        <div className="bg-white rounded-xl border border-[#E8D5B7] p-3.5 shadow-2xs">
+          <label className="block text-xs font-bold text-[#91540A] mb-1.5">
             Special Instructions / Comments
           </label>
           <textarea
@@ -252,7 +252,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
             onChange={e => setComments(e.target.value)}
             placeholder="Add note for chef (e.g. less spicy, extra napkins)..."
             rows={2}
-            className="w-full text-xs p-2.5 rounded-lg border border-[#E8D8C6] focus:outline-none focus:ring-1 focus:ring-[#A97A55] text-[#2F2622]"
+            className="w-full text-xs p-2.5 rounded-lg border border-[#E8D5B7] focus:outline-none focus:ring-1 focus:ring-[#C47709] text-[#3D2A15]"
           />
         </div>
 
@@ -263,22 +263,22 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
           className={`w-full py-3.5 px-6 rounded-full font-bold text-sm text-white shadow-lg transition-all flex items-center justify-between cursor-pointer ${
             isAdded
               ? 'bg-[#009767]'
-              : 'bg-gradient-to-r from-[#2F2622] to-[#443833] hover:from-[#A97A55] hover:to-[#8E643F]'
+              : 'bg-[#C47709] hover:bg-[#A66206]'
           }`}
         >
           <span>{isAdded ? 'Added to Cart!' : 'Add to Order'}</span>
-          <span className="font-serif text-base tracking-wide text-[#D2B08A]">
+          <span className="font-serif text-base tracking-wide text-[#FFF4DE]">
             ₹{totalPrice}
           </span>
         </button>
         </div>
       </div>
 
-      {/* Aspro Signature Bottom Sibling Carousel (Fixed on mobile, clean inline section on desktop) */}
+      {/* Bottom Sibling Carousel (Warm Champagne Cream Theme) */}
       <div className="fixed bottom-0 inset-x-0 z-30 md:static md:z-auto md:max-w-5xl md:mx-auto md:px-6 md:mt-4">
-        <div className="bg-[#2F2622] text-white border-t border-[#A97A55]/30 md:rounded-2xl md:border p-2 sm:p-3">
+        <div className="bg-[#FCF7EC] text-[#3D2A15] border-t border-[#E8D5B7] md:rounded-2xl md:border p-2 sm:p-3 shadow-lg md:shadow-xs">
           <div className="max-w-5xl mx-auto">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[#D2B08A] px-2 block mb-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#9A5C08] px-2 block mb-1">
               More from this category:
             </span>
         <div className="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
@@ -290,13 +290,13 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                 key={sib.id}
                 type="button"
                 onClick={() => onSelectSibling(sib)}
-                className={`flex-shrink-0 w-24 rounded-lg overflow-hidden border text-left transition cursor-pointer ${
+                className={`flex-shrink-0 w-24 rounded-lg overflow-hidden border text-left transition cursor-pointer bg-white ${
                   isCurrent
-                    ? 'border-[#D2B08A] ring-2 ring-[#D2B08A]/40'
-                    : 'border-white/10 hover:border-white/30'
+                    ? 'border-[#C47709] ring-2 ring-[#C47709]/30'
+                    : 'border-[#E8D5B7] hover:border-[#C47709]'
                 }`}
               >
-                <div className="relative w-full h-12 bg-stone-800">
+                <div className="relative w-full h-12 bg-[#F6EDE0]">
                   <Image
                     src={sib.image}
                     alt={sib.name}
@@ -307,9 +307,9 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                     }}
                   />
                 </div>
-                <div className="p-1 bg-[#1E1815]">
-                  <p className="text-[10px] font-bold text-white truncate">{sib.name}</p>
-                  <p className="text-[9px] text-[#D2B08A] font-serif">₹{sib.price}</p>
+                <div className="p-1 bg-white">
+                  <p className="text-[10px] font-bold text-[#3D2A15] truncate">{sib.name}</p>
+                  <p className="text-[9px] text-[#C47709] font-serif font-bold">₹{sib.price}</p>
                 </div>
               </button>
             );

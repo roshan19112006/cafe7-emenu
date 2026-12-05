@@ -53,36 +53,36 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
 
   return (
     <div className="pb-24">
-      {/* Aspro Sticky Sub-Header */}
-      <div className="sticky top-12 z-20 bg-white border-b border-[#E8D8C6] shadow-2xs">
+      {/* Sticky Sub-Header */}
+      <div className="sticky top-12 z-20 bg-[#FCF7EC] border-b border-[#E8D5B7] shadow-2xs">
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center justify-between">
           <button
             onClick={onBackToCategories}
-            className="w-8 h-8 rounded-full bg-[#F4EEE7] hover:bg-stone-200 text-[#2F2622] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-[#F3E7D2] hover:bg-[#EBDCB8] border border-[#E3CAA5] text-[#5B3A12] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Back to categories"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          <h2 className="text-sm sm:text-lg font-bold font-serif text-[#2F2622] truncate max-w-[240px] sm:max-w-md">
+          <h2 className="text-sm sm:text-lg font-bold font-serif text-[#91540A] truncate max-w-[240px] sm:max-w-md">
             {categoryTitle}
           </h2>
 
-          <span className="text-[11px] sm:text-xs text-stone-500 font-semibold">
+          <span className="text-[11px] sm:text-xs text-[#7A6144] font-semibold">
             {filtered.length} {filtered.length === 1 ? 'Item' : 'Items'}
           </span>
         </div>
       </div>
 
       {/* Dietary Filter */}
-      <div className="bg-[#FAF8F4] border-b border-[#E8D8C6]/60">
+      <div className="bg-[#FAF4E8] border-b border-[#E8D5B7]/80">
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 py-2.5 flex items-center gap-1.5">
           <button
             onClick={() => setDietary('all')}
-            className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+            className={`px-3.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
               dietary === 'all'
-                ? 'bg-[#2F2622] text-white'
-                : 'bg-white border border-[#E8D8C6] text-stone-600'
+                ? 'bg-[#C47709] text-white shadow-2xs'
+                : 'bg-white border border-[#E8D5B7] text-[#5B3A12] hover:bg-[#F6EDE0]'
             }`}
           >
             All
@@ -92,7 +92,7 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
             className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
               dietary === 'veg'
                 ? 'bg-[#009767] text-white'
-                : 'bg-white border border-[#E8D8C6] text-[#009767]'
+                : 'bg-white border border-[#E8D5B7] text-[#009767]'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
@@ -103,7 +103,7 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
             className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1 ${
               dietary === 'non-veg'
                 ? 'bg-[#E70044] text-white'
-                : 'bg-white border border-[#E8D8C6] text-[#E70044]'
+                : 'bg-white border border-[#E8D5B7] text-[#E70044]'
             }`}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-current" />
@@ -121,11 +121,11 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
             <div
               key={product.id}
               onClick={() => onSelectProduct(product)}
-              className="group bg-white rounded-xl border border-[#E8D8C6] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
+              className="group bg-white rounded-xl border border-[#E8D5B7] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
             >
               <div>
                 {/* Full-bleed Thumbnail */}
-                <div className="relative w-full h-28 sm:h-36 lg:h-40 bg-[#F4EEE7] overflow-hidden">
+                <div className="relative w-full h-28 sm:h-36 lg:h-40 bg-[#F6EDE0] overflow-hidden">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -152,7 +152,7 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
 
                   {product.badge && (
                     <div className="absolute top-2 right-2">
-                      <span className="bg-[#A97A55] text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow-2xs uppercase">
+                      <span className="bg-[#F3DDB9] text-[#9A5C08] border border-[#E4C89A] text-[9px] font-bold px-2 py-0.5 rounded-full shadow-2xs uppercase">
                         {product.badge}
                       </span>
                     </div>
@@ -161,18 +161,18 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
 
                 {/* Product Name & Description */}
                 <div className="p-2.5">
-                  <h4 className="text-xs sm:text-sm font-bold text-[#2F2622] leading-snug line-clamp-2 group-hover:text-[#A97A55] transition-colors">
+                  <h4 className="text-xs sm:text-sm font-bold text-[#3D2A15] leading-snug line-clamp-2 group-hover:text-[#C47709] transition-colors">
                     {product.name}
                   </h4>
-                  <p className="mt-1 text-[11px] text-stone-500 line-clamp-2 leading-tight">
+                  <p className="mt-1 text-[11px] text-[#7A6144] line-clamp-2 leading-tight">
                     {product.description}
                   </p>
                 </div>
               </div>
 
               {/* Card Footer: Price (Left) & Plus Button (Right) */}
-              <div className="px-2.5 pb-2.5 pt-1 flex items-center justify-between border-t border-[#E8D8C6]/50">
-                <span className="text-sm font-bold font-serif text-[#A97A55]">
+              <div className="px-2.5 pb-2.5 pt-1.5 flex items-center justify-between border-t border-[#E8D5B7]/60">
+                <span className="text-sm font-bold font-serif text-[#C47709]">
                   ₹{product.price}
                 </span>
 
@@ -182,7 +182,7 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
                   className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold transition-all shadow-2xs cursor-pointer ${
                     qtyInCart > 0
                       ? 'bg-[#009767] text-white ring-2 ring-emerald-200'
-                      : 'bg-[#2F2622] text-white hover:bg-[#A97A55]'
+                      : 'bg-[#C47709] text-white hover:bg-[#A66206]'
                   }`}
                   aria-label="Add item"
                 >
