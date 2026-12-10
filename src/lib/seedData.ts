@@ -8,29 +8,19 @@ export const BURGER_CUSTOMIZATION_GROUPS = [
     "required": false,
     "options": [
       {
-        "id": "opt-cheese",
-        "name": "Extra Melted Cheddar Slice",
+        "id": "opt-extra-cheese",
+        "name": "Extra Cheese",
         "price": 30
       },
       {
-        "id": "opt-jalapeno",
-        "name": "Pickled Fiery Jalapeños",
+        "id": "opt-extra-sauce",
+        "name": "Extra Sauce",
         "price": 20
       },
       {
-        "id": "opt-caramelized-onion",
-        "name": "Caramelized Butter Onions",
+        "id": "opt-extra-toppings",
+        "name": "Extra Toppings",
         "price": 25
-      },
-      {
-        "id": "opt-extra-patty",
-        "name": "Extra Crispy Chicken / Veg Patty",
-        "price": 80
-      },
-      {
-        "id": "opt-mushrooms",
-        "name": "Sautéed Garlic Mushrooms",
-        "price": 40
       }
     ]
   },
@@ -102,32 +92,27 @@ export const BEVERAGE_CUSTOMIZATION_GROUPS = [
   },
   {
     "id": "grp-bev-extras",
-    "name": "Custom Boosters",
+    "name": "Add-On Syrup",
     "required": false,
     "options": [
       {
-        "id": "opt-extra-shot",
-        "name": "Extra Espresso Shot",
-        "price": 40
+        "id": "opt-syrup-vanilla",
+        "name": "Extra Vanilla Syrup",
+        "price": 25
       },
       {
-        "id": "opt-whipped-cream",
-        "name": "Whipped Cream Swirl",
-        "price": 35
+        "id": "opt-syrup-caramel",
+        "name": "Extra Caramel Syrup",
+        "price": 25
       },
       {
-        "id": "opt-oat-milk",
-        "name": "Substitute with Creamy Oat Milk",
-        "price": 45
+        "id": "opt-syrup-hazelnut",
+        "name": "Extra Hazelnut Syrup",
+        "price": 25
       },
       {
-        "id": "opt-almond-milk",
-        "name": "Substitute with Almond Milk",
-        "price": 45
-      },
-      {
-        "id": "opt-caramel-drizzle",
-        "name": "Golden Salted Caramel Drizzle",
+        "id": "opt-syrup-fruit",
+        "name": "Extra Mint / Fruit Syrup",
         "price": 25
       }
     ]
@@ -136,23 +121,23 @@ export const BEVERAGE_CUSTOMIZATION_GROUPS = [
 export const WRAP_CUSTOMIZATION_GROUPS = [
   {
     "id": "grp-wrap-addons",
-    "name": "Wrap Add-Ons",
+    "name": "Add-Ons & Extras",
     "required": false,
     "options": [
       {
-        "id": "opt-wrap-cheese",
-        "name": "Extra Melted Cheese",
+        "id": "opt-extra-cheese",
+        "name": "Extra Cheese",
         "price": 30
       },
       {
-        "id": "opt-wrap-dip",
-        "name": "Garlic Mayo Dip",
-        "price": 25
+        "id": "opt-extra-sauce",
+        "name": "Extra Sauce",
+        "price": 20
       },
       {
-        "id": "opt-wrap-jalapeno",
-        "name": "Spicy Jalapeños",
-        "price": 20
+        "id": "opt-extra-toppings",
+        "name": "Extra Toppings",
+        "price": 25
       }
     ]
   },
@@ -182,21 +167,9 @@ export const WINGS_CUSTOMIZATION_GROUPS = [
     "required": false,
     "maxSelect": 1,
     "options": [
-      {
-        "id": "opt-dip-mayo",
-        "name": "House Garlic Mayo",
-        "price": 0
-      },
-      {
-        "id": "opt-dip-bbq",
-        "name": "Smoky BBQ Dip",
-        "price": 15
-      },
-      {
-        "id": "opt-dip-peri",
-        "name": "Spicy Peri Peri Dip",
-        "price": 15
-      }
+      { "id": "opt-dip-mayo", "name": "House Garlic Mayo", "price": 0 },
+      { "id": "opt-dip-bbq", "name": "Smoky BBQ Dip", "price": 15 },
+      { "id": "opt-dip-peri", "name": "Spicy Peri Peri Dip", "price": 15 }
     ]
   }
 ];
@@ -222,29 +195,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -293,29 +256,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -363,29 +316,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -433,29 +376,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -503,29 +436,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -573,29 +496,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -644,29 +557,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -714,29 +617,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -785,29 +678,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -856,29 +739,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -927,29 +800,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -997,29 +860,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -1067,29 +920,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -1137,29 +980,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -1203,23 +1036,23 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "customizationGroups": [
       {
         "id": "grp-wrap-addons",
-        "name": "Wrap Add-Ons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-wrap-cheese",
-            "name": "Extra Melted Cheese",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-wrap-dip",
-            "name": "Garlic Mayo Dip",
-            "price": 25
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 20
           },
           {
-            "id": "opt-wrap-jalapeno",
-            "name": "Spicy Jalapeños",
-            "price": 20
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 25
           }
         ]
       },
@@ -1258,23 +1091,23 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "customizationGroups": [
       {
         "id": "grp-wrap-addons",
-        "name": "Wrap Add-Ons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-wrap-cheese",
-            "name": "Extra Melted Cheese",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-wrap-dip",
-            "name": "Garlic Mayo Dip",
-            "price": 25
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 20
           },
           {
-            "id": "opt-wrap-jalapeno",
-            "name": "Spicy Jalapeños",
-            "price": 20
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 25
           }
         ]
       },
@@ -1313,23 +1146,23 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "customizationGroups": [
       {
         "id": "grp-wrap-addons",
-        "name": "Wrap Add-Ons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-wrap-cheese",
-            "name": "Extra Melted Cheese",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-wrap-dip",
-            "name": "Garlic Mayo Dip",
-            "price": 25
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 20
           },
           {
-            "id": "opt-wrap-jalapeno",
-            "name": "Spicy Jalapeños",
-            "price": 20
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 25
           }
         ]
       },
@@ -1369,23 +1202,23 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "customizationGroups": [
       {
         "id": "grp-wrap-addons",
-        "name": "Wrap Add-Ons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-wrap-cheese",
-            "name": "Extra Melted Cheese",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-wrap-dip",
-            "name": "Garlic Mayo Dip",
-            "price": 25
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 20
           },
           {
-            "id": "opt-wrap-jalapeno",
-            "name": "Spicy Jalapeños",
-            "price": 20
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 25
           }
         ]
       },
@@ -1424,23 +1257,23 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "customizationGroups": [
       {
         "id": "grp-wrap-addons",
-        "name": "Wrap Add-Ons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-wrap-cheese",
-            "name": "Extra Melted Cheese",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-wrap-dip",
-            "name": "Garlic Mayo Dip",
-            "price": 25
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 20
           },
           {
-            "id": "opt-wrap-jalapeno",
-            "name": "Spicy Jalapeños",
-            "price": 20
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 25
           }
         ]
       },
@@ -2436,32 +2269,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -2524,32 +2352,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -2612,32 +2435,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -2700,32 +2518,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -2788,32 +2601,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -2876,32 +2684,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -2965,32 +2768,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3054,32 +2852,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3142,32 +2935,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3231,32 +3019,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3319,32 +3102,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3407,32 +3185,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3495,32 +3268,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3583,32 +3351,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3671,32 +3434,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3759,32 +3517,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3847,32 +3600,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -3935,32 +3683,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4024,32 +3767,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4112,32 +3850,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4200,32 +3933,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4288,32 +4016,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4376,32 +4099,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4464,32 +4182,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4552,32 +4265,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4640,32 +4348,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4728,32 +4431,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4816,32 +4514,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4904,32 +4597,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -4992,32 +4680,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5080,32 +4763,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5168,32 +4846,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5257,32 +4930,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5345,32 +5013,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5433,32 +5096,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5521,32 +5179,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5609,32 +5262,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5697,32 +5345,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5785,32 +5428,27 @@ export const SEED_PRODUCTS: MenuItem[] = [
       },
       {
         "id": "grp-bev-extras",
-        "name": "Custom Boosters",
+        "name": "Add-On Syrup",
         "required": false,
         "options": [
           {
-            "id": "opt-extra-shot",
-            "name": "Extra Espresso Shot",
-            "price": 40
+            "id": "opt-syrup-vanilla",
+            "name": "Extra Vanilla Syrup",
+            "price": 25
           },
           {
-            "id": "opt-whipped-cream",
-            "name": "Whipped Cream Swirl",
-            "price": 35
+            "id": "opt-syrup-caramel",
+            "name": "Extra Caramel Syrup",
+            "price": 25
           },
           {
-            "id": "opt-oat-milk",
-            "name": "Substitute with Creamy Oat Milk",
-            "price": 45
+            "id": "opt-syrup-hazelnut",
+            "name": "Extra Hazelnut Syrup",
+            "price": 25
           },
           {
-            "id": "opt-almond-milk",
-            "name": "Substitute with Almond Milk",
-            "price": 45
-          },
-          {
-            "id": "opt-caramel-drizzle",
-            "name": "Golden Salted Caramel Drizzle",
+            "id": "opt-syrup-fruit",
+            "name": "Extra Mint / Fruit Syrup",
             "price": 25
           }
         ]
@@ -5892,29 +5530,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -5962,29 +5590,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
@@ -6032,29 +5650,19 @@ export const SEED_PRODUCTS: MenuItem[] = [
         "required": false,
         "options": [
           {
-            "id": "opt-cheese",
-            "name": "Extra Melted Cheddar Slice",
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
             "price": 30
           },
           {
-            "id": "opt-jalapeno",
-            "name": "Pickled Fiery Jalapeños",
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
             "price": 20
           },
           {
-            "id": "opt-caramelized-onion",
-            "name": "Caramelized Butter Onions",
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
             "price": 25
-          },
-          {
-            "id": "opt-extra-patty",
-            "name": "Extra Crispy Chicken / Veg Patty",
-            "price": 80
-          },
-          {
-            "id": "opt-mushrooms",
-            "name": "Sautéed Garlic Mushrooms",
-            "price": 40
           }
         ]
       },
