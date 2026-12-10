@@ -71,19 +71,18 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
             onClick={() => onSelectCategory(cat.id)}
             className="group bg-white rounded-xl border border-[#E8D5B7] overflow-hidden shadow-xs hover:shadow-md transition-shadow duration-150 cursor-pointer flex flex-col justify-between"
           >
-            {/* Full-bleed Category Image */}
-            <div className="relative w-full h-28 sm:h-36 lg:h-40 bg-[#F6EDE0] overflow-hidden">
+            {/* Clean Uncropped Studio Category Image */}
+            <div className="relative w-full h-32 sm:h-40 lg:h-44 bg-white overflow-hidden border-b border-[#E8D5B7]/50">
               <Image
                 src={cat.image}
                 alt={cat.name}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                className="object-cover"
+                className="object-contain p-1.5"
                 onError={(e: any) => {
-                  e.target.src = categoryType === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
+                  e.target.src = categoryType === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/items/classic-big-crunch-burger.webp';
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-60" />
             </div>
 
             {/* Category Title & Item Count */}

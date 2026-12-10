@@ -109,15 +109,15 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
       <div className="max-w-5xl mx-auto p-4 sm:p-6 md:grid md:grid-cols-12 md:gap-8 md:items-start space-y-4 md:space-y-0">
         {/* Large Hero Image (Sticky Left Column on Desktop) */}
         <div className="md:col-span-5 md:sticky md:top-28">
-          <div className="relative w-full h-56 sm:h-72 md:h-[360px] rounded-2xl overflow-hidden bg-[#F6EDE0] shadow-md border border-[#E8D5B7]">
+          <div className="relative w-full h-60 sm:h-72 md:h-[360px] rounded-2xl overflow-hidden bg-white shadow-md border border-[#E8D5B7]">
             <Image
               src={product.image}
               alt={product.name}
               fill
               priority
-              className="object-cover"
+              className="object-contain p-2"
               onError={(e: any) => {
-                e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
+                e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/items/classic-big-crunch-burger.webp';
               }}
             />
 
@@ -296,14 +296,14 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                     : 'border-[#E8D5B7] hover:border-[#C47709]'
                 }`}
               >
-                <div className="relative w-full h-12 bg-[#F6EDE0]">
+                <div className="relative w-full h-14 bg-white">
                   <Image
                     src={sib.image}
                     alt={sib.name}
                     fill
-                    className="object-cover"
+                    className="object-contain p-0.5"
                     onError={(e: any) => {
-                      e.target.src = sib.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
+                      e.target.src = sib.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/items/classic-big-crunch-burger.webp';
                     }}
                   />
                 </div>

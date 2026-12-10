@@ -104,14 +104,14 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
                   className="bg-white rounded-xl border border-[#E8D8C6] p-3 shadow-xs space-y-2.5"
                 >
                   <div className="flex gap-3">
-                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-[#F4EEE7] flex-shrink-0 border border-stone-200">
+                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-white flex-shrink-0 border border-[#E8D5B7]">
                       <Image
                         src={item.product.image}
                         alt={item.product.name}
                         fill
-                        className="object-cover"
+                        className="object-contain p-0.5"
                         onError={(e: any) => {
-                          e.target.src = '/images/hero_burger.webp';
+                          e.target.src = '/images/items/classic-big-crunch-burger.webp';
                         }}
                       />
                     </div>
@@ -193,12 +193,12 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
                   className="bg-white rounded-xl border border-[#E8D8C6] p-3 shadow-xs space-y-2.5"
                 >
                   <div className="flex gap-3">
-                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-[#F4EEE7] flex-shrink-0 border border-stone-200">
+                    <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-white flex-shrink-0 border border-[#E8D5B7]">
                       <Image
                         src={item.product.image}
                         alt={item.product.name}
                         fill
-                        className="object-cover"
+                        className="object-contain p-0.5"
                         onError={(e: any) => {
                           e.target.src = '/images/items/spanish-latte.webp';
                         }}

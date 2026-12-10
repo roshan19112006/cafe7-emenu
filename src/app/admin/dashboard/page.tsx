@@ -887,14 +887,14 @@ export default function AdminDashboardPage() {
                 >
                   <div>
                     {/* Image & Badges */}
-                    <div className="relative w-full h-40 rounded-xl overflow-hidden bg-[#F4EEE7] mb-3">
+                    <div className="relative w-full h-44 rounded-xl overflow-hidden bg-white border border-[#E8D8C6]/60 mb-3">
                       <Image
                         src={product.image}
                         alt={product.name}
                         fill
-                        className="object-cover"
+                        className="object-contain p-1.5"
                         onError={(e: any) => {
-                          e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp';
+                          e.target.src = product.category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/items/classic-big-crunch-burger.webp';
                         }}
                       />
                       {/* Veg / Non-Veg badge */}
