@@ -29,7 +29,7 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
       <div className="relative w-full max-w-[360px] z-10 pt-8 animate-in fade-in zoom-in-95 duration-150">
           {/* 1. Floating Pill Header */}
           <div className="absolute top-0 inset-x-0 flex justify-center z-20">
-            <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-[#7C4505] rounded-full px-8 py-2.5 shadow-xl font-black font-serif text-base tracking-wider uppercase flex items-center gap-2">
+            <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-black rounded-full px-8 py-2.5 shadow-xl font-black font-serif text-base tracking-wider uppercase flex items-center gap-2">
               <span>Cafe 7 Menu</span>
             </div>
           </div>
