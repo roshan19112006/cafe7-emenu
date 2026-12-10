@@ -184,7 +184,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 259,
     "description": "Freshly handcrafted Classic Big Crunch Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/hero_burger.webp",
+    "image": "/images/items/classic-big-crunch-burger.webp",
     "badge": "Popular",
     "isSpicy": false,
     "isAvailable": true,
@@ -366,7 +366,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 269,
     "description": "Freshly handcrafted Honey Queen Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/powerhouse-bbq-burger.webp",
+    "image": "/images/items/honey-queen-burger.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -426,7 +426,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 279,
     "description": "Freshly handcrafted K-Pop Sesame Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/hero_burger.webp",
+    "image": "/images/items/k-pop-sesame-burger.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -667,7 +667,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 349,
     "description": "Freshly handcrafted Double Stack Grilled Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/signature-grilled-burger.webp",
+    "image": "/images/items/double-stack-grilled-burger.webp",
     "badge": "Chef's Special",
     "isSpicy": false,
     "isAvailable": true,
@@ -728,7 +728,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 369,
     "description": "Freshly handcrafted Double Stack Spicy Grilled Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/spicy-grilled-burger.webp",
+    "image": "/images/items/double-stack-spicy-grilled-burger.webp",
     "badge": "Chef's Special",
     "isSpicy": true,
     "isAvailable": true,
@@ -789,7 +789,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 219,
     "description": "Freshly handcrafted Garden Crunch Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": true,
-    "image": "/images/items/spicy-gardern-burger.webp",
+    "image": "/images/items/gardern-crunch-burger.webp",
     "badge": "Popular",
     "isSpicy": false,
     "isAvailable": true,
@@ -1085,7 +1085,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 229,
     "description": "Freshly handcrafted Golden Honey Wrap with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/persian-shawarma-wrap.webp",
+    "image": "/images/items/goldern-honey-wrap.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1306,7 +1306,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 179,
     "description": "Freshly handcrafted Jalapeño Cheese Poppers with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/chicken-nuggets.webp",
+    "image": "/images/items/jalapeno-cheese-poppers.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1344,7 +1344,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Golden Chicken Nuggets with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/chicken-cheese-balls.webp",
+    "image": "/images/items/chicken-nuggets.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1382,7 +1382,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 219,
     "description": "Freshly handcrafted Chicken Cheese Balls with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/fire-crackers-chicken-bites.webp",
+    "image": "/images/items/chicken-cheese-balls.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1420,7 +1420,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 229,
     "description": "Freshly handcrafted Firecracker Chicken Bites with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/honey-glaze-popcorn.webp",
+    "image": "/images/items/fire-crackers-chicken-bites.webp",
     "isSpicy": true,
     "isAvailable": true,
     "customizationGroups": [
@@ -1458,7 +1458,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 209,
     "description": "Freshly handcrafted Honey Blaze Popcorn with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/paneer-fire-bites.webp",
+    "image": "/images/items/honey-glaze-popcorn.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1534,7 +1534,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 249,
     "description": "Freshly handcrafted Fire Kiss BBQ Wings with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/red-blast-hot-wings1.webp",
+    "image": "/images/items/fire-kiss-bbq-wings.webp",
     "badge": "Popular",
     "isSpicy": true,
     "isAvailable": true,
@@ -1612,7 +1612,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 259,
     "description": "Freshly handcrafted Korean Wings (Korean Sauce) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/volcano-peri-peri-wings.webp",
+    "image": "/images/items/korean-hot-wings.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1688,7 +1688,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted 2 Pieces + Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/chicken-tender-3-pcs.webp",
+    "image": "/images/items/chicken-tender-2-pcs.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1726,7 +1726,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted 3 Pieces Tender with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/chicken-tender-4-pcs.webp",
+    "image": "/images/items/chicken-tender-3-pcs.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1764,7 +1764,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted 4 Pieces Tender with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/texas-bbq-tender.webp",
+    "image": "/images/items/chicken-tender-4-pcs.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1802,7 +1802,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Texas BBQ Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/seoul-spice-tender.webp",
+    "image": "/images/items/texas-bbq-tender.webp",
     "badge": "Popular",
     "isSpicy": false,
     "isAvailable": true,
@@ -1841,7 +1841,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Seoul Spice Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/cajun-spice-tender.webp",
+    "image": "/images/items/seoul-spice-tender.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1879,7 +1879,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Cajun Spice Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/cafe-7-signature-spicy-tender.webp",
+    "image": "/images/items/cajun-spice-tender.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1917,7 +1917,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Café 7 Spicy Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/seoul-spice-tender.webp",
+    "image": "/images/items/cafe-7-signature-spicy-tender.webp",
     "isSpicy": true,
     "isAvailable": true,
     "customizationGroups": [
@@ -1955,7 +1955,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Classic Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": true,
-    "image": "/images/items/nashville-fries.webp",
+    "image": "/images/items/classic-fries.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -1993,7 +1993,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Nashville Hot Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": true,
-    "image": "/images/items/periperi-fries.webp",
+    "image": "/images/items/nashville-fries.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2069,7 +2069,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Cheesy Melt Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": true,
-    "image": "/images/items/periperi-fries.webp",
+    "image": "/images/items/cheesy-melt-fries.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2107,7 +2107,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Commando Loaded Fries (Veg) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": true,
-    "image": "/images/items/battlefield-loaded-fries.webp",
+    "image": "/images/items/commando-loaded-fries.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2145,7 +2145,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Battlefield Loaded Fries (Chicken) with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/volcano-spicy-loaded-fries.webp",
+    "image": "/images/items/battlefield-loaded-fries.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2222,7 +2222,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Americano prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/spanish-latte.webp",
+    "image": "/images/items/americano.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2305,7 +2305,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Latte / Cappuccino prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/cappuccino.webp",
+    "image": "/images/items/latte.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2388,7 +2388,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Classic Cappuccino prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/vanilla-velvet-latte.webp",
+    "image": "/images/items/cappuccino.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2637,7 +2637,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Irish Cream Latte prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/spanish-latte.webp",
+    "image": "/images/irish-latte.png",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2720,7 +2720,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Spanish Velvet Latte prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/spanish-velvet-ice-latte.webp",
+    "image": "/images/items/spanish-latte.webp",
     "badge": "Popular",
     "isSpicy": false,
     "isAvailable": true,
@@ -2804,7 +2804,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Spanish Velvet Iced Latte prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/hazelnut-latte.webp",
+    "image": "/images/items/spanish-velvet-ice-latte.webp",
     "badge": "Popular",
     "isSpicy": false,
     "isAvailable": true,
@@ -2888,7 +2888,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Hazelnut Harmony Latte prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/coconut-latte.webp",
+    "image": "/images/items/hazelnut-latte.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2971,7 +2971,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Coconut Bliss Latte prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/caramel-latte.webp",
+    "image": "/images/items/coconut-latte.webp",
     "badge": "Popular",
     "isSpicy": false,
     "isAvailable": true,
@@ -3055,7 +3055,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Caramel Latte prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/cappuccino.webp",
+    "image": "/images/items/caramel-latte.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3470,7 +3470,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Mango Tango Iced Tea prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/peach-breeze-iced-tea.webp",
+    "image": "/images/items/mango-tango-iced-tea.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3553,7 +3553,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Vanilla Velvet Milkshake prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/salted-caramel-shake.webp",
+    "image": "/images/items/vanilla-velvet-milkshake.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3636,7 +3636,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Salted Caramel Shake prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/strawberry-bliss-shake.webp",
+    "image": "/images/items/salted-caramel-shake.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3803,7 +3803,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Midnight Chocolate Shake prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/mango-paradise-shake.webp",
+    "image": "/images/items/midnight-chocolate-shake.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3886,7 +3886,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Mango Paradise Shake prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/blueberry-milkshake.webp",
+    "image": "/images/items/mango-paradise-shake.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3969,7 +3969,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Blueberry Milkshake prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/mocha-frost.webp",
+    "image": "/images/items/blueberry-milkshake.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4052,7 +4052,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Mocha Frost prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/vanilla-velvet-milkshake.webp",
+    "image": "/images/items/mocha-frost.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4218,7 +4218,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Lemon with Mint Zest prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/mango-splash-lemonade.webp",
+    "image": "/images/items/lemon-with-mint-zest-lemonade.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4301,7 +4301,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Mango Splash Lemonade prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/blueberry-burst-lemonade.webp",
+    "image": "/images/items/mango-splash-lemonade.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4384,7 +4384,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Blueberry Burst Lemonade prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/strawberry-pop-lemonade.webp",
+    "image": "/images/items/blueberry-burst-lemonade.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4633,7 +4633,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Blue Angel prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/cherry-fizz.webp",
+    "image": "/images/items/blue-angel.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4716,7 +4716,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Cherry Fizz prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/midnight-cola.webp",
+    "image": "/images/items/cherry-fizz.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -4799,7 +4799,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Midnight Cola prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/pink-diamond.webp",
+    "image": "/images/items/midnight-cola.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -5049,7 +5049,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Blue Lagoon Mojito prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/strawberry-splash-mojito.webp",
+    "image": "/images/items/blue-lagoon-mojito.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -5215,7 +5215,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Mango Sunset Mojito prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/watermelon-breeze-mojito.webp",
+    "image": "/images/items/mango-sunset-mojito.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -5381,7 +5381,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Blueberry Mojito prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/classic-mint-mojito.webp",
+    "image": "/images/items/blueberry-mojito.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -5464,7 +5464,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Aquafina prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/mineral-water-large.webp",
+    "image": "/images/items/mineral-water.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": []
@@ -5478,7 +5478,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Tata Lyfe prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/chilled-beverages.webp",
+    "image": "/images/items/mineral-water-large.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": []
@@ -5492,7 +5492,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Soft Drinks prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/energy-drink.webp",
+    "image": "/images/items/chilled-beverages.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": []
@@ -5506,7 +5506,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Artisan crafted Energy Drink prepared fresh with quality ingredients and refreshing taste.",
     "isVeg": true,
-    "image": "/images/items/chilled-beverages.webp",
+    "image": "/images/items/energy-drink.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": []
@@ -5520,7 +5520,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Fries + Any Soft Drink with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/combo-fries-refreshers.webp",
+    "image": "/images/items/combo-fries-soft-drink.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -5580,7 +5580,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Fries + Any Refreshers with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": false,
-    "image": "/images/items/combo-fries-lemonade.webp",
+    "image": "/images/items/combo-fries-refreshers.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -5640,7 +5640,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "price": 199,
     "description": "Freshly handcrafted Fries + Lemonade with signature spices, premium ingredients and Cafe 7 house sauces.",
     "isVeg": true,
-    "image": "/images/items/spanish-latte.webp",
+    "image": "/images/items/combo-fries-lemonade.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [

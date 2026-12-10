@@ -126,7 +126,7 @@ export default function AsproMenuPage() {
     {
       id: 'chicken-crunch',
       name: 'Chicken Crunch Burgers',
-      image: getCategoryCover('chicken-crunch', '/images/hero_burger.webp'),
+      image: getCategoryCover('chicken-crunch', '/images/items/classic-big-crunch-burger.webp'),
       count: products.filter(p => (p.category === 'savories' || p.category === 'burgers') && p.subCategoryId === 'chicken-crunch').length,
     },
     {
@@ -174,7 +174,7 @@ export default function AsproMenuPage() {
     {
       id: 'combos',
       name: 'Chef Combos & Meals',
-      image: getCategoryCover('combos', '/images/hero_burger.webp'),
+      image: getCategoryCover('combos', '/images/items/combo-fries-soft-drink.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'combos').length,
     },
   ], [products, getCategoryCover]);
