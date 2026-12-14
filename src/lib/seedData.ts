@@ -174,6 +174,36 @@ export const WINGS_CUSTOMIZATION_GROUPS = [
   }
 ];
 
+export const COFFEE_CUSTOMIZATION_GROUPS = [
+  {
+    "id": "grp-coffee-addons",
+    "name": "Add-Ons & Extras",
+    "required": false,
+    "options": [
+      {
+        "id": "opt-extra-espresso-shot",
+        "name": "Extra Espresso Shot",
+        "price": 80
+      }
+    ]
+  }
+];
+
+export const MILKSHAKE_CUSTOMIZATION_GROUPS = [
+  {
+    "id": "grp-milkshake-addons",
+    "name": "Add-Ons & Extras",
+    "required": false,
+    "options": [
+      {
+        "id": "opt-extra-syrup",
+        "name": "Extra Syrup",
+        "price": 30
+      }
+    ]
+  }
+];
+
 export const SEED_PRODUCTS: MenuItem[] = [
   {
     "id": "prod-savories-1",
@@ -2227,70 +2257,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2310,70 +2284,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2393,70 +2311,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2476,70 +2338,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2559,70 +2365,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2642,70 +2392,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2726,70 +2420,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2810,70 +2448,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2893,70 +2475,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -2977,70 +2503,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -3060,70 +2530,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-coffee-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-espresso-shot",
+            "name": "Extra Espresso Shot",
+            "price": 80
           }
         ]
       }
@@ -3558,70 +2972,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
@@ -3641,70 +2999,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
@@ -3725,70 +3027,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
@@ -3808,70 +3054,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
@@ -3891,70 +3081,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
@@ -3974,70 +3108,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
@@ -4057,70 +3135,14 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-bev-size",
-        "name": "Choose Beverage Size",
-        "required": true,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-size-reg",
-            "name": "Regular (350ml)",
-            "price": 0
-          },
-          {
-            "id": "opt-size-large",
-            "name": "Large (500ml)",
-            "price": 40
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-sugar",
-        "name": "Sugar Preference",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-sugar-norm",
-            "name": "Standard Sweetness",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-less",
-            "name": "Less Sugar (50%)",
-            "price": 0
-          },
-          {
-            "id": "opt-sugar-none",
-            "name": "No Added Sugar",
-            "price": 0
-          }
-        ]
-      },
-      {
-        "id": "grp-bev-extras",
-        "name": "Add-On Syrup",
+        "id": "grp-milkshake-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
         "options": [
           {
-            "id": "opt-syrup-vanilla",
-            "name": "Extra Vanilla Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-caramel",
-            "name": "Extra Caramel Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-hazelnut",
-            "name": "Extra Hazelnut Syrup",
-            "price": 25
-          },
-          {
-            "id": "opt-syrup-fruit",
-            "name": "Extra Mint / Fruit Syrup",
-            "price": 25
+            "id": "opt-extra-syrup",
+            "name": "Extra Syrup",
+            "price": 30
           }
         ]
       }
