@@ -204,6 +204,20 @@ export const MILKSHAKE_CUSTOMIZATION_GROUPS = [
   }
 ];
 
+export const SOFT_DRINK_CUSTOMIZATION_GROUPS = [
+  {
+    "id": "grp-soft-drink-choice",
+    "name": "Choose Soft Drink",
+    "required": true,
+    "maxSelect": 1,
+    "options": [
+      { "id": "opt-pepsi", "name": "Pepsi", "price": 0 },
+      { "id": "opt-black-pepsi", "name": "Black Pepsi", "price": 0 },
+      { "id": "opt-7up", "name": "7UP", "price": 0 }
+    ]
+  }
+];
+
 export const SEED_PRODUCTS: MenuItem[] = [
   {
     "id": "prod-savories-1",
@@ -4512,12 +4526,36 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Chilled Soft Drinks",
     "subCategoryId": "soft-drinks",
     "price": 199,
-    "description": "Artisan crafted Soft Drinks prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Chilled aerated canned beverages — choose from Pepsi, Black Pepsi, or 7UP.",
     "isVeg": true,
     "image": "/images/items/chilled-beverages.webp",
     "isSpicy": false,
     "isAvailable": true,
-    "customizationGroups": []
+    "customizationGroups": [
+      {
+        "id": "grp-soft-drink-choice",
+        "name": "Choose Soft Drink",
+        "required": true,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-pepsi",
+            "name": "Pepsi",
+            "price": 0
+          },
+          {
+            "id": "opt-black-pepsi",
+            "name": "Black Pepsi",
+            "price": 0
+          },
+          {
+            "id": "opt-7up",
+            "name": "7UP",
+            "price": 0
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "prod-beverages-86",
