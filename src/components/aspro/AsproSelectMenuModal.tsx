@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
 import { MenuCategoryType } from '@/types/cafe7';
 
@@ -27,9 +28,18 @@ export const AsproSelectMenuModal: React.FC<AsproSelectMenuModalProps> = ({
 
       {/* Aspro Style Modal Dialog */}
       <div className="relative w-full max-w-[360px] z-10 pt-8 animate-in fade-in zoom-in-95 duration-150">
-          {/* 1. Floating Pill Header */}
+          {/* 1. Floating Pill Header with Cafe 7 Logo */}
           <div className="absolute top-0 inset-x-0 flex justify-center z-20">
-            <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-black rounded-full px-8 py-2.5 shadow-xl font-black font-serif text-base tracking-wider uppercase flex items-center gap-2">
+            <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-black rounded-full px-6 py-2 shadow-xl font-black font-serif text-base tracking-wider uppercase flex items-center gap-2.5">
+              <div className="relative w-7 h-7 shrink-0">
+                <Image
+                  src="/images/cafe7-logo.webp"
+                  alt="Cafe 7 Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
               <span>Cafe 7 Menu</span>
             </div>
           </div>

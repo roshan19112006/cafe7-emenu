@@ -12,6 +12,11 @@ export default function CartPage() {
     updateQuantity,
     removeItem,
     clearCart,
+    baseSubtotal,
+    isTakeaway,
+    setIsTakeaway,
+    takeawayFeePerItem,
+    takeawayCharge,
     subtotal,
     taxAmount,
     totalAmount,
@@ -80,12 +85,12 @@ export default function CartPage() {
         <div className="bg-white rounded-3xl border border-[#E8D8C6] p-5 sm:p-6 shadow-xs divide-y divide-[#E8D8C6]/70">
           {items.map(item => (
             <div key={item.cartItemId} className="py-4 first:pt-0 last:pb-0 flex gap-4">
-              <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-[#F4EEE7] border border-[#E8D8C6] flex-shrink-0">
+              <div className="relative w-20 h-20 rounded-2xl overflow-hidden bg-white border border-[#E8D8C6] flex-shrink-0 p-1">
                 <Image
                   src={item.product.image}
                   alt={item.product.name}
                   fill
-                  className="object-cover"
+                  className="object-contain p-1"
                   onError={(e: any) => {
                     e.target.src = item.product.category === 'burgers' ? '/images/hero_burger.webp' : '/images/items/latte.webp';
                   }}
@@ -125,9 +130,16 @@ export default function CartPage() {
                 )}
 
                 <div className="mt-3 flex items-center justify-between">
-                  <span className="text-base font-bold text-[#A97A55] font-serif">
-                    ₹{item.totalPrice.toFixed(2)}
-                  </span>
+                  <div>
+                    <span className="text-base font-bold text-[#A97A55] font-serif">
+                      ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
+                    </span>
+                    {isTakeaway && (
+                      <span className="ml-2 inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#B45309]/10 text-[#B45309]">
+                        +₹{takeawayFeePerItem * item.quantity} Takeaway
+                      </span>
+                    )}
+                  </div>
 
                   <div className="flex items-center bg-[#F4EEE7] border border-[#E8D8C6] rounded-full p-0.5">
                     <button
@@ -152,13 +164,55 @@ export default function CartPage() {
           ))}
         </div>
 
+        {/* Order Mode Calculator (Dine-In vs Takeaway +₹10/item) */}
+        <div className="bg-white rounded-3xl border border-[#E8D8C6] p-4 sm:p-5 shadow-xs space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#2F2622]">
+              Order Type
+            </span>
+            <span className="text-[11px] font-medium text-[#7C522E]">
+              Takeaway adds ₹{takeawayFeePerItem} per item
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsTakeaway(false)}
+              className={`py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+                !isTakeaway
+                  ? 'bg-[#2F2622] text-white border-[#2F2622] shadow-xs'
+                  : 'bg-[#FDFBF7] text-[#3B312C] border-[#E8D8C6] hover:bg-[#F5EBD9]'
+              }`}
+            >
+              Dine-In
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsTakeaway(true)}
+              className={`py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-bold border transition cursor-pointer ${
+                isTakeaway
+                  ? 'bg-[#B45309] text-white border-[#B45309] shadow-xs'
+                  : 'bg-[#FDFBF7] text-[#3B312C] border-[#E8D8C6] hover:bg-[#F5EBD9]'
+              }`}
+            >
+              Takeaway (+₹{takeawayFeePerItem}/item)
+            </button>
+          </div>
+        </div>
+
         {/* Pricing Summary */}
         <div className="bg-white rounded-3xl border border-[#E8D8C6] p-5 sm:p-6 shadow-xs space-y-3">
           <div className="space-y-2 text-xs sm:text-sm text-[#3B312C]/80">
             <div className="flex justify-between">
               <span>Items Subtotal</span>
-              <span className="font-semibold text-[#2F2622]">₹{subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-[#2F2622]">₹{baseSubtotal.toFixed(2)}</span>
             </div>
+            {isTakeaway && (
+              <div className="flex justify-between text-[#B45309] font-medium">
+                <span>Takeaway Charge (₹{takeawayFeePerItem} × {totalItemCount})</span>
+                <span className="font-semibold">+₹{takeawayCharge.toFixed(2)}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span>GST & Taxes (5%)</span>
               <span className="font-semibold text-[#2F2622]">₹{taxAmount.toFixed(2)}</span>
@@ -169,16 +223,20 @@ export default function CartPage() {
             </div>
           </div>
 
-          <div className="pt-3">
+          <div className="pt-3 space-y-3">
+            <div className="rounded-2xl bg-[#FFFDF8] border border-[#C88424]/40 p-4 text-center space-y-1">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#B45309]">
+                Order at the Bill Counter
+              </p>
+              <p className="text-xs sm:text-sm text-[#3B312C] leading-relaxed">
+                Please say the products you kept in your cart at the bill counter. There is no automatic message or order sender.
+              </p>
+            </div>
             <Link
-              href="/checkout"
-              className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#2F2622] to-[#443833] hover:from-[#A97A55] hover:to-[#8E643F] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-between group cursor-pointer"
+              href="/"
+              className="w-full py-3 px-6 rounded-full border border-[#E8D8C6] bg-[#FDFBF7] hover:bg-[#F5EBD9] text-[#2F2622] font-bold text-sm tracking-wide transition flex items-center justify-center gap-2"
             >
-              <span>Proceed to Checkout</span>
-              <span className="flex items-center gap-1 font-serif text-[#D2B08A]">
-                ₹{totalAmount.toFixed(2)}
-                <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </span>
+              <span>Back to Menu</span>
             </Link>
           </div>
         </div>

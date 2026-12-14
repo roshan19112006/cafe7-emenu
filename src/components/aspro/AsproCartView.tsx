@@ -2,23 +2,27 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowLeft, Trash2, Plus, Minus, ShoppingBag, UtensilsCrossed, ArrowRight } from 'lucide-react';
+import { ArrowLeft, Trash2, Plus, Minus, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 
 interface AsproCartViewProps {
   onBackToMenu: () => void;
-  onProceedToCheckout: () => void;
+  onProceedToCheckout?: () => void;
 }
 
 export const AsproCartView: React.FC<AsproCartViewProps> = ({
   onBackToMenu,
-  onProceedToCheckout,
 }) => {
   const {
     items,
     updateQuantity,
     removeItem,
     clearCart,
+    baseSubtotal,
+    isTakeaway,
+    setIsTakeaway,
+    takeawayFeePerItem,
+    takeawayCharge,
     subtotal,
     taxAmount,
     totalAmount,
@@ -143,9 +147,16 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
                       )}
 
                       <div className="mt-2 flex items-center justify-between">
-                        <span className="text-xs sm:text-sm font-bold font-serif text-[#A97A55]">
-                          ₹{item.totalPrice.toFixed(2)}
-                        </span>
+                        <div>
+                          <span className="text-xs sm:text-sm font-bold font-serif text-[#C47709]">
+                            ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
+                          </span>
+                          {isTakeaway && (
+                            <span className="ml-1.5 text-[10px] font-semibold text-[#91540A] bg-[#F3DDB9] px-1.5 py-0.5 rounded-full">
+                              +₹{takeawayFeePerItem * item.quantity} Takeaway
+                            </span>
+                          )}
+                        </div>
 
                         {/* Inline Stepper */}
                         <div className="flex items-center bg-[#F4EEE7] border border-[#E8D8C6] rounded-full p-0.5">
@@ -232,9 +243,16 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
                       )}
 
                       <div className="mt-2 flex items-center justify-between">
-                        <span className="text-xs sm:text-sm font-bold font-serif text-[#A97A55]">
-                          ₹{item.totalPrice.toFixed(2)}
-                        </span>
+                        <div>
+                          <span className="text-xs sm:text-sm font-bold font-serif text-[#C47709]">
+                            ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
+                          </span>
+                          {isTakeaway && (
+                            <span className="ml-1.5 text-[10px] font-semibold text-[#91540A] bg-[#F3DDB9] px-1.5 py-0.5 rounded-full">
+                              +₹{takeawayFeePerItem * item.quantity} Takeaway
+                            </span>
+                          )}
+                        </div>
 
                         <div className="flex items-center bg-[#F4EEE7] border border-[#E8D8C6] rounded-full p-0.5">
                           <button
@@ -270,14 +288,57 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
 
         </div>
 
-        {/* Right Column Summary & Checkout (Sticky on Desktop) */}
+        {/* Right Column Summary & Takeaway Calculator (Sticky on Desktop) */}
         <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+          {/* Takeaway Price Calculator Toggle Button */}
+          <div className="bg-white rounded-xl border border-[#E8D5B7] p-4 shadow-xs space-y-2.5">
+            <span className="block text-xs font-bold uppercase tracking-wide text-[#91540A]">
+              Order Type
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setIsTakeaway(false)}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                  !isTakeaway
+                    ? 'bg-[#C47709] text-white border-[#C47709] shadow-xs'
+                    : 'bg-[#FAF4E8] text-[#5B3A12] border-[#E8D5B7] hover:bg-[#F3E7D2]'
+                }`}
+              >
+                Dine-In
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsTakeaway(true)}
+                className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1 ${
+                  isTakeaway
+                    ? 'bg-[#C47709] text-white border-[#C47709] shadow-xs'
+                    : 'bg-[#FAF4E8] text-[#5B3A12] border-[#E8D5B7] hover:bg-[#F3E7D2]'
+                }`}
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Takeaway (+₹10/item)</span>
+              </button>
+            </div>
+            <p className="text-[11px] text-[#7A6144]">
+              {isTakeaway
+                ? `Takeaway selected: ₹10 added for each product (${totalItemCount} ${totalItemCount === 1 ? 'item' : 'items'} = +₹${takeawayCharge}).`
+                : 'Tap Takeaway to add ₹10 per product and calculate takeaway total.'}
+            </p>
+          </div>
+
           {/* Centered Total Box */}
           <div className="bg-white rounded-xl border border-[#E8D5B7] p-4 sm:p-5 text-center shadow-xs space-y-1.5">
             <div className="flex justify-between text-xs sm:text-sm text-[#7A6144]">
-              <span>Subtotal</span>
-              <span>₹{subtotal.toFixed(2)}</span>
+              <span>Items Subtotal</span>
+              <span>₹{baseSubtotal.toFixed(2)}</span>
             </div>
+            {isTakeaway && (
+              <div className="flex justify-between text-xs sm:text-sm font-semibold text-[#C47709]">
+                <span>Takeaway Charge (₹10 × {totalItemCount})</span>
+                <span>+₹{takeawayCharge.toFixed(2)}</span>
+              </div>
+            )}
             <div className="flex justify-between text-xs sm:text-sm text-[#7A6144]">
               <span>Taxes &amp; GST (5%)</span>
               <span>₹{taxAmount.toFixed(2)}</span>
@@ -288,19 +349,16 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="space-y-2 pt-1">
-            <button
-              type="button"
-              onClick={onProceedToCheckout}
-              className="w-full py-3.5 px-6 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white font-bold text-sm tracking-wide shadow-md transition flex items-center justify-between cursor-pointer"
-            >
-              <span>Proceed to Checkout</span>
-              <span className="flex items-center gap-1 font-serif text-[#FFF4DE]">
-                ₹{totalAmount.toFixed(2)}
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </span>
-            </button>
+          {/* Bill Counter Instructions (No Automatic Message Sender) */}
+          <div className="space-y-2.5 pt-1">
+            <div className="rounded-2xl border-2 border-[#C47709]/60 bg-[#F6EDE0] p-4 text-center space-y-1.5 shadow-xs">
+              <p className="text-xs sm:text-sm font-bold font-serif text-[#91540A] uppercase tracking-wide">
+                Order at the Bill Counter
+              </p>
+              <p className="text-xs text-[#3D2A15] leading-relaxed font-medium">
+                Please say the products you kept in your cart at the bill counter. There is no automatic message or order sender.
+              </p>
+            </div>
 
             <button
               type="button"

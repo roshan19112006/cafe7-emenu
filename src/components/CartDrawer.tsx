@@ -15,6 +15,11 @@ export const CartDrawer: React.FC = () => {
     updateQuantity,
     removeItem,
     clearCart,
+    baseSubtotal,
+    isTakeaway,
+    setIsTakeaway,
+    takeawayFeePerItem,
+    takeawayCharge,
     subtotal,
     taxAmount,
     totalAmount,
@@ -140,9 +145,16 @@ export const CartDrawer: React.FC = () => {
 
                       {/* Price & Quantity Controls */}
                       <div className="mt-2.5 flex items-center justify-between">
-                        <span className="text-xs sm:text-sm font-bold text-[#A97A55] font-serif">
-                          ₹{item.totalPrice}
-                        </span>
+                        <div>
+                          <span className="text-xs sm:text-sm font-bold text-[#A97A55] font-serif">
+                            ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
+                          </span>
+                          {isTakeaway && (
+                            <span className="ml-1.5 inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#B45309]/10 text-[#B45309]">
+                              +₹{takeawayFeePerItem * item.quantity} Takeaway
+                            </span>
+                          )}
+                        </div>
 
                         <div className="flex items-center bg-white border border-[#E8D8C6] rounded-full p-0.5 shadow-2xs">
                           <button
@@ -170,14 +182,46 @@ export const CartDrawer: React.FC = () => {
               )}
             </div>
 
-            {/* Footer Summary & Checkout Button */}
+            {/* Footer Summary & Bill Counter Notice */}
             {items.length > 0 && (
               <div className="p-5 sm:p-6 bg-white border-t border-[#E8D8C6] space-y-3 shadow-lg">
+                {/* Order Mode Toggle */}
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsTakeaway(false)}
+                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                      !isTakeaway
+                        ? 'bg-[#2F2622] text-white border-[#2F2622]'
+                        : 'bg-[#FDFBF7] text-[#3B312C] border-[#E8D8C6] hover:bg-[#F5EBD9]'
+                    }`}
+                  >
+                    Dine-In
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsTakeaway(true)}
+                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                      isTakeaway
+                        ? 'bg-[#B45309] text-white border-[#B45309]'
+                        : 'bg-[#FDFBF7] text-[#3B312C] border-[#E8D8C6] hover:bg-[#F5EBD9]'
+                    }`}
+                  >
+                    Takeaway (+₹{takeawayFeePerItem}/item)
+                  </button>
+                </div>
+
                 <div className="space-y-1.5 text-xs text-[#3B312C]/80">
                   <div className="flex justify-between">
                     <span>Items Subtotal</span>
-                    <span className="font-semibold text-[#2F2622]">₹{subtotal.toFixed(2)}</span>
+                    <span className="font-semibold text-[#2F2622]">₹{baseSubtotal.toFixed(2)}</span>
                   </div>
+                  {isTakeaway && (
+                    <div className="flex justify-between text-[#B45309] font-medium">
+                      <span>Takeaway Charge (₹{takeawayFeePerItem} × {totalItemCount})</span>
+                      <span className="font-semibold">+₹{takeawayCharge.toFixed(2)}</span>
+                    </div>
+                  )}
                   <div className="flex justify-between">
                     <span>Taxes & GST (5%)</span>
                     <span className="font-semibold text-[#2F2622]">₹{taxAmount.toFixed(2)}</span>
@@ -188,26 +232,31 @@ export const CartDrawer: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-2 flex gap-2">
+                <div className="rounded-xl bg-[#FFFDF8] border border-[#C88424]/40 p-3 text-center space-y-0.5">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
+                    Order at the Bill Counter
+                  </p>
+                  <p className="text-[11px] text-[#3B312C] leading-snug">
+                    Please say the products you kept in your cart at the bill counter. There is no automatic message or order sender.
+                  </p>
+                </div>
+
+                <div className="pt-1 flex gap-2">
                   <button
                     onClick={clearCart}
-                    className="py-3 px-3.5 rounded-full border border-stone-300 hover:border-stone-400 text-stone-500 hover:text-stone-700 text-xs font-semibold transition cursor-pointer"
+                    className="py-2.5 px-4 rounded-full border border-stone-300 hover:border-stone-400 text-stone-500 hover:text-stone-700 text-xs font-semibold transition cursor-pointer"
                     title="Clear cart"
                   >
                     Clear
                   </button>
 
-                  <Link
-                    href="/checkout"
+                  <button
+                    type="button"
                     onClick={() => setIsCartDrawerOpen(false)}
-                    className="flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-[#2F2622] to-[#443833] hover:from-[#A97A55] hover:to-[#8E643F] text-white font-bold text-xs sm:text-sm flex items-center justify-between transition-all cursor-pointer shadow-md group"
+                    className="flex-1 py-2.5 px-5 rounded-full bg-[#2F2622] hover:bg-[#A97A55] text-white font-bold text-xs sm:text-sm transition-all cursor-pointer shadow-xs"
                   >
-                    <span>Proceed to Checkout</span>
-                    <span className="flex items-center gap-1 font-serif text-sm text-[#D2B08A] group-hover:translate-x-0.5 transition-transform">
-                      ₹{totalAmount.toFixed(2)}
-                      <ArrowRight className="w-4 h-4 ml-1" />
-                    </span>
-                  </Link>
+                    Add More Items
+                  </button>
                 </div>
               </div>
             )}

@@ -15,6 +15,11 @@ interface CartContextType {
   removeItem: (cartItemId: string) => void;
   clearCart: () => void;
   totalItemCount: number;
+  baseSubtotal: number;
+  isTakeaway: boolean;
+  setIsTakeaway: (takeaway: boolean) => void;
+  takeawayFeePerItem: number;
+  takeawayCharge: number;
   subtotal: number;
   taxAmount: number; // 5% GST
   totalAmount: number;
@@ -28,10 +33,13 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = 'cafe7_active_cart';
 const TABLE_STORAGE_KEY = 'cafe7_table_number';
+const TAKEAWAY_STORAGE_KEY = 'cafe7_is_takeaway';
+const TAKEAWAY_FEE_PER_ITEM = 10;
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [items, setItems] = useState<CartItem[]>([]);
   const [tableNumber, setTableNumberState] = useState<string>('');
+  const [isTakeaway, setIsTakeawayState] = useState<boolean>(false);
   const [isCartDrawerOpen, setIsCartDrawerOpen] = useState<boolean>(false);
   const [isInitialized, setIsInitialized] = useState<boolean>(false);
 
@@ -52,10 +60,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       }
 
-      // 2. Load stored cart
+      // 2. Load stored cart & takeaway preference
       const storedCart = localStorage.getItem(CART_STORAGE_KEY);
       if (storedCart) {
         setItems(JSON.parse(storedCart));
+      }
+      const storedTakeaway = localStorage.getItem(TAKEAWAY_STORAGE_KEY);
+      if (storedTakeaway === 'true') {
+        setIsTakeawayState(true);
       }
     } catch (e) {
       console.warn('Error reading cart from localStorage:', e);
@@ -79,6 +91,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setTableNumberState(table);
     try {
       localStorage.setItem(TABLE_STORAGE_KEY, table);
+    } catch {}
+  };
+
+  const setIsTakeaway = (takeaway: boolean) => {
+    setIsTakeawayState(takeaway);
+    try {
+      localStorage.setItem(TAKEAWAY_STORAGE_KEY, String(takeaway));
     } catch {}
   };
 
@@ -155,9 +174,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {}
   };
 
-  // Calculations
+  // Calculations (Takeaway increases each product price by ₹10)
   const totalItemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.totalPrice, 0);
+  const baseSubtotal = items.reduce((sum, item) => sum + item.totalPrice, 0);
+  const takeawayCharge = isTakeaway ? totalItemCount * TAKEAWAY_FEE_PER_ITEM : 0;
+  const subtotal = baseSubtotal + takeawayCharge;
   const taxAmount = Math.round(subtotal * 0.05 * 100) / 100; // 5% GST
   const totalAmount = Math.round((subtotal + taxAmount) * 100) / 100;
 
@@ -170,6 +191,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         removeItem,
         clearCart,
         totalItemCount,
+        baseSubtotal,
+        isTakeaway,
+        setIsTakeaway,
+        takeawayFeePerItem: TAKEAWAY_FEE_PER_ITEM,
+        takeawayCharge,
         subtotal,
         taxAmount,
         totalAmount,
