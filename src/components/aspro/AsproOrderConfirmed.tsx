@@ -181,7 +181,7 @@ export const AsproOrderConfirmed: React.FC<AsproOrderConfirmedProps> = ({
                       </div>
                     )}
                   </div>
-                  <div className="font-serif font-bold text-[#2F2622]">
+                  <div className="font-sans font-bold text-[#2F2622]">
                     ₹{Number(item.itemTotal).toFixed(2)}
                   </div>
                 </div>
@@ -199,7 +199,7 @@ export const AsproOrderConfirmed: React.FC<AsproOrderConfirmedProps> = ({
               </div>
               <div className="pt-1 border-t border-[#E8D8C6] flex justify-between font-bold text-sm text-[#2F2622]">
                 <span>Grand Total</span>
-                <span className="font-serif text-base text-[#A97A55]">
+                <span className="font-sans text-base text-[#A97A55]">
                   ₹{Number(order.totalAmount).toFixed(2)}
                 </span>
               </div>

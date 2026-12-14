@@ -34,7 +34,7 @@ export const FloatingCartBar: React.FC = () => {
               <span className="block text-xs uppercase tracking-wider text-stone-300 font-medium">
                 {totalItemCount} {totalItemCount === 1 ? 'Item' : 'Items'} Added
               </span>
-              <span className="block text-sm font-bold font-serif text-[#D2B08A]">
+              <span className="block text-sm font-bold font-sans text-[#D2B08A]">
                 ₹{totalAmount.toFixed(2)}
               </span>
             </div>

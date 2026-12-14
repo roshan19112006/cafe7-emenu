@@ -33,7 +33,7 @@ body {
 }
 
 h1, h2, h3, h4, .font-serif {
-  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-family: var(--font-playfair), var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 /* Custom scrollbars */

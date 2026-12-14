@@ -148,7 +148,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
 
                       <div className="mt-2 flex items-center justify-between">
                         <div>
-                          <span className="text-xs sm:text-sm font-bold font-serif text-[#C47709]">
+                          <span className="text-xs sm:text-sm font-bold font-sans text-[#C47709]">
                             ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
                           </span>
                           {isTakeaway && (
@@ -244,7 +244,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
 
                       <div className="mt-2 flex items-center justify-between">
                         <div>
-                          <span className="text-xs sm:text-sm font-bold font-serif text-[#C47709]">
+                          <span className="text-xs sm:text-sm font-bold font-sans text-[#C47709]">
                             ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
                           </span>
                           {isTakeaway && (
@@ -345,7 +345,7 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
             </div>
             <div className="pt-2 border-t border-[#E8D5B7] flex justify-between items-baseline font-bold text-[#3D2A15]">
               <span className="text-sm">Total</span>
-              <span className="text-xl font-serif text-[#C47709]">₹{totalAmount.toFixed(2)}</span>
+              <span className="text-xl font-sans text-[#C47709]">₹{totalAmount.toFixed(2)}</span>
             </div>
           </div>
 

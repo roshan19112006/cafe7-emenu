@@ -227,7 +227,7 @@ export const AsproCheckoutView: React.FC<AsproCheckoutViewProps> = ({
             </div>
             <div className="pt-2 border-t border-[#E8D5B7] flex justify-between font-bold text-[#3D2A15]">
               <span>Total Payable</span>
-              <span className="font-serif text-base text-[#C47709]">₹{totalAmount.toFixed(2)}</span>
+              <span className="font-sans text-base text-[#C47709]">₹{totalAmount.toFixed(2)}</span>
             </div>
           </div>
 

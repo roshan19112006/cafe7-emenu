@@ -173,7 +173,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
 
             <div className="bg-white border border-[#E8D5B7] rounded-xl px-5 py-2.5 text-center sm:text-right w-full max-w-xs sm:w-auto mx-auto sm:mx-0 shadow-xs">
               <span className="text-[10px] uppercase font-bold text-[#9A7F5E] tracking-wider block">Total Price</span>
-              <span className="text-2xl font-bold font-serif text-[#C47709]">
+              <span className="text-2xl font-bold font-sans text-[#C47709]">
                 ₹{totalPrice}
               </span>
             </div>
@@ -228,7 +228,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                           {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                           <span>{opt.name}</span>
                           {opt.price > 0 && (
-                            <span className="text-[10px] opacity-85 font-serif">
+                            <span className="text-[10px] opacity-85 font-sans">
                               (+₹{opt.price})
                             </span>
                           )}
@@ -267,7 +267,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
           }`}
         >
           <span>{isAdded ? 'Added to Cart!' : 'Add to Order'}</span>
-          <span className="font-serif text-base tracking-wide text-[#FFF4DE]">
+          <span className="font-sans font-bold text-base tracking-wide text-[#FFF4DE]">
             ₹{totalPrice}
           </span>
         </button>
@@ -309,7 +309,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                 </div>
                 <div className="p-1 bg-white">
                   <p className="text-[10px] font-bold text-[#3D2A15] truncate">{sib.name}</p>
-                  <p className="text-[9px] text-[#C47709] font-serif font-bold">₹{sib.price}</p>
+                  <p className="text-[9px] text-[#C47709] font-sans font-bold">₹{sib.price}</p>
                 </div>
               </button>
             );

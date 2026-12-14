@@ -285,7 +285,7 @@ export default function OrderConfirmationPage() {
                     </div>
                   )}
                 </div>
-                <div className="font-serif font-bold text-[#2F2622] whitespace-nowrap">
+                <div className="font-sans font-bold text-[#2F2622] whitespace-nowrap">
                   ₹{Number(item.itemTotal).toFixed(2)}
                 </div>
               </div>
@@ -304,7 +304,7 @@ export default function OrderConfirmationPage() {
             </div>
             <div className="pt-3 border-t border-[#E8D8C6] flex justify-between items-baseline text-base font-bold text-[#2F2622]">
               <span>Grand Total</span>
-              <span className="font-serif text-xl text-[#A97A55]">
+              <span className="font-sans text-xl text-[#A97A55]">
                 ₹{Number(order.totalAmount).toFixed(2)}
               </span>
             </div>

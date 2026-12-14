@@ -172,7 +172,7 @@ export const AsproProductGrid: React.FC<AsproProductGridProps> = ({
 
               {/* Card Footer: Price (Left) & Plus Button (Right) */}
               <div className="px-2.5 pb-2.5 pt-1.5 flex items-center justify-between border-t border-[#E8D5B7]/60">
-                <span className="text-sm font-bold font-serif text-[#C47709]">
+                <span className="text-sm font-bold font-sans text-[#C47709]">
                   ₹{product.price}
                 </span>
 

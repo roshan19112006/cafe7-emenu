@@ -118,7 +118,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         <div className="mt-3 pt-3 border-t border-[#E8D8C6]/60 flex items-center justify-between gap-2">
           <div className="flex flex-col">
             <span className="text-[10px] uppercase tracking-wider text-[#3B312C]/60 font-medium">Price</span>
-            <span className="text-base sm:text-lg font-bold text-[#A97A55] font-serif">
+            <span className="text-base sm:text-lg font-bold text-[#A97A55] font-sans">
               ₹{product.price}
             </span>
           </div>

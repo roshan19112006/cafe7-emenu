@@ -311,7 +311,7 @@ export default function CheckoutPage() {
                         </div>
                       )}
                     </div>
-                    <div className="font-serif font-bold text-[#2F2622] whitespace-nowrap">
+                    <div className="font-sans font-bold text-[#2F2622] whitespace-nowrap">
                       ₹{item.totalPrice.toFixed(2)}
                     </div>
                   </div>
@@ -330,7 +330,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="pt-3 border-t border-[#E8D8C6] flex justify-between items-baseline text-base font-bold text-[#2F2622]">
                   <span>Total Amount</span>
-                  <span className="font-serif text-xl text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
+                  <span className="font-sans text-xl text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
                 </div>
               </div>
 

@@ -131,7 +131,7 @@ export default function CartPage() {
 
                 <div className="mt-3 flex items-center justify-between">
                   <div>
-                    <span className="text-base font-bold text-[#A97A55] font-serif">
+                    <span className="text-base font-bold text-[#A97A55] font-sans">
                       ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
                     </span>
                     {isTakeaway && (
@@ -219,7 +219,7 @@ export default function CartPage() {
             </div>
             <div className="pt-3 border-t border-[#E8D8C6] flex justify-between items-baseline text-base font-bold text-[#2F2622]">
               <span>Final Total</span>
-              <span className="font-serif text-xl text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
+              <span className="font-sans text-xl text-[#A97A55]">₹{totalAmount.toFixed(2)}</span>
             </div>
           </div>
 

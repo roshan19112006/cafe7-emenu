@@ -146,7 +146,7 @@ export const CartDrawer: React.FC = () => {
                       {/* Price & Quantity Controls */}
                       <div className="mt-2.5 flex items-center justify-between">
                         <div>
-                          <span className="text-xs sm:text-sm font-bold text-[#A97A55] font-serif">
+                          <span className="text-xs sm:text-sm font-bold text-[#A97A55] font-sans">
                             ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
                           </span>
                           {isTakeaway && (
@@ -228,7 +228,7 @@ export const CartDrawer: React.FC = () => {
                   </div>
                   <div className="pt-2 border-t border-[#E8D8C6] flex justify-between text-sm sm:text-base font-bold text-[#2F2622]">
                     <span>Total Amount</span>
-                    <span className="font-serif text-[#A97A55] text-lg">₹{totalAmount.toFixed(2)}</span>
+                    <span className="font-sans text-[#A97A55] text-lg">₹{totalAmount.toFixed(2)}</span>
                   </div>
                 </div>
 

@@ -938,7 +938,7 @@ export default function AdminDashboardPage() {
                           {product.name}
                         </h4>
                       </div>
-                      <span className="text-base font-bold font-serif text-[#A97A55] whitespace-nowrap">
+                      <span className="text-base font-bold font-sans text-[#A97A55] whitespace-nowrap">
                         ₹{product.price}
                       </span>
                     </div>
@@ -1100,7 +1100,7 @@ export default function AdminDashboardPage() {
                                   <strong className="text-[#A97A55] mr-1">{it.quantity}x</strong>
                                   {it.name}
                                 </span>
-                                <span className="font-serif">₹{Number(it.itemTotal).toFixed(2)}</span>
+                                <span className="font-sans">₹{Number(it.itemTotal).toFixed(2)}</span>
                               </div>
                               {it.selectedOptions && it.selectedOptions.length > 0 && (
                                 <div className="text-[11px] text-stone-500 pl-4">
@@ -1774,7 +1774,7 @@ export default function AdminDashboardPage() {
                               <span className="text-xs sm:text-sm font-bold text-[#2F2622]">
                                 {addon.name}
                               </span>
-                              <span className="text-xs font-serif font-bold text-[#A97A55]">
+                              <span className="text-xs font-sans font-bold text-[#A97A55]">
                                 {addon.price > 0 ? `+₹${addon.price}` : 'Free'}
                               </span>
                             </div>

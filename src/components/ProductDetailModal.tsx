@@ -186,7 +186,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 </div>
                 <div className="text-right">
                   <span className="text-xs uppercase tracking-wider text-[#3B312C]/60 block font-medium">Base</span>
-                  <span className="text-xl sm:text-2xl font-bold text-[#A97A55] font-serif whitespace-nowrap">
+                  <span className="text-xl sm:text-2xl font-bold text-[#A97A55] font-sans whitespace-nowrap">
                     ₹{product.price}
                   </span>
                 </div>
@@ -324,7 +324,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               }`}
             >
               <span>{isSuccess ? 'Added to Order!' : 'Add to Cart'}</span>
-              <span className="font-serif text-base tracking-wide text-[#D2B08A]">
+              <span className="font-sans font-bold text-base tracking-wide text-[#D2B08A]">
                 ₹{totalPrice}
               </span>
             </button>
