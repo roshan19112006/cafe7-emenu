@@ -15,12 +15,12 @@ export const BURGER_CUSTOMIZATION_GROUPS = [
       {
         "id": "opt-extra-sauce",
         "name": "Extra Sauce",
-        "price": 20
+        "price": 30
       },
       {
         "id": "opt-extra-toppings",
         "name": "Extra Toppings",
-        "price": 25
+        "price": 30
       }
     ]
   },
@@ -132,12 +132,12 @@ export const WRAP_CUSTOMIZATION_GROUPS = [
       {
         "id": "opt-extra-sauce",
         "name": "Extra Sauce",
-        "price": 20
+        "price": 30
       },
       {
         "id": "opt-extra-toppings",
         "name": "Extra Toppings",
-        "price": 25
+        "price": 30
       }
     ]
   },
@@ -246,12 +246,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -307,12 +307,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -367,12 +367,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -427,12 +427,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -487,12 +487,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -547,12 +547,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -608,12 +608,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -668,12 +668,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -729,12 +729,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -790,12 +790,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -851,12 +851,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -911,12 +911,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -971,12 +971,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -1031,12 +1031,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -1091,12 +1091,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -1146,12 +1146,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -1201,12 +1201,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -1257,12 +1257,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
@@ -1312,12 +1312,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
           {
             "id": "opt-extra-sauce",
             "name": "Extra Sauce",
-            "price": 20
+            "price": 30
           },
           {
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
-            "price": 25
+            "price": 30
           }
         ]
       },
