@@ -90,7 +90,7 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
                 type="button"
                 onClick={() => onQuickSelectMenu('savories')}
                 className={`px-4 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                  activeCategoryType !== 'beverages'
+                  activeCategoryType !== 'beverages' && activeCategoryType !== 'desserts'
                     ? 'bg-[#C47709] text-white shadow-2xs'
                     : 'text-[#6F583D] hover:text-[#9A5C08]'
                 }`}
@@ -106,7 +106,18 @@ export const AsproHeader: React.FC<AsproHeaderProps> = ({
                     : 'text-[#6F583D] hover:text-[#9A5C08]'
                 }`}
               >
-                Beverage
+                Beverages
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickSelectMenu('desserts')}
+                className={`px-4 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  activeCategoryType === 'desserts'
+                    ? 'bg-[#C47709] text-white shadow-2xs'
+                    : 'text-[#6F583D] hover:text-[#9A5C08]'
+                }`}
+              >
+                Desserts
               </button>
             </nav>
           )}

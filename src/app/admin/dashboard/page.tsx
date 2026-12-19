@@ -36,9 +36,9 @@ import {
 } from 'lucide-react';
 import { MenuItem, MenuCategoryType, Order, OrderStatus, CustomizationGroup } from '@/types/cafe7';
 
-type AdminTab = 'savories' | 'beverages' | 'orders' | 'qr' | 'settings';
+type AdminTab = 'savories' | 'beverages' | 'desserts' | 'orders' | 'qr' | 'settings';
 
-const SUBCATEGORY_OPTIONS: Record<'savories' | 'beverages', { id: string; name: string }[]> = {
+const SUBCATEGORY_OPTIONS: Record<'savories' | 'beverages' | 'desserts', { id: string; name: string }[]> = {
   savories: [
     { id: 'chicken-crunch', name: 'Chicken Crunch Burgers' },
     { id: 'grilled-chicken', name: 'Gourmet Grilled Burgers' },
@@ -57,6 +57,11 @@ const SUBCATEGORY_OPTIONS: Record<'savories' | 'beverages', { id: string; name: 
     { id: 'fresh-juices', name: 'Fresh Juices & Coolers' },
     { id: 'iced-tea', name: 'Artisan Iced Tea' },
     { id: 'soft-drinks', name: 'Chilled Soft Drinks' },
+  ],
+  desserts: [
+    { id: 'ice-cream-delights', name: 'Ice Cream Delights' },
+    { id: 'brownie-sundaes', name: 'Brownie Sundaes' },
+    { id: 'cheesecake-bites', name: 'Cheesecake Bites' },
   ],
 };
 
@@ -199,15 +204,23 @@ export default function AdminDashboardPage() {
   // Open Add Product Modal
   const handleOpenAddModal = (category: MenuCategoryType) => {
     setEditingProduct(null);
+    const normalized: 'savories' | 'beverages' | 'desserts' =
+      category === 'beverages' ? 'beverages' : category === 'desserts' ? 'desserts' : 'savories';
+    const firstSub = SUBCATEGORY_OPTIONS[normalized][0];
     setModalFormData({
       name: '',
-      category,
-      subCategory: category === 'beverages' ? 'Hot & Cold Coffee' : 'Chicken Crunch Burgers',
-      subCategoryId: category === 'beverages' ? 'hot-coffee' : 'chicken-crunch',
-      price: category === 'beverages' ? 149 : 249,
+      category: normalized,
+      subCategory: firstSub.name,
+      subCategoryId: firstSub.id,
+      price: normalized === 'beverages' ? 149 : normalized === 'desserts' ? 169 : 249,
       description: '',
-      isVeg: category === 'beverages',
-      image: category === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/hero_burger.webp',
+      isVeg: normalized === 'beverages' || normalized === 'desserts',
+      image:
+        normalized === 'beverages'
+          ? '/images/items/spanish-latte.webp'
+          : normalized === 'desserts'
+          ? '/images/items/dessert-affogato.webp'
+          : '/images/hero_burger.webp',
       badge: '',
       isSpicy: false,
       isAvailable: true,
@@ -219,8 +232,12 @@ export default function AdminDashboardPage() {
 
   // Open Edit Product Modal
   const handleOpenEditModal = (product: MenuItem) => {
-    const normalizedCategory: 'savories' | 'beverages' =
-      product.category === 'beverages' ? 'beverages' : 'savories';
+    const normalizedCategory: 'savories' | 'beverages' | 'desserts' =
+      product.category === 'beverages'
+        ? 'beverages'
+        : product.category === 'desserts'
+        ? 'desserts'
+        : 'savories';
     const validSubs = SUBCATEGORY_OPTIONS[normalizedCategory];
     const matchedSub =
       validSubs.find(s => s.id === product.subCategoryId) || validSubs[0];
@@ -321,7 +338,8 @@ export default function AdminDashboardPage() {
 
   // Global Add-Ons bulk actions (across all items in active tab)
   const handleBulkRemoveAddon = async (optionName: string) => {
-    if (!confirm(`Remove "${optionName}" from all ${activeTab === 'beverages' ? 'Beverage' : 'Food'} items?`)) {
+    const label = activeTab === 'beverages' ? 'Beverage' : activeTab === 'desserts' ? 'Dessert' : 'Food';
+    if (!confirm(`Remove "${optionName}" from all ${label} items?`)) {
       return;
     }
     setAddonBusy(true);
@@ -332,7 +350,7 @@ export default function AdminDashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'bulk-remove-addon',
-          category: activeTab === 'beverages' ? 'beverages' : 'savories',
+          category: activeTab === 'beverages' ? 'beverages' : activeTab === 'desserts' ? 'desserts' : 'savories',
           optionName,
         }),
       });
@@ -357,7 +375,7 @@ export default function AdminDashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'bulk-edit-addon',
-          category: activeTab === 'beverages' ? 'beverages' : 'savories',
+          category: activeTab === 'beverages' ? 'beverages' : activeTab === 'desserts' ? 'desserts' : 'savories',
           optionName: addonEditTarget.originalName,
           newName: addonEditTarget.name.trim(),
           newPrice: Number(addonEditTarget.price) || 0,
@@ -608,10 +626,11 @@ export default function AdminDashboardPage() {
     img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
   };
 
-  // Filtered Products for savories/beverage tabs
+  // Filtered Products for savories/beverages/desserts tabs
   const displayedProducts = products.filter(p => {
-    if (activeTab === 'savories' && p.category === 'beverages') return false;
+    if (activeTab === 'savories' && (p.category === 'beverages' || p.category === 'desserts')) return false;
     if (activeTab === 'beverages' && p.category !== 'beverages') return false;
+    if (activeTab === 'desserts' && p.category !== 'desserts') return false;
     if (productSearch.trim()) {
       const q = productSearch.toLowerCase();
       return (
@@ -627,7 +646,11 @@ export default function AdminDashboardPage() {
   const uniqueTabAddons = React.useMemo(() => {
     const map = new Map<string, { name: string; price: number; groupName: string; count: number }>();
     const tabItems = products.filter(p =>
-      activeTab === 'beverages' ? p.category === 'beverages' : p.category !== 'beverages'
+      activeTab === 'beverages'
+        ? p.category === 'beverages'
+        : activeTab === 'desserts'
+        ? p.category === 'desserts'
+        : p.category !== 'beverages' && p.category !== 'desserts'
     );
     for (const p of tabItems) {
       const seenInItem = new Set<string>();
@@ -750,7 +773,7 @@ export default function AdminDashboardPage() {
             <Utensils className="w-4 h-4" />
             <span>Food Management</span>
             <span className="text-[11px] bg-black/30 px-1.5 py-0.2 rounded-full">
-              {products.filter(p => p.category !== 'beverages').length}
+              {products.filter(p => p.category !== 'beverages' && p.category !== 'desserts').length}
             </span>
           </button>
 
@@ -769,6 +792,23 @@ export default function AdminDashboardPage() {
             <span>Beverage Management</span>
             <span className="text-[11px] bg-black/30 px-1.5 py-0.2 rounded-full">
               {products.filter(p => p.category === 'beverages').length}
+            </span>
+          </button>
+
+          <button
+            onClick={() => {
+              setActiveTab('desserts');
+              setProductSearch('');
+            }}
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+              activeTab === 'desserts'
+                ? 'bg-[#A97A55] text-white shadow-sm'
+                : 'hover:bg-white/5 text-stone-300'
+            }`}
+          >
+            <span>Desserts Management</span>
+            <span className="text-[11px] bg-black/30 px-1.5 py-0.2 rounded-full">
+              {products.filter(p => p.category === 'desserts').length}
             </span>
           </button>
 
@@ -833,9 +873,9 @@ export default function AdminDashboardPage() {
           </div>
         )}
         {/* ========================================================= */}
-        {/* TAB 1 & 2: SAVORIES & BEVERAGES MANAGEMENT                */}
+        {/* TAB 1, 2 & 3: SAVORIES, BEVERAGES & DESSERTS MANAGEMENT   */}
         {/* ========================================================= */}
-        {(activeTab === 'savories' || activeTab === 'beverages') && (
+        {(activeTab === 'savories' || activeTab === 'beverages' || activeTab === 'desserts') && (
           <div className="space-y-6">
             {/* Action Bar */}
             <div className="bg-white p-4 sm:p-5 rounded-2xl border border-[#E8D8C6] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -845,7 +885,13 @@ export default function AdminDashboardPage() {
                   type="text"
                   value={productSearch}
                   onChange={e => setProductSearch(e.target.value)}
-                  placeholder={`Search ${activeTab === 'savories' ? 'burgers, wraps, wings, fries...' : 'beverages, coffees...'}`}
+                  placeholder={`Search ${
+                    activeTab === 'savories'
+                      ? 'burgers, wraps, wings, fries...'
+                      : activeTab === 'desserts'
+                      ? 'ice cream, brownie, cheesecake...'
+                      : 'beverages, coffees...'
+                  }`}
                   className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-[#E8D8C6] focus:outline-none focus:ring-2 focus:ring-[#A97A55] text-[#2F2622]"
                 />
               </div>
@@ -871,7 +917,14 @@ export default function AdminDashboardPage() {
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A97A55] hover:bg-[#8E643F] text-white text-xs font-bold shadow-sm transition cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>Add {activeTab === 'savories' ? 'Food Item' : 'Beverage'}</span>
+                  <span>
+                    Add{' '}
+                    {activeTab === 'savories'
+                      ? 'Food Item'
+                      : activeTab === 'desserts'
+                      ? 'Dessert'
+                      : 'Beverage'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1375,7 +1428,7 @@ export default function AdminDashboardPage() {
                   <label className="block text-xs font-bold text-[#2F2622] mb-1">
                     Menu Section *
                   </label>
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     <button
                       type="button"
                       onClick={() => {
@@ -1384,13 +1437,17 @@ export default function AdminDashboardPage() {
                           ...prev,
                           category: 'savories',
                           subCategoryId:
-                            prev.category !== 'beverages' ? prev.subCategoryId : firstSub.id,
+                            prev.category !== 'beverages' && prev.category !== 'desserts'
+                              ? prev.subCategoryId
+                              : firstSub.id,
                           subCategory:
-                            prev.category !== 'beverages' ? prev.subCategory : firstSub.name,
+                            prev.category !== 'beverages' && prev.category !== 'desserts'
+                              ? prev.subCategory
+                              : firstSub.name,
                         }));
                       }}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
-                        modalFormData.category !== 'beverages'
+                      className={`py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1 ${
+                        modalFormData.category !== 'beverages' && modalFormData.category !== 'desserts'
                           ? 'bg-[#2F2622] text-white border-[#2F2622] shadow-xs'
                           : 'bg-[#FAF8F4] text-[#2F2622] border-[#E8D8C6] hover:bg-[#F4EEE7]'
                       }`}
@@ -1411,7 +1468,7 @@ export default function AdminDashboardPage() {
                             prev.category === 'beverages' ? prev.subCategory : firstSub.name,
                         }));
                       }}
-                      className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1.5 ${
+                      className={`py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1 ${
                         modalFormData.category === 'beverages'
                           ? 'bg-[#2F2622] text-white border-[#2F2622] shadow-xs'
                           : 'bg-[#FAF8F4] text-[#2F2622] border-[#E8D8C6] hover:bg-[#F4EEE7]'
@@ -1419,6 +1476,27 @@ export default function AdminDashboardPage() {
                     >
                       <Coffee className="w-3.5 h-3.5" />
                       <span>Beverage</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const firstSub = SUBCATEGORY_OPTIONS.desserts[0];
+                        setModalFormData(prev => ({
+                          ...prev,
+                          category: 'desserts',
+                          subCategoryId:
+                            prev.category === 'desserts' ? prev.subCategoryId : firstSub.id,
+                          subCategory:
+                            prev.category === 'desserts' ? prev.subCategory : firstSub.name,
+                        }));
+                      }}
+                      className={`py-2 px-2 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center justify-center gap-1 ${
+                        modalFormData.category === 'desserts'
+                          ? 'bg-[#2F2622] text-white border-[#2F2622] shadow-xs'
+                          : 'bg-[#FAF8F4] text-[#2F2622] border-[#E8D8C6] hover:bg-[#F4EEE7]'
+                      }`}
+                    >
+                      <span>Desserts</span>
                     </button>
                   </div>
                 </div>
@@ -1434,6 +1512,8 @@ export default function AdminDashboardPage() {
                 <div className="flex flex-wrap gap-1.5">
                   {(modalFormData.category === 'beverages'
                     ? SUBCATEGORY_OPTIONS.beverages
+                    : modalFormData.category === 'desserts'
+                    ? SUBCATEGORY_OPTIONS.desserts
                     : SUBCATEGORY_OPTIONS.savories
                   ).map(sub => {
                     const isSelected = modalFormData.subCategoryId === sub.id;
@@ -1690,7 +1770,13 @@ export default function AdminDashboardPage() {
             <div className="p-5 border-b border-[#E8D8C6] flex items-center justify-between bg-[#FAF8F4]">
               <div>
                 <h3 className="text-base font-bold font-serif text-[#2F2622]">
-                  Manage {activeTab === 'beverages' ? 'Beverage' : 'Food'} Add-Ons
+                  Manage{' '}
+                  {activeTab === 'beverages'
+                    ? 'Beverage'
+                    : activeTab === 'desserts'
+                    ? 'Dessert'
+                    : 'Food'}{' '}
+                  Add-Ons
                 </h3>
                 <p className="text-[11px] text-stone-500 mt-0.5">
                   Edit or remove any add-on across all items in this menu at once.

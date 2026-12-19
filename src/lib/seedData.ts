@@ -4591,59 +4591,53 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chef Combos & Meals",
     "subCategoryId": "combos",
-    "price": 199,
-    "description": "Freshly handcrafted Fries + Any Soft Drink with signature spices, premium ingredients and Cafe 7 house sauces.",
-    "isVeg": false,
+    "price": 159,
+    "description": "Golden crispy fries paired with your choice of chilled soft drink. Available only when you order burger or wrap.",
+    "isVeg": true,
     "image": "/images/items/combo-fries-soft-drink.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-burger-addons",
-        "name": "Add-Ons & Extras",
-        "required": false,
-        "options": [
-          {
-            "id": "opt-extra-cheese",
-            "name": "Extra Cheese",
-            "price": 30
-          },
-          {
-            "id": "opt-extra-sauce",
-            "name": "Extra Sauce",
-            "price": 20
-          },
-          {
-            "id": "opt-extra-toppings",
-            "name": "Extra Toppings",
-            "price": 25
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
+        "id": "grp-combo-soft-drink",
+        "name": "Choose Soft Drink",
+        "required": true,
         "maxSelect": 1,
         "options": [
           {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
+            "id": "opt-pepsi",
+            "name": "Pepsi",
+            "price": 0
           },
           {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
+            "id": "opt-black-pepsi",
+            "name": "Black Pepsi",
+            "price": 0
           },
           {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
+            "id": "opt-7up",
+            "name": "7UP",
+            "price": 0
+          },
+          {
+            "id": "opt-mirinda",
+            "name": "Mirinda",
+            "price": 0
+          },
+          {
+            "id": "opt-sprite",
+            "name": "Sprite",
+            "price": 0
+          },
+          {
+            "id": "opt-coca-cola",
+            "name": "Coca-Cola",
+            "price": 0
           }
         ]
       }
-    ]
+    ],
+    "badge": "Combo Value"
   },
   {
     "id": "prod-savories-88",
@@ -4652,58 +4646,13 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Chef Combos & Meals",
     "subCategoryId": "combos",
     "price": 199,
-    "description": "Freshly handcrafted Fries + Any Refreshers with signature spices, premium ingredients and Cafe 7 house sauces.",
-    "isVeg": false,
+    "description": "Golden crispy fries paired with any artisanal sparkling refresher. Available only when you order burger or wrap.",
+    "isVeg": true,
     "image": "/images/items/combo-fries-refreshers.webp",
     "isSpicy": false,
     "isAvailable": true,
-    "customizationGroups": [
-      {
-        "id": "grp-burger-addons",
-        "name": "Add-Ons & Extras",
-        "required": false,
-        "options": [
-          {
-            "id": "opt-extra-cheese",
-            "name": "Extra Cheese",
-            "price": 30
-          },
-          {
-            "id": "opt-extra-sauce",
-            "name": "Extra Sauce",
-            "price": 20
-          },
-          {
-            "id": "opt-extra-toppings",
-            "name": "Extra Toppings",
-            "price": 25
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
-      }
-    ]
+    "customizationGroups": [],
+    "badge": "Best Pairing"
   },
   {
     "id": "prod-savories-89",
@@ -4711,58 +4660,160 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chef Combos & Meals",
     "subCategoryId": "combos",
-    "price": 199,
-    "description": "Freshly handcrafted Fries + Lemonade with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 209,
+    "description": "Golden crispy fries paired with a chilled zesty lemonade. Available only when you order burger or wrap.",
     "isVeg": true,
     "image": "/images/items/combo-fries-lemonade.webp",
     "isSpicy": false,
     "isAvailable": true,
-    "customizationGroups": [
-      {
-        "id": "grp-burger-addons",
-        "name": "Add-Ons & Extras",
-        "required": false,
-        "options": [
-          {
-            "id": "opt-extra-cheese",
-            "name": "Extra Cheese",
-            "price": 30
-          },
-          {
-            "id": "opt-extra-sauce",
-            "name": "Extra Sauce",
-            "price": 20
-          },
-          {
-            "id": "opt-extra-toppings",
-            "name": "Extra Toppings",
-            "price": 25
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
-      }
-    ]
+    "customizationGroups": [],
+    "badge": "Thirst Quencher"
+  },
+  {
+    "id": "prod-desserts-90",
+    "name": "Café 7 Affogato",
+    "category": "desserts",
+    "subCategory": "Ice Cream Delights",
+    "subCategoryId": "ice-cream-delights",
+    "price": 199,
+    "description": "3 scoops vanilla ice cream topped with a shot of rich espresso, chocolate sauce, chocolate chips & sliced almonds.",
+    "isVeg": true,
+    "image": "/images/items/dessert-affogato.webp",
+    "badge": "Signature",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-91",
+    "name": "Choco Nut Crunch",
+    "category": "desserts",
+    "subCategory": "Ice Cream Delights",
+    "subCategoryId": "ice-cream-delights",
+    "price": 209,
+    "description": "3 scoops chocolate ice cream loaded with chocolate syrup, chopped peanuts, sliced almonds & chocolate chips.",
+    "isVeg": true,
+    "image": "/images/items/dessert-choco-nut-crunch.webp",
+    "badge": "Nutty Crunch",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-92",
+    "name": "Caramel Crunch Sundae",
+    "category": "desserts",
+    "subCategory": "Ice Cream Delights",
+    "subCategoryId": "ice-cream-delights",
+    "price": 209,
+    "description": "3 scoops vanilla ice cream drizzled with caramel, chocolate chips, chopped peanuts & sliced almonds.",
+    "isVeg": true,
+    "image": "/images/items/dessert-caramel-crunch-sundae.webp",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-93",
+    "name": "Berry Bliss Sundae",
+    "category": "desserts",
+    "subCategory": "Ice Cream Delights",
+    "subCategoryId": "ice-cream-delights",
+    "price": 199,
+    "description": "3 scoops vanilla ice cream topped with blueberry / strawberry crush, chocolate chips & sliced almonds.",
+    "isVeg": true,
+    "image": "/images/items/dessert-berry-bliss-sundae.webp",
+    "badge": "Berry Crush",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-94",
+    "name": "Mango Delight Sundae",
+    "category": "desserts",
+    "subCategory": "Ice Cream Delights",
+    "subCategoryId": "ice-cream-delights",
+    "price": 199,
+    "description": "3 scoops vanilla ice cream topped with mango crush, chocolate chips & sliced almonds.",
+    "isVeg": true,
+    "image": "/images/items/dessert-mango-delight-sundae.webp",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-95",
+    "name": "Brownie Sundae",
+    "category": "desserts",
+    "subCategory": "Brownie Sundaes",
+    "subCategoryId": "brownie-sundaes",
+    "price": 149,
+    "description": "Warm chocolate brownie served with vanilla ice cream, chocolate syrup & chocolate chips.",
+    "isVeg": true,
+    "image": "/images/items/dessert-brownie-sundae.webp",
+    "badge": "Popular",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-96",
+    "name": "Walnut Brownie Sundae",
+    "category": "desserts",
+    "subCategory": "Brownie Sundaes",
+    "subCategoryId": "brownie-sundaes",
+    "price": 169,
+    "description": "Warm walnut brownie served with vanilla ice cream, caramel drizzle & crunchy walnuts.",
+    "isVeg": true,
+    "image": "/images/items/dessert-walnut-brownie-sundae.webp",
+    "badge": "Warm Fudge",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-97",
+    "name": "Strawberry Cheesecake Bite",
+    "category": "desserts",
+    "subCategory": "Cheesecake Bites",
+    "subCategoryId": "cheesecake-bites",
+    "price": 159,
+    "description": "Creamy cheesecake topped with strawberry crush.",
+    "isVeg": true,
+    "image": "/images/items/dessert-strawberry-cheesecake.webp",
+    "badge": "Best Seller",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-98",
+    "name": "Caramel Cheesecake Bite",
+    "category": "desserts",
+    "subCategory": "Cheesecake Bites",
+    "subCategoryId": "cheesecake-bites",
+    "price": 159,
+    "description": "Creamy cheesecake topped with caramel & crunchy nuts.",
+    "isVeg": true,
+    "image": "/images/items/dessert-caramel-cheesecake.webp",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
+  },
+  {
+    "id": "prod-desserts-99",
+    "name": "Blueberry Cheesecake Bite",
+    "category": "desserts",
+    "subCategory": "Cheesecake Bites",
+    "subCategoryId": "cheesecake-bites",
+    "price": 169,
+    "description": "Creamy cheesecake topped with blueberry crush.",
+    "isVeg": true,
+    "image": "/images/items/dessert-blueberry-cheesecake.webp",
+    "badge": "Indulgent",
+    "isSpicy": false,
+    "isAvailable": true,
+    "customizationGroups": []
   }
 ];

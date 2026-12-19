@@ -222,10 +222,17 @@ export const CartDrawer: React.FC = () => {
                       <span className="font-semibold">+₹{takeawayCharge.toFixed(2)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between">
-                    <span>Taxes & GST (5%)</span>
-                    <span className="font-semibold text-[#2F2622]">₹{taxAmount.toFixed(2)}</span>
-                  </div>
+                  {!isTakeaway ? (
+                    <div className="flex justify-between">
+                      <span>Taxes & GST (5%)</span>
+                      <span className="font-semibold text-[#2F2622]">₹{taxAmount.toFixed(2)}</span>
+                    </div>
+                  ) : (
+                    <div className="flex justify-between text-[#7C522E]">
+                      <span>GST (No GST for Takeaway)</span>
+                      <span className="font-semibold text-[#2F2622]">₹0.00</span>
+                    </div>
+                  )}
                   <div className="pt-2 border-t border-[#E8D8C6] flex justify-between text-sm sm:text-base font-bold text-[#2F2622]">
                     <span>Total Amount</span>
                     <span className="font-sans text-[#A97A55] text-lg">₹{totalAmount.toFixed(2)}</span>

@@ -12,7 +12,7 @@ import { AsproProductDetail } from '@/components/aspro/AsproProductDetail';
 import { AsproCartView } from '@/components/aspro/AsproCartView';
 import { AsproCheckoutView } from '@/components/aspro/AsproCheckoutView';
 import { AsproOrderConfirmed } from '@/components/aspro/AsproOrderConfirmed';
-import { Sparkles, Utensils, Coffee } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 type AsproView =
   | 'landing'
@@ -31,7 +31,7 @@ export default function AsproMenuPage() {
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
 
   // Modals & Drawers
-  const [isSelectMenuOpen, setIsSelectMenuOpen] = useState(true);
+  const [isSelectMenuOpen, setIsSelectMenuOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   // Menu items from API
@@ -218,9 +218,34 @@ export default function AsproMenuPage() {
     },
   ], [products, getCategoryCover]);
 
+  const dessertCategories: AsproCategoryItem[] = useMemo(() => [
+    {
+      id: 'ice-cream-delights',
+      name: 'Ice Cream Delights',
+      image: getCategoryCover('ice-cream-delights', '/images/items/dessert-affogato.webp'),
+      count: products.filter(p => p.category === 'desserts' && p.subCategoryId === 'ice-cream-delights').length,
+    },
+    {
+      id: 'brownie-sundaes',
+      name: 'Brownie Sundaes',
+      image: getCategoryCover('brownie-sundaes', '/images/items/dessert-brownie-sundae.webp'),
+      count: products.filter(p => p.category === 'desserts' && p.subCategoryId === 'brownie-sundaes').length,
+    },
+    {
+      id: 'cheesecake-bites',
+      name: 'Cheesecake Bites',
+      image: getCategoryCover('cheesecake-bites', '/images/items/dessert-strawberry-cheesecake.webp'),
+      count: products.filter(p => p.category === 'desserts' && p.subCategoryId === 'cheesecake-bites').length,
+    },
+  ], [products, getCategoryCover]);
+
   // Current categories to show
   const currentCategoryList =
-    activeCategoryType === 'beverages' ? beverageCategories : savoryCategories;
+    activeCategoryType === 'beverages'
+      ? beverageCategories
+      : activeCategoryType === 'desserts'
+      ? dessertCategories
+      : savoryCategories;
 
   // Products under the active subcategory
   const currentSubcategoryProducts = useMemo(() => {
@@ -268,77 +293,90 @@ export default function AsproMenuPage() {
     <div className="min-h-screen bg-[#FDFBF6] text-[#3D2A15] flex flex-col relative overflow-x-clip selection:bg-[#C47709] selection:text-white">
       {/* Main Responsive Shell (Full-width Phone + Centered Max-Width Desktop) */}
       <div className="relative z-10 w-full min-h-screen bg-[#FDFBF6] flex flex-col justify-between">
-        {/* 1. Fixed Top Header */}
-        <AsproHeader
-          onToggleDrawer={() => setIsDrawerOpen(prev => !prev)}
-          isDrawerOpen={isDrawerOpen}
-          onOpenCart={() => {
-            setCurrentView('cart');
-            scrollTop();
-          }}
-          onQuickSelectMenu={handleSelectMenu}
-          activeCategoryType={activeCategoryType}
-        />
+        {/* 1. Fixed Top Header (hidden on initial QR scan landing so only Menu choice appears) */}
+        {currentView !== 'landing' && (
+          <AsproHeader
+            onToggleDrawer={() => setIsDrawerOpen(prev => !prev)}
+            isDrawerOpen={isDrawerOpen}
+            onOpenCart={() => {
+              setCurrentView('cart');
+              scrollTop();
+            }}
+            onQuickSelectMenu={handleSelectMenu}
+            activeCategoryType={activeCategoryType}
+          />
+        )}
 
         {/* 2. Slide-out Navigation Drawer */}
         <AsproDrawer
           isOpen={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           onSelectMenu={() => {
-            setIsSelectMenuOpen(true);
+            setIsSelectMenuOpen(false);
             setCurrentView('landing');
+            scrollTop();
           }}
           onOpenCart={() => setCurrentView('cart')}
         />
 
         {/* 3. Main Views Content */}
-        <div className="pt-12 flex-1">
-          {/* VIEW: LANDING PAGE (Aspro Style with Centered "Menu" button) */}
+        <div className={currentView === 'landing' ? 'flex-1' : 'pt-12 flex-1'}>
+          {/* VIEW: LANDING PAGE (Clean QR scan opening with big Cafe 7 logo + Food, Beverages & Desserts) */}
           {currentView === 'landing' && (
-            <div className="relative min-h-[calc(100vh-48px)] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-              <div className="absolute inset-0 z-0 opacity-15">
-                <Image
-                  src="/images/hero_burger.webp"
-                  alt="Background"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="relative z-10 max-w-xs mx-auto space-y-4">
-                <div className="flex items-center justify-center gap-3">
-                  <div className="relative w-11 h-11 shrink-0">
-                    <Image
-                      src="/images/cafe7-logo.webp"
-                      alt="Cafe 7 Logo"
-                      fill
-                      className="object-contain"
-                      priority
-                    />
+            <div className="min-h-screen flex flex-col items-center justify-center p-5 bg-[#FDFBF6]">
+              <div className="relative w-full max-w-[380px] pt-12">
+                {/* Floating Pill Header with Bigger Cafe 7 Logo */}
+                <div className="absolute top-0 inset-x-0 flex justify-center z-20">
+                  <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-black rounded-full px-7 py-2.5 shadow-xl font-black font-serif text-lg tracking-wider uppercase flex items-center gap-3.5">
+                    <div className="relative w-12 h-12 shrink-0">
+                      <Image
+                        src="/images/cafe7-logo.webp"
+                        alt="Cafe 7 Logo"
+                        fill
+                        className="object-contain"
+                        priority
+                      />
+                    </div>
+                    <span>Cafe 7 Menu</span>
                   </div>
-                  <span className="text-2xl sm:text-3xl font-bold font-serif tracking-[0.18em] text-[#9A5C08]">
-                    CAFÉ 7
-                  </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F3DDB9] border border-[#E4C89A] text-[#9A5C08] text-xs font-bold uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Signature Cafe Menu</span>
-                </div>
+                {/* Clean Card Body: Food, Beverages, Desserts */}
+                <div className="bg-[#FDFBF6] rounded-2xl border border-[#E8D5B7] shadow-2xl pt-12 pb-6 px-5">
+                  <div className="divide-y divide-[#E8D5B7] mt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectMenu('savories')}
+                      className="w-full py-4 px-4 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-xl transition cursor-pointer group"
+                    >
+                      <h4 className="text-lg font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
+                        Food
+                      </h4>
+                      <ChevronRight className="w-5 h-5 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
+                    </button>
 
-                <h1 className="text-2xl sm:text-3xl font-bold font-serif text-[#91540A] leading-tight">
-                  Freshly Crafted.<br />Served with Care.
-                </h1>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectMenu('beverages')}
+                      className="w-full py-4 px-4 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-xl transition cursor-pointer group"
+                    >
+                      <h4 className="text-lg font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
+                        Beverages
+                      </h4>
+                      <ChevronRight className="w-5 h-5 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
+                    </button>
 
-                {/* Primary Golden CTA */}
-                <div className="pt-6">
-                  <button
-                    type="button"
-                    onClick={() => setIsSelectMenuOpen(true)}
-                    className="w-52 h-12 rounded-full bg-[#C47709] hover:bg-[#A66206] text-white font-serif font-bold text-base shadow-lg hover:shadow-xl transition-all duration-200 cursor-pointer flex items-center justify-center mx-auto"
-                  >
-                    <span>Cafe 7 Menu →</span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectMenu('desserts')}
+                      className="w-full py-4 px-4 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-xl transition cursor-pointer group"
+                    >
+                      <h4 className="text-lg font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
+                        Desserts
+                      </h4>
+                      <ChevronRight className="w-5 h-5 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>

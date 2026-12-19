@@ -39,7 +39,11 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
           </button>
 
           <h2 className="text-base sm:text-lg font-bold font-serif text-[#91540A] capitalize">
-            {categoryType === 'beverages' ? 'Beverage Menu' : 'Food Menu'}
+            {categoryType === 'beverages'
+              ? 'Beverages Menu'
+              : categoryType === 'desserts'
+              ? 'Desserts Menu'
+              : 'Food Menu'}
           </h2>
 
           <div className="w-8" /> {/* Placeholder balance */}
@@ -54,7 +58,11 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
               Cafe 7 Artisan Selection
             </span>
             <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#91540A] mt-1.5 leading-tight">
-              {categoryType === 'beverages' ? 'Specialty Coffee & Artisan Drinks' : 'Handcrafted Burgers, Wraps & Bites'}
+              {categoryType === 'beverages'
+                ? 'Specialty Coffee & Artisan Drinks'
+                : categoryType === 'desserts'
+                ? 'Ice Cream Delights, Brownies & Cheesecakes'
+                : 'Handcrafted Burgers, Wraps & Bites'}
             </h3>
             <p className="text-[11px] sm:text-xs text-[#6F583D] mt-1">
               Select a category below to browse items and customize your order.
@@ -80,7 +88,12 @@ export const AsproCategoryGrid: React.FC<AsproCategoryGridProps> = ({
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className="object-contain p-1.5"
                 onError={(e: any) => {
-                  e.target.src = categoryType === 'beverages' ? '/images/items/spanish-latte.webp' : '/images/items/classic-big-crunch-burger.webp';
+                  e.target.src =
+                    categoryType === 'beverages'
+                      ? '/images/items/spanish-latte.webp'
+                      : categoryType === 'desserts'
+                      ? '/images/items/dessert-affogato.webp'
+                      : '/images/items/classic-big-crunch-burger.webp';
                 }}
               />
             </div>

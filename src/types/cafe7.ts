@@ -1,6 +1,6 @@
 // CAFE 7 - Digital Menu & Ordering System Types
 
-export type MenuCategoryType = 'savories' | 'beverages' | 'burgers';
+export type MenuCategoryType = 'savories' | 'beverages' | 'desserts' | 'burgers';
 
 export type VegType = boolean; // true = Veg, false = Non-Veg
 

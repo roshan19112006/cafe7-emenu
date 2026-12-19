@@ -204,6 +204,9 @@ const SUBCATEGORY_LABEL_MAP: Record<string, string> = {
   'fresh-juices': 'Fresh Juices & Coolers',
   'iced-tea': 'Artisan Iced Tea',
   'soft-drinks': 'Chilled Soft Drinks',
+  'ice-cream-delights': 'Ice Cream Delights',
+  'brownie-sundaes': 'Brownie Sundaes',
+  'cheesecake-bites': 'Cheesecake Bites',
 };
 
 let lastSupabaseReadError: string | null = null;
@@ -433,7 +436,15 @@ export async function bulkUpdateAddonOption(params: {
 
   for (const product of allProducts) {
     if (params.category === 'beverages' && product.category !== 'beverages') continue;
-    if (params.category && params.category !== 'beverages' && product.category === 'beverages') continue;
+    if (params.category === 'desserts' && product.category !== 'desserts') continue;
+    if (
+      params.category &&
+      params.category !== 'beverages' &&
+      params.category !== 'desserts' &&
+      (product.category === 'beverages' || product.category === 'desserts')
+    ) {
+      continue;
+    }
     if (!product.customizationGroups || product.customizationGroups.length === 0) continue;
 
     let modified = false;
