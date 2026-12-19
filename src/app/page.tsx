@@ -324,11 +324,11 @@ export default function AsproMenuPage() {
           {/* VIEW: LANDING PAGE (Clean QR scan opening with big Cafe 7 logo + Food, Beverages & Desserts) */}
           {currentView === 'landing' && (
             <div className="min-h-screen flex flex-col items-center justify-center p-5 bg-[#FDFBF6]">
-              <div className="relative w-full max-w-[380px] pt-12">
-                {/* Floating Pill Header with Bigger Cafe 7 Logo */}
+              <div className="relative w-full max-w-[430px] sm:max-w-[480px] pt-14">
+                {/* Floating Pill Header with Larger Cafe 7 Logo */}
                 <div className="absolute top-0 inset-x-0 flex justify-center z-20">
-                  <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-black rounded-full px-7 py-2.5 shadow-xl font-black font-serif text-lg tracking-wider uppercase flex items-center gap-3.5">
-                    <div className="relative w-12 h-12 shrink-0">
+                  <div className="bg-[#FCF7EC] border-2 border-[#C47709] text-black rounded-full px-8 py-3 shadow-xl font-black font-serif text-xl sm:text-2xl tracking-wider uppercase flex items-center gap-4 whitespace-nowrap">
+                    <div className="relative w-16 h-16 sm:w-[72px] sm:h-[72px] shrink-0">
                       <Image
                         src="/images/cafe7-logo.webp"
                         alt="Cafe 7 Logo"
@@ -342,39 +342,39 @@ export default function AsproMenuPage() {
                 </div>
 
                 {/* Clean Card Body: Food, Beverages, Desserts */}
-                <div className="bg-[#FDFBF6] rounded-2xl border border-[#E8D5B7] shadow-2xl pt-12 pb-6 px-5">
+                <div className="bg-[#FDFBF6] rounded-3xl border border-[#E8D5B7] shadow-2xl pt-16 pb-8 px-6">
                   <div className="divide-y divide-[#E8D5B7] mt-1">
                     <button
                       type="button"
                       onClick={() => handleSelectMenu('savories')}
-                      className="w-full py-4 px-4 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-xl transition cursor-pointer group"
+                      className="w-full py-5 px-5 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-2xl transition cursor-pointer group"
                     >
-                      <h4 className="text-lg font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
+                      <h4 className="text-xl sm:text-2xl font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
                         Food
                       </h4>
-                      <ChevronRight className="w-5 h-5 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
+                      <ChevronRight className="w-6 h-6 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleSelectMenu('beverages')}
-                      className="w-full py-4 px-4 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-xl transition cursor-pointer group"
+                      className="w-full py-5 px-5 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-2xl transition cursor-pointer group"
                     >
-                      <h4 className="text-lg font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
+                      <h4 className="text-xl sm:text-2xl font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
                         Beverages
                       </h4>
-                      <ChevronRight className="w-5 h-5 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
+                      <ChevronRight className="w-6 h-6 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleSelectMenu('desserts')}
-                      className="w-full py-4 px-4 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-xl transition cursor-pointer group"
+                      className="w-full py-5 px-5 flex items-center justify-between text-left hover:bg-[#F6EDE0] rounded-2xl transition cursor-pointer group"
                     >
-                      <h4 className="text-lg font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
+                      <h4 className="text-xl sm:text-2xl font-bold font-serif text-[#91540A] group-hover:text-[#C47709] transition-colors">
                         Desserts
                       </h4>
-                      <ChevronRight className="w-5 h-5 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
+                      <ChevronRight className="w-6 h-6 text-[#A58964] group-hover:text-[#C47709] group-hover:translate-x-0.5 transition-all" />
                     </button>
                   </div>
                 </div>
