@@ -23,6 +23,29 @@ export const BURGER_CUSTOMIZATION_GROUPS = [
         "price": 30
       }
     ]
+  },
+  {
+    "id": "grp-burger-combo",
+    "name": "Make It A Meal Combo",
+    "required": false,
+    "maxSelect": 1,
+    "options": [
+      {
+        "id": "opt-combo-fries-drink",
+        "name": "Fries + Any Soft Drink",
+        "price": 159
+      },
+      {
+        "id": "opt-combo-fries-refreshers",
+        "name": "Fries + Any Refreshers",
+        "price": 199
+      },
+      {
+        "id": "opt-combo-fries-lemonade",
+        "name": "Fries + Lemonade",
+        "price": 209
+      }
+    ]
   }
 ];
 export const BEVERAGE_CUSTOMIZATION_GROUPS = [
@@ -175,6 +198,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -213,6 +259,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -248,6 +317,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -288,6 +380,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -323,6 +438,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -363,6 +501,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -401,6 +562,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -436,6 +620,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -476,6 +683,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -512,6 +742,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -552,6 +805,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -589,6 +865,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -624,6 +923,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -664,6 +986,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ],
     "badge": "Bestseller"
@@ -700,6 +1045,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -740,6 +1108,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -775,6 +1166,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }
@@ -815,6 +1229,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
+          }
+        ]
       }
     ]
   },
@@ -850,6 +1287,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
+          }
+        ]
+      },
+      {
+        "id": "grp-burger-combo",
+        "name": "Make It A Meal Combo",
+        "required": false,
+        "maxSelect": 1,
+        "options": [
+          {
+            "id": "opt-combo-fries-drink",
+            "name": "Fries + Any Soft Drink",
+            "price": 159
+          },
+          {
+            "id": "opt-combo-fries-refreshers",
+            "name": "Fries + Any Refreshers",
+            "price": 199
+          },
+          {
+            "id": "opt-combo-fries-lemonade",
+            "name": "Fries + Lemonade",
+            "price": 209
           }
         ]
       }

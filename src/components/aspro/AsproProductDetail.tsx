@@ -54,11 +54,15 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
     optionId: string,
     optionName: string,
     price: number,
-    isRadio: boolean
+    isRadio: boolean,
+    isRequired?: boolean
   ) => {
     setSelectedOptions(prev => {
       const isAlready = prev.some(o => o.groupId === groupId && o.optionId === optionId);
       if (isRadio) {
+        if (isAlready && !isRequired) {
+          return prev.filter(o => o.groupId !== groupId);
+        }
         return [
           ...prev.filter(o => o.groupId !== groupId),
           { groupId, groupName, optionId, optionName, price },
@@ -216,7 +220,8 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
                               opt.id,
                               opt.name,
                               opt.price,
-                              isRadio
+                              isRadio,
+                              grp.required
                             )
                           }
                           className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs ${
