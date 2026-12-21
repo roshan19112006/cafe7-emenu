@@ -23,29 +23,6 @@ export const BURGER_CUSTOMIZATION_GROUPS = [
         "price": 30
       }
     ]
-  },
-  {
-    "id": "grp-burger-combo",
-    "name": "Make It A Meal Combo",
-    "required": false,
-    "maxSelect": 1,
-    "options": [
-      {
-        "id": "opt-combo-fries-drink",
-        "name": "Peri Peri Fries + Chilled Soft Drink",
-        "price": 99
-      },
-      {
-        "id": "opt-combo-fries-lemonade",
-        "name": "Peri Peri Fries + Mint Lemonade",
-        "price": 119
-      },
-      {
-        "id": "opt-combo-fries-shake",
-        "name": "Peri Peri Fries + Vanilla Velvet Shake",
-        "price": 149
-      }
-    ]
   }
 ];
 export const BEVERAGE_CUSTOMIZATION_GROUPS = [
@@ -198,29 +175,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -259,29 +213,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -317,29 +248,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
           }
         ]
       }
@@ -380,29 +288,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -438,29 +323,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
           }
         ]
       }
@@ -501,29 +363,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -562,29 +401,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -620,29 +436,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
           }
         ]
       }
@@ -683,29 +476,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -742,29 +512,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
           }
         ]
       }
@@ -805,29 +552,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -865,29 +589,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ]
   },
@@ -923,29 +624,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
           }
         ]
       }
@@ -986,29 +664,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "price": 30
           }
         ]
-      },
-      {
-        "id": "grp-burger-combo",
-        "name": "Make It A Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-combo-fries-drink",
-            "name": "Peri Peri Fries + Chilled Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-combo-fries-lemonade",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
-          },
-          {
-            "id": "opt-combo-fries-shake",
-            "name": "Peri Peri Fries + Vanilla Velvet Shake",
-            "price": 149
-          }
-        ]
       }
     ],
     "badge": "Bestseller"
@@ -1027,7 +682,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-wrap-addons",
+        "id": "grp-burger-addons",
         "name": "Add-Ons & Extras",
         "required": false,
         "options": [
@@ -1045,24 +700,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-wrap-combo",
-        "name": "Upgrade to Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-wrap-combo-1",
-            "name": "French Fries + Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-wrap-combo-2",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
           }
         ]
       }
@@ -1083,7 +720,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-wrap-addons",
+        "id": "grp-burger-addons",
         "name": "Add-Ons & Extras",
         "required": false,
         "options": [
@@ -1101,24 +738,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-wrap-combo",
-        "name": "Upgrade to Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-wrap-combo-1",
-            "name": "French Fries + Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-wrap-combo-2",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
           }
         ]
       }
@@ -1138,7 +757,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-wrap-addons",
+        "id": "grp-burger-addons",
         "name": "Add-Ons & Extras",
         "required": false,
         "options": [
@@ -1156,24 +775,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-wrap-combo",
-        "name": "Upgrade to Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-wrap-combo-1",
-            "name": "French Fries + Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-wrap-combo-2",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
           }
         ]
       }
@@ -1194,7 +795,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-wrap-addons",
+        "id": "grp-burger-addons",
         "name": "Add-Ons & Extras",
         "required": false,
         "options": [
@@ -1212,24 +813,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-wrap-combo",
-        "name": "Upgrade to Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-wrap-combo-1",
-            "name": "French Fries + Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-wrap-combo-2",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
           }
         ]
       }
@@ -1249,7 +832,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-wrap-addons",
+        "id": "grp-burger-addons",
         "name": "Add-Ons & Extras",
         "required": false,
         "options": [
@@ -1267,24 +850,6 @@ export const SEED_PRODUCTS: MenuItem[] = [
             "id": "opt-extra-toppings",
             "name": "Extra Toppings",
             "price": 30
-          }
-        ]
-      },
-      {
-        "id": "grp-wrap-combo",
-        "name": "Upgrade to Meal Combo",
-        "required": false,
-        "maxSelect": 1,
-        "options": [
-          {
-            "id": "opt-wrap-combo-1",
-            "name": "French Fries + Soft Drink",
-            "price": 99
-          },
-          {
-            "id": "opt-wrap-combo-2",
-            "name": "Peri Peri Fries + Mint Lemonade",
-            "price": 119
           }
         ]
       }
@@ -2114,25 +1679,24 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-dip",
-        "name": "Choice of Dip",
+        "id": "grp-loaded-fries-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
-        "maxSelect": 1,
         "options": [
           {
-            "id": "opt-dip-mayo",
-            "name": "House Garlic Mayo",
-            "price": 0
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 30
           },
           {
-            "id": "opt-dip-bbq",
-            "name": "Smoky BBQ Dip",
-            "price": 15
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
+            "price": 30
           },
           {
-            "id": "opt-dip-peri",
-            "name": "Spicy Peri Peri Dip",
-            "price": 15
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 30
           }
         ]
       }
@@ -2152,25 +1716,24 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-dip",
-        "name": "Choice of Dip",
+        "id": "grp-loaded-fries-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
-        "maxSelect": 1,
         "options": [
           {
-            "id": "opt-dip-mayo",
-            "name": "House Garlic Mayo",
-            "price": 0
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 30
           },
           {
-            "id": "opt-dip-bbq",
-            "name": "Smoky BBQ Dip",
-            "price": 15
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
+            "price": 30
           },
           {
-            "id": "opt-dip-peri",
-            "name": "Spicy Peri Peri Dip",
-            "price": 15
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 30
           }
         ]
       }
@@ -2192,25 +1755,24 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "isAvailable": true,
     "customizationGroups": [
       {
-        "id": "grp-dip",
-        "name": "Choice of Dip",
+        "id": "grp-loaded-fries-addons",
+        "name": "Add-Ons & Extras",
         "required": false,
-        "maxSelect": 1,
         "options": [
           {
-            "id": "opt-dip-mayo",
-            "name": "House Garlic Mayo",
-            "price": 0
+            "id": "opt-extra-sauce",
+            "name": "Extra Sauce",
+            "price": 30
           },
           {
-            "id": "opt-dip-bbq",
-            "name": "Smoky BBQ Dip",
-            "price": 15
+            "id": "opt-extra-cheese",
+            "name": "Extra Cheese",
+            "price": 30
           },
           {
-            "id": "opt-dip-peri",
-            "name": "Spicy Peri Peri Dip",
-            "price": 15
+            "id": "opt-extra-toppings",
+            "name": "Extra Toppings",
+            "price": 30
           }
         ]
       }

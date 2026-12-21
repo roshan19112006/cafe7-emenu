@@ -38,6 +38,11 @@ export default function AsproMenuPage() {
   const [products, setProducts] = useState<MenuItem[]>([]);
   const [loading, setLoading] = useState(true);
   const lastPayloadRef = useRef<string>('');
+  const productsRef = useRef<MenuItem[]>([]);
+
+  useEffect(() => {
+    productsRef.current = products;
+  }, [products]);
 
   useEffect(() => {
     let active = true;
@@ -276,31 +281,131 @@ export default function AsproMenuPage() {
     return found ? found.name : 'Menu Items';
   }, [currentCategoryList, selectedSubcategoryId]);
 
-  const scrollTop = () => {
+  const scrollTop = useCallback(() => {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  };
+  }, []);
 
-  // Handle Menu selection from modal
+  // Push browser history entries so mobile/browser Back steps back inside the menu instead of quitting the site
+  const navigateToView = useCallback(
+    (
+      nextView: AsproView,
+      opts?: {
+        categoryType?: MenuCategoryType;
+        subcategoryId?: string;
+        product?: MenuItem | null;
+        replace?: boolean;
+      }
+    ) => {
+      const nextCat = opts?.categoryType ?? activeCategoryType;
+      const nextSub = opts?.subcategoryId ?? selectedSubcategoryId;
+      const nextProd = opts?.product !== undefined ? opts.product : selectedProduct;
+
+      setActiveCategoryType(nextCat);
+      setSelectedSubcategoryId(nextSub);
+      if (opts?.product !== undefined) {
+        setSelectedProduct(opts.product);
+      }
+      setCurrentView(nextView);
+      setIsSelectMenuOpen(false);
+      setIsDrawerOpen(false);
+
+      if (typeof window !== 'undefined') {
+        const statePayload = {
+          cafe7View: nextView,
+          categoryType: nextCat,
+          subcategoryId: nextSub,
+          productId: nextProd?.id ?? null,
+        };
+        if (opts?.replace) {
+          window.history.replaceState(statePayload, '');
+        } else {
+          window.history.pushState(statePayload, '');
+        }
+      }
+      scrollTop();
+    },
+    [activeCategoryType, selectedSubcategoryId, selectedProduct, scrollTop]
+  );
+
+  // Sync browser Back/Forward buttons with in-app view state
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (!window.history.state?.cafe7View) {
+      window.history.replaceState(
+        {
+          cafe7View: 'landing',
+          categoryType: 'savories',
+          subcategoryId: 'chicken-crunch',
+          productId: null,
+        },
+        ''
+      );
+    }
+
+    const handlePopState = (e: PopStateEvent) => {
+      setIsDrawerOpen(false);
+      setIsSelectMenuOpen(false);
+
+      const st = e.state;
+      if (!st || !st.cafe7View) {
+        setCurrentView('landing');
+        setSelectedProduct(null);
+        scrollTop();
+        return;
+      }
+
+      if (st.categoryType) setActiveCategoryType(st.categoryType);
+      if (st.subcategoryId) setSelectedSubcategoryId(st.subcategoryId);
+
+      if (st.productId) {
+        const found = productsRef.current.find(p => p.id === st.productId) || null;
+        setSelectedProduct(found);
+        setCurrentView(found ? st.cafe7View : 'products');
+      } else {
+        setSelectedProduct(null);
+        setCurrentView(st.cafe7View);
+      }
+      scrollTop();
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [scrollTop]);
+
+  // Handle Menu selection from landing or header
   const handleSelectMenu = (category: MenuCategoryType) => {
-    setActiveCategoryType(category);
-    setIsSelectMenuOpen(false);
-    setCurrentView('categories');
-    scrollTop();
+    navigateToView('categories', {
+      categoryType: category,
+      product: null,
+      replace: currentView === 'categories',
+    });
   };
 
   // Handle Category click from 2-col grid
   const handleSelectCategory = (subcategoryId: string) => {
-    setSelectedSubcategoryId(subcategoryId);
-    setCurrentView('products');
-    scrollTop();
+    navigateToView('products', { subcategoryId, product: null });
   };
 
   // Handle Product click
   const handleSelectProduct = (product: MenuItem) => {
-    setSelectedProduct(product);
-    setCurrentView('product-detail');
-    scrollTop();
+    navigateToView('product-detail', {
+      product,
+      replace: currentView === 'product-detail',
+    });
   };
+
+  const handleStepBack = useCallback(
+    (fallbackView: AsproView) => {
+      if (typeof window !== 'undefined' && window.history.state?.cafe7View && window.history.state.cafe7View !== 'landing') {
+        window.history.back();
+      } else {
+        setCurrentView(fallbackView);
+        scrollTop();
+      }
+    },
+    [scrollTop]
+  );
 
   return (
     <div className="min-h-screen bg-[#FDFBF6] text-[#3D2A15] flex flex-col relative overflow-x-clip selection:bg-[#C47709] selection:text-white">
@@ -311,10 +416,7 @@ export default function AsproMenuPage() {
           <AsproHeader
             onToggleDrawer={() => setIsDrawerOpen(prev => !prev)}
             isDrawerOpen={isDrawerOpen}
-            onOpenCart={() => {
-              setCurrentView('cart');
-              scrollTop();
-            }}
+            onOpenCart={() => navigateToView('cart')}
             onQuickSelectMenu={handleSelectMenu}
             activeCategoryType={activeCategoryType}
           />
@@ -324,12 +426,8 @@ export default function AsproMenuPage() {
         <AsproDrawer
           isOpen={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
-          onSelectMenu={() => {
-            setIsSelectMenuOpen(false);
-            setCurrentView('landing');
-            scrollTop();
-          }}
-          onOpenCart={() => setCurrentView('cart')}
+          onSelectMenu={() => navigateToView('landing', { product: null })}
+          onOpenCart={() => navigateToView('cart')}
         />
 
         {/* 3. Main Views Content */}
@@ -401,7 +499,7 @@ export default function AsproMenuPage() {
               categoryType={activeCategoryType}
               categories={currentCategoryList}
               onSelectCategory={handleSelectCategory}
-              onBackToMenuSelect={() => setIsSelectMenuOpen(true)}
+              onBackToMenuSelect={() => handleStepBack('landing')}
             />
           )}
 
@@ -411,7 +509,7 @@ export default function AsproMenuPage() {
               categoryTitle={currentSubcategoryTitle}
               products={currentSubcategoryProducts}
               onSelectProduct={handleSelectProduct}
-              onBackToCategories={() => setCurrentView('categories')}
+              onBackToCategories={() => handleStepBack('categories')}
               allCategories={currentCategoryList}
               activeCategoryId={selectedSubcategoryId}
               onSwitchCategory={setSelectedSubcategoryId}
@@ -424,25 +522,25 @@ export default function AsproMenuPage() {
               product={selectedProduct}
               siblingProducts={currentSubcategoryProducts}
               onSelectSibling={handleSelectProduct}
-              onBackToGrid={() => setCurrentView('products')}
+              onBackToGrid={() => handleStepBack('products')}
             />
           )}
 
           {/* VIEW: CART (Aspro grouped cards, comments, total block, checkout) */}
           {currentView === 'cart' && (
             <AsproCartView
-              onBackToMenu={() => setCurrentView('categories')}
-              onProceedToCheckout={() => setCurrentView('checkout')}
+              onBackToMenu={() => handleStepBack('categories')}
+              onProceedToCheckout={() => navigateToView('checkout')}
             />
           )}
 
           {/* VIEW: CHECKOUT */}
           {currentView === 'checkout' && (
             <AsproCheckoutView
-              onBackToCart={() => setCurrentView('cart')}
+              onBackToCart={() => handleStepBack('cart')}
               onOrderPlaced={order => {
                 setConfirmedOrder(order);
-                setCurrentView('order-confirmed');
+                navigateToView('order-confirmed');
               }}
             />
           )}
