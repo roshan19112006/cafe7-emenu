@@ -171,9 +171,9 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
               </div>
             </div>
 
-            <div className="bg-white border border-[#E8D5B7] rounded-xl px-5 py-2.5 text-center sm:text-right w-full max-w-xs sm:w-auto mx-auto sm:mx-0 shadow-xs">
-              <span className="text-[10px] uppercase font-bold text-[#9A7F5E] tracking-wider block">Total Price</span>
-              <span className="text-2xl font-bold font-sans text-[#C47709]">
+            <div className="bg-white border border-[#E8D5B7] rounded-xl px-4 py-1.5 text-center sm:text-right w-full max-w-xs sm:w-auto mx-auto sm:mx-0 shadow-xs">
+              <span className="text-[9px] uppercase font-semibold text-[#9A7F5E] tracking-wider block">Price</span>
+              <span className="text-sm sm:text-base font-semibold font-sans text-[#9A5C08]">
                 ₹{totalPrice}
               </span>
             </div>
@@ -267,7 +267,7 @@ export const AsproProductDetail: React.FC<AsproProductDetailProps> = ({
           }`}
         >
           <span>{isAdded ? 'Added to Cart!' : 'Add to Order'}</span>
-          <span className="font-sans font-bold text-base tracking-wide text-[#FFF4DE]">
+          <span className="font-sans font-semibold text-xs sm:text-sm tracking-wide text-[#FFF4DE]">
             ₹{totalPrice}
           </span>
         </button>

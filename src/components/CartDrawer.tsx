@@ -1,10 +1,9 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight, UtensilsCrossed, Sparkles } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 
 export const CartDrawer: React.FC = () => {
@@ -15,14 +14,6 @@ export const CartDrawer: React.FC = () => {
     updateQuantity,
     removeItem,
     clearCart,
-    baseSubtotal,
-    isTakeaway,
-    setIsTakeaway,
-    takeawayFeePerItem,
-    takeawayCharge,
-    subtotal,
-    taxAmount,
-    totalAmount,
     totalItemCount,
     tableNumber,
   } = useCart();
@@ -130,7 +121,7 @@ export const CartDrawer: React.FC = () => {
                               key={idx}
                               className="inline-block text-[10px] bg-[#F4EEE7] border border-[#E8D8C6] text-[#3B312C] px-1.5 py-0.5 rounded-md"
                             >
-                              {opt.optionName} {opt.price > 0 ? `(+₹${opt.price})` : ''}
+                              {opt.optionName}
                             </span>
                           ))}
                         </div>
@@ -143,18 +134,9 @@ export const CartDrawer: React.FC = () => {
                         </p>
                       )}
 
-                      {/* Price & Quantity Controls */}
+                      {/* Quantity Controls */}
                       <div className="mt-2.5 flex items-center justify-between">
-                        <div>
-                          <span className="text-xs sm:text-sm font-bold text-[#A97A55] font-sans">
-                            ₹{(item.totalPrice + (isTakeaway ? takeawayFeePerItem * item.quantity : 0)).toFixed(2)}
-                          </span>
-                          {isTakeaway && (
-                            <span className="ml-1.5 inline-block text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#B45309]/10 text-[#B45309]">
-                              +₹{takeawayFeePerItem * item.quantity} Takeaway
-                            </span>
-                          )}
-                        </div>
+                        <span className="text-[11px] font-medium text-[#7C522E]">Qty</span>
 
                         <div className="flex items-center bg-white border border-[#E8D8C6] rounded-full p-0.5 shadow-2xs">
                           <button
@@ -182,56 +164,9 @@ export const CartDrawer: React.FC = () => {
               )}
             </div>
 
-            {/* Footer Summary & Bill Counter Notice */}
+            {/* Footer Bill Counter Notice */}
             {items.length > 0 && (
               <div className="p-5 sm:p-6 bg-white border-t border-[#E8D8C6] space-y-3 shadow-lg">
-                {/* Order Mode Toggle */}
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsTakeaway(false)}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                      !isTakeaway
-                        ? 'bg-[#2F2622] text-white border-[#2F2622]'
-                        : 'bg-[#FDFBF7] text-[#3B312C] border-[#E8D8C6] hover:bg-[#F5EBD9]'
-                    }`}
-                  >
-                    Dine-In
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setIsTakeaway(true)}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                      isTakeaway
-                        ? 'bg-[#B45309] text-white border-[#B45309]'
-                        : 'bg-[#FDFBF7] text-[#3B312C] border-[#E8D8C6] hover:bg-[#F5EBD9]'
-                    }`}
-                  >
-                    Takeaway (+₹{takeawayFeePerItem}/item)
-                  </button>
-                </div>
-
-                <div className="space-y-1.5 text-xs text-[#3B312C]/80">
-                  <div className="flex justify-between">
-                    <span>Items Subtotal</span>
-                    <span className="font-semibold text-[#2F2622]">₹{baseSubtotal.toFixed(2)}</span>
-                  </div>
-                  {isTakeaway && (
-                    <div className="flex justify-between text-[#B45309] font-medium">
-                      <span>Takeaway Charge (₹{takeawayFeePerItem} × {totalItemCount})</span>
-                      <span className="font-semibold">+₹{takeawayCharge.toFixed(2)}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between">
-                    <span>{isTakeaway ? 'GST (5% on items)' : 'Taxes & GST (5%)'}</span>
-                    <span className="font-semibold text-[#2F2622]">₹{taxAmount.toFixed(2)}</span>
-                  </div>
-                  <div className="pt-2 border-t border-[#E8D8C6] flex justify-between text-sm sm:text-base font-bold text-[#2F2622]">
-                    <span>Total Amount</span>
-                    <span className="font-sans text-[#A97A55] text-lg">₹{totalAmount.toFixed(2)}</span>
-                  </div>
-                </div>
-
                 <div className="rounded-xl bg-[#FFFDF8] border border-[#C88424]/40 p-3 text-center space-y-0.5">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#B45309]">
                     Order at the Bill Counter
