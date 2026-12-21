@@ -437,17 +437,10 @@ export const AsproCartView: React.FC<AsproCartViewProps> = ({
                 <span>+₹{takeawayCharge.toFixed(2)}</span>
               </div>
             )}
-            {!isTakeaway ? (
-              <div className="flex justify-between text-xs sm:text-sm text-[#7A6144]">
-                <span>Taxes &amp; GST (5%)</span>
-                <span>₹{taxAmount.toFixed(2)}</span>
-              </div>
-            ) : (
-              <div className="flex justify-between text-xs sm:text-sm text-[#7A6144]">
-                <span>GST (No GST for Takeaway)</span>
-                <span>₹0.00</span>
-              </div>
-            )}
+            <div className="flex justify-between text-xs sm:text-sm text-[#7A6144]">
+              <span>{isTakeaway ? 'GST (5% on items)' : 'Taxes & GST (5%)'}</span>
+              <span>₹{taxAmount.toFixed(2)}</span>
+            </div>
             <div className="pt-2 border-t border-[#E8D5B7] flex justify-between items-baseline font-bold text-[#3D2A15]">
               <span className="text-sm">Total</span>
               <span className="text-xl font-sans text-[#C47709]">₹{totalAmount.toFixed(2)}</span>

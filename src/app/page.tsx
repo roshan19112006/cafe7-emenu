@@ -51,9 +51,10 @@ export default function AsproMenuPage() {
         const data = JSON.parse(raw);
         if (data.success && data.products) {
           lastPayloadRef.current = raw;
-          setProducts(data.products);
+          const activeProducts = data.products.filter((p: MenuItem) => p.isAvailable !== false);
+          setProducts(activeProducts);
           setSelectedProduct(prev =>
-            prev ? data.products.find((p: MenuItem) => p.id === prev.id) || prev : null
+            prev ? activeProducts.find((p: MenuItem) => p.id === prev.id) || prev : null
           );
         }
       } catch (err) {
@@ -167,13 +168,19 @@ export default function AsproMenuPage() {
     },
     {
       id: 'fries',
-      name: 'Fries & Loaded Fries',
-      image: getCategoryCover('fries', '/images/items/volcano-spicy-loaded-fries.webp'),
+      name: 'Fries',
+      image: getCategoryCover('fries', '/images/items/classic-salted-fries.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'fries').length,
     },
     {
+      id: 'loaded-fries',
+      name: 'Loaded Fries',
+      image: getCategoryCover('loaded-fries', '/images/items/cafe-7-loaded-fries.webp'),
+      count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'loaded-fries').length,
+    },
+    {
       id: 'combos',
-      name: 'Chef Combos & Meals',
+      name: 'Combos',
       image: getCategoryCover('combos', '/images/items/combo-fries-soft-drink.webp'),
       count: products.filter(p => p.category === 'savories' && p.subCategoryId === 'combos').length,
     },
@@ -183,37 +190,43 @@ export default function AsproMenuPage() {
     {
       id: 'hot-coffee',
       name: 'Hot & Cold Coffee',
-      image: getCategoryCover('hot-coffee', '/images/items/cappuccino.webp'),
+      image: getCategoryCover('hot-coffee', '/images/items/americano.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'hot-coffee').length,
     },
     {
+      id: 'iced-tea',
+      name: 'Iced Tea',
+      image: getCategoryCover('iced-tea', '/images/items/classic-lemon-iced-tea.webp'),
+      count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'iced-tea').length,
+    },
+    {
       id: 'milkshakes',
-      name: 'Signature Milkshakes',
+      name: 'Signature Milk Shakes',
       image: getCategoryCover('milkshakes', '/images/items/vanilla-velvet-milkshake.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'milkshakes').length,
     },
     {
+      id: 'lemonades',
+      name: 'Lemonade',
+      image: getCategoryCover('lemonades', '/images/items/classic-citrus-lemonade.webp'),
+      count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'lemonades').length,
+    },
+    {
+      id: 'refreshers',
+      name: 'Refreshers',
+      image: getCategoryCover('refreshers', '/images/items/blue-angel.webp'),
+      count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'refreshers').length,
+    },
+    {
       id: 'mojitos',
-      name: 'Sparkling Mojitos',
+      name: 'Mojitos',
       image: getCategoryCover('mojitos', '/images/items/classic-mint-mojito.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'mojitos').length,
     },
     {
-      id: 'fresh-juices',
-      name: 'Fresh Juices & Coolers',
-      image: getCategoryCover('fresh-juices', '/images/items/classic-citrus-lemonade.webp'),
-      count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'fresh-juices').length,
-    },
-    {
-      id: 'iced-tea',
-      name: 'Artisan Iced Tea',
-      image: getCategoryCover('iced-tea', '/images/items/peach-breeze-iced-tea.webp'),
-      count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'iced-tea').length,
-    },
-    {
       id: 'soft-drinks',
-      name: 'Chilled Soft Drinks',
-      image: getCategoryCover('soft-drinks', '/images/items/chilled-beverages.webp'),
+      name: 'Beverages',
+      image: getCategoryCover('soft-drinks', '/images/items/mineral-water.webp'),
       count: products.filter(p => p.category === 'beverages' && p.subCategoryId === 'soft-drinks').length,
     },
   ], [products, getCategoryCover]);

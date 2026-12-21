@@ -226,7 +226,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Chicken Crunch Burgers",
     "subCategoryId": "chicken-crunch",
     "price": 259,
-    "description": "Freshly handcrafted Classic Big Crunch Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "description": "Golden fried crispy chicken breast patty, fresh iceberg lettuce, house mayo on toasted brioche.",
     "isVeg": false,
     "image": "/images/items/classic-big-crunch-burger.webp",
     "badge": "Popular",
@@ -287,7 +287,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Chicken Crunch Burgers",
     "subCategoryId": "chicken-crunch",
     "price": 269,
-    "description": "Freshly handcrafted Powerhouse BBQ Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "description": "Crunchy fried chicken smothered with smoky BBQ glaze, caramelized onions and melted cheese.",
     "isVeg": false,
     "image": "/images/items/powerhouse-bbq-burger.webp",
     "badge": "Popular",
@@ -347,8 +347,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Crunch Burgers",
     "subCategoryId": "chicken-crunch",
-    "price": 249,
-    "description": "Freshly handcrafted Thriller Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 279,
+    "description": "Spicy crunch chicken patty dressed in fiery relish, jalapeños, and spiced signature sauce.",
     "isVeg": false,
     "image": "/images/items/thriller-burger.webp",
     "isSpicy": false,
@@ -399,7 +399,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Chef's Special"
   },
   {
     "id": "prod-savories-4",
@@ -407,8 +408,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Crunch Burgers",
     "subCategoryId": "chicken-crunch",
-    "price": 269,
-    "description": "Freshly handcrafted Honey Queen Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 289,
+    "description": "Crispy chicken glazed in sweet hot honey mustard, crispy slaw and creamy cheese.",
     "isVeg": false,
     "image": "/images/items/honey-queen-burger.webp",
     "isSpicy": false,
@@ -467,8 +468,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Crunch Burgers",
     "subCategoryId": "chicken-crunch",
-    "price": 279,
-    "description": "Freshly handcrafted K-Pop Sesame Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Korean glazed crunchy chicken patty topped with toasted sesame seeds and tangy kimchi slaw.",
     "isVeg": false,
     "image": "/images/items/k-pop-sesame-burger.webp",
     "isSpicy": false,
@@ -519,7 +520,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Trending"
   },
   {
     "id": "prod-savories-6",
@@ -527,8 +529,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Crunch Burgers",
     "subCategoryId": "chicken-crunch",
-    "price": 289,
-    "description": "Freshly handcrafted Wildfire Chipotle Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Smoky chipotle infused crispy chicken, pepper jack melt, and crispy golden onion rings.",
     "isVeg": false,
     "image": "/images/items/wildfire-chipotle-burger.webp",
     "isSpicy": true,
@@ -585,10 +587,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-7",
     "name": "Signature Grilled Burger",
     "category": "savories",
-    "subCategory": "Gourmet Grilled Burgers",
+    "subCategory": "Grilled Chicken Burgers",
     "subCategoryId": "grilled-chicken",
-    "price": 279,
-    "description": "Freshly handcrafted Signature Grilled Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 249,
+    "description": "Herb marinated flame-grilled chicken breast, garlic aioli, tomato and fresh crisp greens.",
     "isVeg": false,
     "image": "/images/items/signature-grilled-burger.webp",
     "badge": "Popular",
@@ -646,10 +648,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-8",
     "name": "Spicy Grilled Burger",
     "category": "savories",
-    "subCategory": "Gourmet Grilled Burgers",
+    "subCategory": "Grilled Chicken Burgers",
     "subCategoryId": "grilled-chicken",
-    "price": 289,
-    "description": "Freshly handcrafted Spicy Grilled Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 249,
+    "description": "Fiery flame-grilled chicken patty topped with spicy dip and charred peppers.",
     "isVeg": false,
     "image": "/images/items/spicy-grilled-burger.webp",
     "isSpicy": true,
@@ -706,13 +708,13 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-9",
     "name": "Double Stack Grilled Burger",
     "category": "savories",
-    "subCategory": "Gourmet Grilled Burgers",
+    "subCategory": "Grilled Chicken Burgers",
     "subCategoryId": "grilled-chicken",
-    "price": 349,
-    "description": "Freshly handcrafted Double Stack Grilled Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Twin grilled chicken patties, double cheddar slice, and Café 7 signature smokey sauce.",
     "isVeg": false,
     "image": "/images/items/double-stack-grilled-burger.webp",
-    "badge": "Chef's Special",
+    "badge": "Heavy Hitter",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -767,10 +769,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-10",
     "name": "Double Stack Spicy Grilled Burger",
     "category": "savories",
-    "subCategory": "Gourmet Grilled Burgers",
+    "subCategory": "Grilled Chicken Burgers",
     "subCategoryId": "grilled-chicken",
-    "price": 369,
-    "description": "Freshly handcrafted Double Stack Spicy Grilled Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Double flame-grilled spicy patties loaded with spicy jalapeño sauce and Monterey cheese.",
     "isVeg": false,
     "image": "/images/items/double-stack-spicy-grilled-burger.webp",
     "badge": "Chef's Special",
@@ -828,10 +830,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-11",
     "name": "Garden Crunch Burger",
     "category": "savories",
-    "subCategory": "Veg Delight Burgers",
+    "subCategory": "Veg Burgers",
     "subCategoryId": "veg-burgers",
-    "price": 219,
-    "description": "Freshly handcrafted Garden Crunch Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 209,
+    "description": "Crisp seasoned garden vegetable patty, crisp lettuce, sliced tomatoes and tangy herb mayo.",
     "isVeg": true,
     "image": "/images/items/gardern-crunch-burger.webp",
     "badge": "Popular",
@@ -889,10 +891,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-12",
     "name": "Spicy Garden Burger",
     "category": "savories",
-    "subCategory": "Veg Delight Burgers",
+    "subCategory": "Veg Burgers",
     "subCategoryId": "veg-burgers",
-    "price": 229,
-    "description": "Freshly handcrafted Spicy Garden Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 209,
+    "description": "Zesty spiced veggie patty with spicy chipotle sauce, pickled gherkins and jalapeños.",
     "isVeg": true,
     "image": "/images/items/spicy-gardern-burger.webp",
     "isSpicy": true,
@@ -949,10 +951,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-13",
     "name": "Mushroom Cheese Melt Burger",
     "category": "savories",
-    "subCategory": "Veg Delight Burgers",
+    "subCategory": "Veg Burgers",
     "subCategoryId": "veg-burgers",
     "price": 249,
-    "description": "Freshly handcrafted Mushroom Cheese Melt Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "description": "Sautéed garlic button mushrooms, Swiss cheese melt, and savoury caramelized onion spread.",
     "isVeg": true,
     "image": "/images/items/mushroom-burger.webp",
     "isSpicy": false,
@@ -1003,16 +1005,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Gourmet"
   },
   {
     "id": "prod-savories-14",
     "name": "Paneer Royal Burger",
     "category": "savories",
-    "subCategory": "Veg Delight Burgers",
+    "subCategory": "Veg Burgers",
     "subCategoryId": "veg-burgers",
-    "price": 239,
-    "description": "Freshly handcrafted Paneer Royal Burger with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 249,
+    "description": "Crispy crusted spiced cottage cheese block, makhani drizzle, crisp onions and minted yogurt spread.",
     "isVeg": true,
     "image": "/images/items/panner-burger.webp",
     "isSpicy": false,
@@ -1063,16 +1066,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Bestseller"
   },
   {
     "id": "prod-savories-15",
     "name": "Persian Roast Shawarma Wrap",
     "category": "savories",
-    "subCategory": "Wraps & Shawarma",
+    "subCategory": "Wraps",
     "subCategoryId": "wraps",
-    "price": 219,
-    "description": "Freshly handcrafted Persian Roast Shawarma Wrap with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 229,
+    "description": "Slow-roasted marinated chicken strips, pickled turnip, fries, and authentic garlic toum.",
     "isVeg": false,
     "image": "/images/items/persian-shawarma-wrap.webp",
     "isSpicy": false,
@@ -1118,16 +1122,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Authentic"
   },
   {
     "id": "prod-savories-16",
     "name": "Golden Honey Wrap",
     "category": "savories",
-    "subCategory": "Wraps & Shawarma",
+    "subCategory": "Wraps",
     "subCategoryId": "wraps",
-    "price": 229,
-    "description": "Freshly handcrafted Golden Honey Wrap with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 239,
+    "description": "Crispy golden chicken tenders, honey mustard sauce, shredded iceberg and cheddar.",
     "isVeg": false,
     "image": "/images/items/goldern-honey-wrap.webp",
     "isSpicy": false,
@@ -1179,10 +1184,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-17",
     "name": "Mushroom Melt Wrap",
     "category": "savories",
-    "subCategory": "Wraps & Shawarma",
+    "subCategory": "Wraps",
     "subCategoryId": "wraps",
-    "price": 209,
-    "description": "Freshly handcrafted Mushroom Melt Wrap with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 239,
+    "description": "Pan-roasted mushrooms smothered in molten cheddar and mozzarella blend in a warm tortilla.",
     "isVeg": true,
     "image": "/images/items/mushroom-melt-burger.webp",
     "isSpicy": false,
@@ -1234,10 +1239,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-18",
     "name": "Smoky Paneer BBQ Wrap",
     "category": "savories",
-    "subCategory": "Wraps & Shawarma",
+    "subCategory": "Wraps",
     "subCategoryId": "wraps",
-    "price": 219,
-    "description": "Freshly handcrafted Smoky Paneer BBQ Wrap with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 239,
+    "description": "Clay oven smoked paneer cubes, charred peppers, BBQ glaze and spiced onions.",
     "isVeg": true,
     "image": "/images/items/smokey-panner-wrap.webp",
     "badge": "Popular",
@@ -1290,10 +1295,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-19",
     "name": "Wildfire Grill Wrap",
     "category": "savories",
-    "subCategory": "Wraps & Shawarma",
+    "subCategory": "Wraps",
     "subCategoryId": "wraps",
-    "price": 239,
-    "description": "Freshly handcrafted Wildfire Grill Wrap with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 269,
+    "description": "Flame-grilled chicken strips, habanero chipotle glaze, bell peppers and shredded cheese.",
     "isVeg": false,
     "image": "/images/items/wildfire-chipotle-wrap.webp",
     "isSpicy": true,
@@ -1345,11 +1350,11 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-20",
     "name": "Jalapeño Cheese Poppers",
     "category": "savories",
-    "subCategory": "Appetizers & Starters",
+    "subCategory": "Appetizers",
     "subCategoryId": "appetizers",
-    "price": 179,
-    "description": "Freshly handcrafted Jalapeño Cheese Poppers with signature spices, premium ingredients and Cafe 7 house sauces.",
-    "isVeg": false,
+    "price": 199,
+    "description": "Golden crumbed bite-sized bites bursting with molten cheddar and spicy jalapeño bits.",
+    "isVeg": true,
     "image": "/images/items/jalapeno-cheese-poppers.webp",
     "isSpicy": false,
     "isAvailable": true,
@@ -1377,16 +1382,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Hot & Cheesy"
   },
   {
     "id": "prod-savories-21",
     "name": "Golden Chicken Nuggets",
     "category": "savories",
-    "subCategory": "Appetizers & Starters",
+    "subCategory": "Appetizers",
     "subCategoryId": "appetizers",
-    "price": 199,
-    "description": "Freshly handcrafted Golden Chicken Nuggets with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 249,
+    "description": "Tender minced chicken breast nuggets fried to deep golden crunch, served with tangy dip.",
     "isVeg": false,
     "image": "/images/items/chicken-nuggets.webp",
     "isSpicy": false,
@@ -1415,16 +1421,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Kids & All"
   },
   {
     "id": "prod-savories-22",
     "name": "Chicken Cheese Balls",
     "category": "savories",
-    "subCategory": "Appetizers & Starters",
+    "subCategory": "Appetizers",
     "subCategoryId": "appetizers",
-    "price": 219,
-    "description": "Freshly handcrafted Chicken Cheese Balls with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 249,
+    "description": "Crispy seasoned chicken spheres oozing with molten gooey mozzarella cheese.",
     "isVeg": false,
     "image": "/images/items/chicken-cheese-balls.webp",
     "isSpicy": false,
@@ -1453,16 +1460,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Must Try"
   },
   {
     "id": "prod-savories-23",
     "name": "Firecracker Chicken Bites",
     "category": "savories",
-    "subCategory": "Appetizers & Starters",
+    "subCategory": "Appetizers",
     "subCategoryId": "appetizers",
-    "price": 229,
-    "description": "Freshly handcrafted Firecracker Chicken Bites with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 219,
+    "description": "Crunchy bite-sized chicken pops tossed in a fiery, lip-smacking firecracker seasoning.",
     "isVeg": false,
     "image": "/images/items/fire-crackers-chicken-bites.webp",
     "isSpicy": true,
@@ -1491,16 +1499,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Fiery"
   },
   {
     "id": "prod-savories-24",
     "name": "Honey Blaze Popcorn",
     "category": "savories",
-    "subCategory": "Appetizers & Starters",
+    "subCategory": "Appetizers",
     "subCategoryId": "appetizers",
-    "price": 209,
-    "description": "Freshly handcrafted Honey Blaze Popcorn with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 229,
+    "description": "Crispy chicken popcorn tossed in rich sweet honey glaze with mild smoky spices.",
     "isVeg": false,
     "image": "/images/items/honey-glaze-popcorn.webp",
     "isSpicy": false,
@@ -1535,10 +1544,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-25",
     "name": "Paneer Fire Bites",
     "category": "savories",
-    "subCategory": "Appetizers & Starters",
+    "subCategory": "Appetizers",
     "subCategoryId": "appetizers",
-    "price": 189,
-    "description": "Freshly handcrafted Paneer Fire Bites with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 249,
+    "description": "Spiced crispy golden paneer cubes dusted with fiery red chili seasonings and fresh herbs.",
     "isVeg": true,
     "image": "/images/items/paneer-fire-bites.webp",
     "isSpicy": true,
@@ -1567,19 +1576,20 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Fiery Crunch"
   },
   {
     "id": "prod-savories-26",
     "name": "Fire Kiss BBQ Wings",
     "category": "savories",
-    "subCategory": "Crispy Wings",
+    "subCategory": "Chicken Wings",
     "subCategoryId": "chicken-wings",
-    "price": 249,
-    "description": "Freshly handcrafted Fire Kiss BBQ Wings with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 289,
+    "description": "Crispy chicken wings generously coated in sweet, smoky and thick fire-kissed BBQ sauce.",
     "isVeg": false,
     "image": "/images/items/fire-kiss-bbq-wings.webp",
-    "badge": "Popular",
+    "badge": "BBQ Classic",
     "isSpicy": true,
     "isAvailable": true,
     "customizationGroups": [
@@ -1612,13 +1622,13 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-27",
     "name": "Volcano Wings (Peri Peri)",
     "category": "savories",
-    "subCategory": "Crispy Wings",
+    "subCategory": "Chicken Wings",
     "subCategoryId": "chicken-wings",
-    "price": 249,
-    "description": "Freshly handcrafted Volcano Wings (Peri Peri) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Jumbo wings tossed in hot African bird's eye peri-peri seasoning and citrus herb dust.",
     "isVeg": false,
     "image": "/images/items/volcano-peri-peri-wings.webp",
-    "badge": "Chef's Special",
+    "badge": "Hot Favorite",
     "isSpicy": true,
     "isAvailable": true,
     "customizationGroups": [
@@ -1651,10 +1661,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-28",
     "name": "Korean Wings (Korean Sauce)",
     "category": "savories",
-    "subCategory": "Crispy Wings",
+    "subCategory": "Chicken Wings",
     "subCategoryId": "chicken-wings",
-    "price": 259,
-    "description": "Freshly handcrafted Korean Wings (Korean Sauce) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Authentic gochujang glazed sticky wings garnished with toasted sesame seeds and spring onion.",
     "isVeg": false,
     "image": "/images/items/korean-hot-wings.webp",
     "isSpicy": false,
@@ -1683,16 +1693,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Sweet & Spicy"
   },
   {
     "id": "prod-savories-29",
     "name": "Red Blast Wings (Hot Wing Sauce)",
     "category": "savories",
-    "subCategory": "Crispy Wings",
+    "subCategory": "Chicken Wings",
     "subCategoryId": "chicken-wings",
-    "price": 259,
-    "description": "Freshly handcrafted Red Blast Wings (Hot Wing Sauce) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "Blistering hot buffalo-style red blast glaze that delivers an unforgettable kick.",
     "isVeg": false,
     "image": "/images/items/red-blast-hot-wings1.webp",
     "isSpicy": false,
@@ -1721,7 +1732,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Extra Hot"
   },
   {
     "id": "prod-savories-30",
@@ -1729,8 +1741,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted 2 Pieces + Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 239,
+    "description": "Hand-breaded whole white chicken breast tenders served hot with crispy fries & choice of dip.",
     "isVeg": false,
     "image": "/images/items/chicken-tender-2-pcs.webp",
     "isSpicy": false,
@@ -1767,8 +1779,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted 3 Pieces Tender with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 239,
+    "description": "Tender, crispy whole white chicken breast strips served hot with signature dip.",
     "isVeg": false,
     "image": "/images/items/chicken-tender-3-pcs.webp",
     "isSpicy": false,
@@ -1805,8 +1817,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted 4 Pieces Tender with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 299,
+    "description": "4 jumbo crispy whole chicken tenders paired with our signature creamy dip.",
     "isVeg": false,
     "image": "/images/items/chicken-tender-4-pcs.webp",
     "isSpicy": false,
@@ -1843,8 +1855,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted Texas BBQ Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 309,
+    "description": "4 signature chicken tenders drenched in rich hickory Texas barbecue glaze.",
     "isVeg": false,
     "image": "/images/items/texas-bbq-tender.webp",
     "badge": "Popular",
@@ -1882,8 +1894,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted Seoul Spice Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 319,
+    "description": "Korean style sweet-spicy glazed chicken tenders with toasted sesame seeds.",
     "isVeg": false,
     "image": "/images/items/seoul-spice-tender.webp",
     "isSpicy": false,
@@ -1920,8 +1932,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted Cajun Spice Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 319,
+    "description": "Deep south Louisiana Cajun dusted crispy tenders bursting with bold aromatics.",
     "isVeg": false,
     "image": "/images/items/cajun-spice-tender.webp",
     "isSpicy": false,
@@ -1958,8 +1970,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "savories",
     "subCategory": "Chicken Tenders",
     "subCategoryId": "chicken-tenders",
-    "price": 199,
-    "description": "Freshly handcrafted Café 7 Spicy Tenders (4 Pieces) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 319,
+    "description": "Drizzled with our proprietary house-made spiced ranch and signature seasoning.",
     "isVeg": false,
     "image": "/images/items/cafe-7-signature-spicy-tender.webp",
     "isSpicy": true,
@@ -1988,16 +2000,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "House Special"
   },
   {
     "id": "prod-savories-37",
     "name": "Classic Fries",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
+    "subCategory": "Fries",
     "subCategoryId": "fries",
-    "price": 199,
-    "description": "Freshly handcrafted Classic Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 129,
+    "description": "Crisp, golden shoestring potatoes salted to perfection.",
     "isVeg": true,
     "image": "/images/items/classic-fries.webp",
     "isSpicy": false,
@@ -2032,10 +2045,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-38",
     "name": "Nashville Hot Fries",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
+    "subCategory": "Fries",
     "subCategoryId": "fries",
-    "price": 199,
-    "description": "Freshly handcrafted Nashville Hot Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 139,
+    "description": "Dusted with authentic fiery Nashville cayenne pepper and brown sugar spice blend.",
     "isVeg": true,
     "image": "/images/items/nashville-fries.webp",
     "isSpicy": false,
@@ -2070,10 +2083,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-39",
     "name": "Peri Peri Fries",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
+    "subCategory": "Fries",
     "subCategoryId": "fries",
-    "price": 149,
-    "description": "Freshly handcrafted Peri Peri Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 159,
+    "description": "Shaken with zesty peri peri spice seasoning for that punchy kick.",
     "isVeg": true,
     "image": "/images/items/periperi-fries.webp",
     "isSpicy": true,
@@ -2108,10 +2121,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-40",
     "name": "Cheesy Melt Fries",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
+    "subCategory": "Fries",
     "subCategoryId": "fries",
-    "price": 199,
-    "description": "Freshly handcrafted Cheesy Melt Fries with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "price": 189,
+    "description": "Golden shoestring crispy fries smothered with molten warm cheddar cheese sauce.",
     "isVeg": true,
     "image": "/images/items/cheesy-melt-fries.webp",
     "isSpicy": false,
@@ -2140,16 +2153,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Cheesy Favorite"
   },
   {
     "id": "prod-savories-41",
     "name": "Commando Loaded Fries (Veg)",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
-    "subCategoryId": "fries",
+    "subCategory": "Loaded Fries",
+    "subCategoryId": "loaded-fries",
     "price": 199,
-    "description": "Freshly handcrafted Commando Loaded Fries (Veg) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "description": "Fries loaded with liquid cheese, sliced jalapeños, olives, and Café 7 secret spicy sauce.",
     "isVeg": true,
     "image": "/images/items/commando-loaded-fries.webp",
     "isSpicy": false,
@@ -2184,10 +2198,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-42",
     "name": "Battlefield Loaded Fries (Chicken)",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
-    "subCategoryId": "fries",
-    "price": 199,
-    "description": "Freshly handcrafted Battlefield Loaded Fries (Chicken) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "subCategory": "Loaded Fries",
+    "subCategoryId": "loaded-fries",
+    "price": 279,
+    "description": "Heaped with shredded seasoned chicken, smoked bacon bits, melted cheddar, and ranch.",
     "isVeg": false,
     "image": "/images/items/battlefield-loaded-fries.webp",
     "isSpicy": false,
@@ -2216,16 +2230,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Carnivore Feast"
   },
   {
     "id": "prod-savories-43",
     "name": "Volcano Loaded Fries (Spicy Chicken)",
     "category": "savories",
-    "subCategory": "Fries & Loaded Fries",
-    "subCategoryId": "fries",
-    "price": 199,
-    "description": "Freshly handcrafted Volcano Loaded Fries (Spicy Chicken) with signature spices, premium ingredients and Cafe 7 house sauces.",
+    "subCategory": "Loaded Fries",
+    "subCategoryId": "loaded-fries",
+    "price": 299,
+    "description": "Spicy chicken bites, hot peri-peri cheese sauce, crushed chilies, and fiery jalapeños.",
     "isVeg": false,
     "image": "/images/items/volcano-spicy-loaded-fries.webp",
     "badge": "Chef's Special",
@@ -2263,8 +2278,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "beverages",
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
-    "price": 199,
-    "description": "Artisan crafted Americano prepared fresh with quality ingredients and refreshing taste.",
+    "price": 119,
+    "description": "Rich freshly pulled double espresso poured over hot water with a golden layer of crema.",
     "isVeg": true,
     "image": "/images/items/americano.webp",
     "isSpicy": false,
@@ -2282,16 +2297,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Pure Brew"
   },
   {
     "id": "prod-beverages-45",
-    "name": "Latte / Cappuccino",
+    "name": "Latte",
     "category": "beverages",
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
-    "price": 199,
-    "description": "Artisan crafted Latte / Cappuccino prepared fresh with quality ingredients and refreshing taste.",
+    "price": 139,
+    "description": "Smooth espresso poured over creamy steamed milk with a silky layer of microfoam.",
     "isVeg": true,
     "image": "/images/items/latte.webp",
     "isSpicy": false,
@@ -2317,8 +2333,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "beverages",
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
-    "price": 199,
-    "description": "Artisan crafted Classic Cappuccino prepared fresh with quality ingredients and refreshing taste.",
+    "price": 139,
+    "description": "Equal parts rich espresso, steamed velvety milk, and thick frothy foam dusted with dark cocoa.",
     "isVeg": true,
     "image": "/images/items/cappuccino.webp",
     "isSpicy": false,
@@ -2336,7 +2352,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Barista Classic"
   },
   {
     "id": "prod-beverages-47",
@@ -2344,8 +2361,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "beverages",
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
-    "price": 189,
-    "description": "Artisan crafted Vanilla Velvet Latte prepared fresh with quality ingredients and refreshing taste.",
+    "price": 179,
+    "description": "Madagascar vanilla infused velvety milk combined with our medium dark roast espresso.",
     "isVeg": true,
     "image": "/images/items/vanilla-velvet-latte.webp",
     "isSpicy": false,
@@ -2363,7 +2380,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Signature"
   },
   {
     "id": "prod-beverages-48",
@@ -2371,8 +2389,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "beverages",
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
-    "price": 209,
-    "description": "Artisan crafted Mocha Indulgence Latte prepared fresh with quality ingredients and refreshing taste.",
+    "price": 179,
+    "description": "Rich dark chocolate ganache layered with espresso, silky steamed milk and whipped foam.",
     "isVeg": true,
     "image": "/images/items/mocha-indulgence-latte.webp",
     "isSpicy": false,
@@ -2390,7 +2408,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Indulgent"
   },
   {
     "id": "prod-beverages-49",
@@ -2398,10 +2417,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "category": "beverages",
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
-    "price": 199,
-    "description": "Artisan crafted Irish Cream Latte prepared fresh with quality ingredients and refreshing taste.",
+    "price": 189,
+    "description": "Non-alcoholic smooth Irish cream syrup folded into dark espresso and topped with cocoa.",
     "isVeg": true,
-    "image": "/images/irish-latte.png",
+    "image": "/images/items/irish-latte.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2417,7 +2436,8 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Staff Pick"
   },
   {
     "id": "prod-beverages-50",
@@ -2426,38 +2446,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
     "price": 199,
-    "description": "Artisan crafted Spanish Velvet Latte prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Condensed milk base layered with espresso and textured milk — available hot or iced.",
     "isVeg": true,
     "image": "/images/items/spanish-latte.webp",
-    "badge": "Popular",
-    "isSpicy": false,
-    "isAvailable": true,
-    "customizationGroups": [
-      {
-        "id": "grp-coffee-addons",
-        "name": "Add-Ons & Extras",
-        "required": false,
-        "options": [
-          {
-            "id": "opt-extra-espresso-shot",
-            "name": "Extra Espresso Shot",
-            "price": 80
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "prod-beverages-51",
-    "name": "Spanish Velvet Iced Latte",
-    "category": "beverages",
-    "subCategory": "Hot & Cold Coffee",
-    "subCategoryId": "hot-coffee",
-    "price": 199,
-    "description": "Artisan crafted Spanish Velvet Iced Latte prepared fresh with quality ingredients and refreshing taste.",
-    "isVeg": true,
-    "image": "/images/items/spanish-velvet-ice-latte.webp",
-    "badge": "Popular",
+    "badge": "Bestseller",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -2482,7 +2474,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
     "price": 199,
-    "description": "Artisan crafted Hazelnut Harmony Latte prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Aromatic toasted hazelnut notes harmonized with smooth espresso and frothy milk.",
     "isVeg": true,
     "image": "/images/items/hazelnut-latte.webp",
     "isSpicy": false,
@@ -2509,7 +2501,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
     "price": 199,
-    "description": "Artisan crafted Coconut Bliss Latte prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Creamy coconut notes paired with espresso for a tropical coffee experience.",
     "isVeg": true,
     "image": "/images/items/coconut-latte.webp",
     "badge": "Popular",
@@ -2537,7 +2529,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "subCategory": "Hot & Cold Coffee",
     "subCategoryId": "hot-coffee",
     "price": 199,
-    "description": "Artisan crafted Caramel Latte prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Buttery English caramel syrup swirled into rich espresso and steamed velvety milk.",
     "isVeg": true,
     "image": "/images/items/caramel-latte.webp",
     "isSpicy": false,
@@ -2555,16 +2547,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Featured"
   },
   {
     "id": "prod-beverages-55",
     "name": "Classic Lemon Iced Tea",
     "category": "beverages",
-    "subCategory": "Artisan Iced Tea",
+    "subCategory": "Iced Tea",
     "subCategoryId": "iced-tea",
-    "price": 139,
-    "description": "Artisan crafted Classic Lemon Iced Tea prepared fresh with quality ingredients and refreshing taste.",
+    "price": 149,
+    "description": "Slow brewed premium tea shaken with fresh citrus lemon and ice cubes.",
     "isVeg": true,
     "image": "/images/items/classic-lemon-iced-tea.webp",
     "isSpicy": false,
@@ -2638,16 +2631,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Classic"
   },
   {
     "id": "prod-beverages-56",
     "name": "Peach Breeze Iced Tea",
     "category": "beverages",
-    "subCategory": "Artisan Iced Tea",
+    "subCategory": "Iced Tea",
     "subCategoryId": "iced-tea",
     "price": 149,
-    "description": "Artisan crafted Peach Breeze Iced Tea prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Delicate peach nectar harmonized with brisk chilled tea and mint leaves.",
     "isVeg": true,
     "image": "/images/items/peach-breeze-iced-tea.webp",
     "isSpicy": false,
@@ -2721,16 +2715,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Refreshing"
   },
   {
     "id": "prod-beverages-57",
     "name": "Watermelon Chill Iced Tea",
     "category": "beverages",
-    "subCategory": "Artisan Iced Tea",
+    "subCategory": "Iced Tea",
     "subCategoryId": "iced-tea",
-    "price": 159,
-    "description": "Artisan crafted Watermelon Chill Iced Tea prepared fresh with quality ingredients and refreshing taste.",
+    "price": 179,
+    "description": "Juicy summer watermelon juice infused with crisp iced tea for ultimate hydration.",
     "isVeg": true,
     "image": "/images/items/watermelon-chill-iced-tea.webp",
     "isSpicy": false,
@@ -2810,10 +2805,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-58",
     "name": "Strawberry Bloom Iced Tea",
     "category": "beverages",
-    "subCategory": "Artisan Iced Tea",
+    "subCategory": "Iced Tea",
     "subCategoryId": "iced-tea",
-    "price": 159,
-    "description": "Artisan crafted Strawberry Bloom Iced Tea prepared fresh with quality ingredients and refreshing taste.",
+    "price": 179,
+    "description": "Muddled ripe strawberries blended with botanical tea notes and chilled ice.",
     "isVeg": true,
     "image": "/images/items/strawberry-bloom-iced-tea.webp",
     "isSpicy": false,
@@ -2887,16 +2882,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Berry Fresh"
   },
   {
     "id": "prod-beverages-59",
     "name": "Mango Tango Iced Tea",
     "category": "beverages",
-    "subCategory": "Artisan Iced Tea",
+    "subCategory": "Iced Tea",
     "subCategoryId": "iced-tea",
-    "price": 199,
-    "description": "Artisan crafted Mango Tango Iced Tea prepared fresh with quality ingredients and refreshing taste.",
+    "price": 179,
+    "description": "Tropical Alphonso mango puree shaken with chilled tea and sweet fruit accents.",
     "isVeg": true,
     "image": "/images/items/mango-tango-iced-tea.webp",
     "isSpicy": false,
@@ -2976,10 +2972,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-60",
     "name": "Vanilla Velvet Milkshake",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
-    "price": 199,
-    "description": "Artisan crafted Vanilla Velvet Milkshake prepared fresh with quality ingredients and refreshing taste.",
+    "price": 189,
+    "description": "Old-school Madagascar vanilla bean ice cream spun thick with fresh cold milk.",
     "isVeg": true,
     "image": "/images/items/vanilla-velvet-milkshake.webp",
     "isSpicy": false,
@@ -3003,10 +2999,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-61",
     "name": "Salted Caramel Shake",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
-    "price": 199,
-    "description": "Artisan crafted Salted Caramel Shake prepared fresh with quality ingredients and refreshing taste.",
+    "price": 189,
+    "description": "Rich gooey salted caramel ribbon churned into creamy vanilla ice cream.",
     "isVeg": true,
     "image": "/images/items/salted-caramel-shake.webp",
     "isSpicy": false,
@@ -3024,16 +3020,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Popular"
   },
   {
     "id": "prod-beverages-62",
     "name": "Strawberry Bliss Shake",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
     "price": 199,
-    "description": "Artisan crafted Strawberry Bliss Shake prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Real strawberry crush whipped with thick dairy cream and chilled whole milk.",
     "isVeg": true,
     "image": "/images/items/strawberry-bliss-shake.webp",
     "badge": "Popular",
@@ -3058,10 +3055,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-63",
     "name": "Midnight Chocolate Shake",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
     "price": 199,
-    "description": "Artisan crafted Midnight Chocolate Shake prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Intense dark Dutch cocoa and rich fudge blended into a velvety chocolate shake.",
     "isVeg": true,
     "image": "/images/items/midnight-chocolate-shake.webp",
     "isSpicy": false,
@@ -3079,16 +3076,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Chocoholic"
   },
   {
     "id": "prod-beverages-64",
     "name": "Mango Paradise Shake",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
     "price": 199,
-    "description": "Artisan crafted Mango Paradise Shake prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Luscious golden mango pulp blended with rich vanilla cream and crushed ice.",
     "isVeg": true,
     "image": "/images/items/mango-paradise-shake.webp",
     "isSpicy": false,
@@ -3112,10 +3110,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-65",
     "name": "Blueberry Milkshake",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
     "price": 199,
-    "description": "Artisan crafted Blueberry Milkshake prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Wild mountain blueberries blended into a gorgeous purple thick shake.",
     "isVeg": true,
     "image": "/images/items/blueberry-milkshake.webp",
     "isSpicy": false,
@@ -3133,16 +3131,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Berry Rich"
   },
   {
     "id": "prod-beverages-66",
     "name": "Mocha Frost",
     "category": "beverages",
-    "subCategory": "Signature Milkshakes",
+    "subCategory": "Signature Milk Shakes",
     "subCategoryId": "milkshakes",
-    "price": 199,
-    "description": "Artisan crafted Mocha Frost prepared fresh with quality ingredients and refreshing taste.",
+    "price": 229,
+    "description": "Espresso and rich Belgian chocolate blended with creamy ice cream, topped with chocolate flakes.",
     "isVeg": true,
     "image": "/images/items/mocha-frost.webp",
     "isSpicy": false,
@@ -3160,16 +3159,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Barista Shake"
   },
   {
     "id": "prod-beverages-67",
     "name": "Classic Citrus Lemonade",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 129,
-    "description": "Artisan crafted Classic Citrus Lemonade prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Lemonade",
+    "subCategoryId": "lemonades",
+    "price": 99,
+    "description": "Zesty freshly squeezed lemons with pure cane sweetness and chilled sparkling water.",
     "isVeg": true,
     "image": "/images/items/classic-citrus-lemonade.webp",
     "isSpicy": false,
@@ -3243,16 +3243,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Classic"
   },
   {
     "id": "prod-beverages-68",
     "name": "Lemon with Mint Zest",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Lemon with Mint Zest prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Lemonade",
+    "subCategoryId": "lemonades",
+    "price": 139,
+    "description": "Crushed spearmint sprigs and citrus lemon juice for crisp, cooling rejuvenation.",
     "isVeg": true,
     "image": "/images/items/lemon-with-mint-zest-lemonade.webp",
     "isSpicy": false,
@@ -3326,16 +3327,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Cooler"
   },
   {
     "id": "prod-beverages-69",
     "name": "Mango Splash Lemonade",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Mango Splash Lemonade prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Lemonade",
+    "subCategoryId": "lemonades",
+    "price": 179,
+    "description": "Sweet tropical mango nectar with tangy lemon fizz and crushed ice.",
     "isVeg": true,
     "image": "/images/items/mango-splash-lemonade.webp",
     "isSpicy": false,
@@ -3415,10 +3417,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-70",
     "name": "Blueberry Burst Lemonade",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Blueberry Burst Lemonade prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Lemonade",
+    "subCategoryId": "lemonades",
+    "price": 179,
+    "description": "Plump wild blueberries muddled with fresh lemon juice and effervescent bubbles.",
     "isVeg": true,
     "image": "/images/items/blueberry-burst-lemonade.webp",
     "isSpicy": false,
@@ -3492,16 +3494,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Bursting"
   },
   {
     "id": "prod-beverages-71",
     "name": "Strawberry Pop Lemonade",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 149,
-    "description": "Artisan crafted Strawberry Pop Lemonade prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Lemonade",
+    "subCategoryId": "lemonades",
+    "price": 179,
+    "description": "Vibrant sweet strawberries blended with tart hand-squeezed lemon cooler.",
     "isVeg": true,
     "image": "/images/items/strawberry-pop-lemonade.webp",
     "isSpicy": false,
@@ -3581,10 +3584,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-72",
     "name": "Watermelon Wave Lemonade",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 149,
-    "description": "Artisan crafted Watermelon Wave Lemonade prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Lemonade",
+    "subCategoryId": "lemonades",
+    "price": 179,
+    "description": "Hydrating fresh watermelon wave married with crisp lemon citrus tang.",
     "isVeg": true,
     "image": "/images/items/watermelon-wave-lemonade.webp",
     "isSpicy": false,
@@ -3664,10 +3667,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-73",
     "name": "Blue Angel",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Blue Angel prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Refreshers",
+    "subCategoryId": "refreshers",
+    "price": 149,
+    "description": "Electric blue curacao citrus refresher with sparkling fizz and fresh mint leaves.",
     "isVeg": true,
     "image": "/images/items/blue-angel.webp",
     "isSpicy": false,
@@ -3741,16 +3744,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Electric"
   },
   {
     "id": "prod-beverages-74",
     "name": "Cherry Fizz",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Cherry Fizz prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Refreshers",
+    "subCategoryId": "refreshers",
+    "price": 149,
+    "description": "Ruby sweet wild cherries topped with sparkling soda, lime and crushed ice.",
     "isVeg": true,
     "image": "/images/items/cherry-fizz.webp",
     "isSpicy": false,
@@ -3830,10 +3834,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-75",
     "name": "Midnight Cola",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Midnight Cola prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Refreshers",
+    "subCategoryId": "refreshers",
+    "price": 149,
+    "description": "Botanical spiced craft dark cola infused with citrus lime wheels and ice.",
     "isVeg": true,
     "image": "/images/items/midnight-cola.webp",
     "isSpicy": false,
@@ -3907,19 +3911,20 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Craft Cooler"
   },
   {
     "id": "prod-beverages-76",
     "name": "Pink Diamond",
     "category": "beverages",
-    "subCategory": "Fresh Juices & Coolers",
-    "subCategoryId": "fresh-juices",
-    "price": 199,
-    "description": "Artisan crafted Pink Diamond prepared fresh with quality ingredients and refreshing taste.",
+    "subCategory": "Refreshers",
+    "subCategoryId": "refreshers",
+    "price": 159,
+    "description": "Sparkling blush berry cooler with pomegranate jewels and sweet floral fizz.",
     "isVeg": true,
     "image": "/images/items/pink-diamond.webp",
-    "badge": "Chef's Special",
+    "badge": "Signature",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": [
@@ -3997,10 +4002,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-77",
     "name": "Classic Mint Mojito",
     "category": "beverages",
-    "subCategory": "Sparkling Mojitos",
+    "subCategory": "Mojitos",
     "subCategoryId": "mojitos",
-    "price": 149,
-    "description": "Artisan crafted Classic Mint Mojito prepared fresh with quality ingredients and refreshing taste.",
+    "price": 169,
+    "description": "Fresh mint leaves gently muddled with lime wedges, cane sugar and sparkling soda.",
     "isVeg": true,
     "image": "/images/items/classic-mint-mojito.webp",
     "isSpicy": false,
@@ -4074,16 +4079,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Classic"
   },
   {
     "id": "prod-beverages-78",
     "name": "Blue Lagoon Mojito",
     "category": "beverages",
-    "subCategory": "Sparkling Mojitos",
+    "subCategory": "Mojitos",
     "subCategoryId": "mojitos",
     "price": 199,
-    "description": "Artisan crafted Blue Lagoon Mojito prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Vibrant oceanic blue citrus mojito with tangy lime, mint sprigs and fizz.",
     "isVeg": true,
     "image": "/images/items/blue-lagoon-mojito.webp",
     "isSpicy": false,
@@ -4157,16 +4163,17 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Trending"
   },
   {
     "id": "prod-beverages-79",
     "name": "Strawberry Splash Mojito",
     "category": "beverages",
-    "subCategory": "Sparkling Mojitos",
+    "subCategory": "Mojitos",
     "subCategoryId": "mojitos",
-    "price": 169,
-    "description": "Artisan crafted Strawberry Splash Mojito prepared fresh with quality ingredients and refreshing taste.",
+    "price": 199,
+    "description": "Crushed sweet strawberries tossed with zesty lime wedges and garden mint.",
     "isVeg": true,
     "image": "/images/items/strawberry-splash-mojito.webp",
     "isSpicy": false,
@@ -4246,10 +4253,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-80",
     "name": "Mango Sunset Mojito",
     "category": "beverages",
-    "subCategory": "Sparkling Mojitos",
+    "subCategory": "Mojitos",
     "subCategoryId": "mojitos",
     "price": 199,
-    "description": "Artisan crafted Mango Sunset Mojito prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Golden mango purée muddled with tart lime, mint and effervescent soda.",
     "isVeg": true,
     "image": "/images/items/mango-sunset-mojito.webp",
     "isSpicy": false,
@@ -4329,10 +4336,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-81",
     "name": "Watermelon Breeze Mojito",
     "category": "beverages",
-    "subCategory": "Sparkling Mojitos",
+    "subCategory": "Mojitos",
     "subCategoryId": "mojitos",
-    "price": 169,
-    "description": "Artisan crafted Watermelon Breeze Mojito prepared fresh with quality ingredients and refreshing taste.",
+    "price": 199,
+    "description": "Refreshing crisp watermelon juice muddled with garden mint and sparkling soda.",
     "isVeg": true,
     "image": "/images/items/watermelon-breeze-mojito.webp",
     "isSpicy": false,
@@ -4412,10 +4419,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-82",
     "name": "Blueberry Mojito",
     "category": "beverages",
-    "subCategory": "Sparkling Mojitos",
+    "subCategory": "Mojitos",
     "subCategoryId": "mojitos",
     "price": 199,
-    "description": "Artisan crafted Blueberry Mojito prepared fresh with quality ingredients and refreshing taste.",
+    "description": "Freshly muddled wild blueberries, crushed lime, fresh mint and chilled bubbles.",
     "isVeg": true,
     "image": "/images/items/blueberry-mojito.webp",
     "isSpicy": false,
@@ -4495,7 +4502,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-83",
     "name": "Aquafina Small",
     "category": "beverages",
-    "subCategory": "Chilled Soft Drinks",
+    "subCategory": "Beverages",
     "subCategoryId": "soft-drinks",
     "price": 10,
     "description": "Pure packaged chilled Aquafina drinking water (Small bottle).",
@@ -4509,12 +4516,12 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-83b",
     "name": "Aquafina Medium",
     "category": "beverages",
-    "subCategory": "Chilled Soft Drinks",
+    "subCategory": "Beverages",
     "subCategoryId": "soft-drinks",
     "price": 20,
     "description": "Pure packaged chilled Aquafina drinking water (Medium bottle).",
     "isVeg": true,
-    "image": "/images/items/mineral-water.webp",
+    "image": "/images/items/aquafina-medium.webp",
     "isSpicy": false,
     "isAvailable": true,
     "customizationGroups": []
@@ -4523,7 +4530,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-84",
     "name": "Alkaline Water",
     "category": "beverages",
-    "subCategory": "Chilled Soft Drinks",
+    "subCategory": "Beverages",
     "subCategoryId": "soft-drinks",
     "price": 50,
     "description": "Tata Lyfe+ premium alkaline packaged drinking water.",
@@ -4537,10 +4544,10 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-beverages-85",
     "name": "Soft Drinks",
     "category": "beverages",
-    "subCategory": "Chilled Soft Drinks",
+    "subCategory": "Beverages",
     "subCategoryId": "soft-drinks",
-    "price": 199,
-    "description": "Chilled aerated canned beverages — choose from Pepsi, Black Pepsi, or 7UP.",
+    "price": 60,
+    "description": "Chilled aerated canned beverages — choose from Pepsi, Black Pepsi, 7UP, Mirinda, Sprite, or Coca-Cola.",
     "isVeg": true,
     "image": "/images/items/chilled-beverages.webp",
     "isSpicy": false,
@@ -4569,27 +4576,29 @@ export const SEED_PRODUCTS: MenuItem[] = [
           }
         ]
       }
-    ]
+    ],
+    "badge": "Choose Flavor"
   },
   {
     "id": "prod-beverages-86",
     "name": "Energy Drink",
     "category": "beverages",
-    "subCategory": "Chilled Soft Drinks",
+    "subCategory": "Beverages",
     "subCategoryId": "soft-drinks",
-    "price": 199,
-    "description": "Artisan crafted Energy Drink prepared fresh with quality ingredients and refreshing taste.",
+    "price": 60,
+    "description": "Ice cold energizing canned beverage for instant vitality.",
     "isVeg": true,
     "image": "/images/items/energy-drink.webp",
     "isSpicy": false,
     "isAvailable": true,
-    "customizationGroups": []
+    "customizationGroups": [],
+    "badge": "Boost"
   },
   {
     "id": "prod-savories-87",
     "name": "Fries + Any Soft Drink",
     "category": "savories",
-    "subCategory": "Chef Combos & Meals",
+    "subCategory": "Combos",
     "subCategoryId": "combos",
     "price": 159,
     "description": "Golden crispy fries paired with your choice of chilled soft drink. Available only when you order burger or wrap.",
@@ -4643,7 +4652,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-88",
     "name": "Fries + Any Refreshers",
     "category": "savories",
-    "subCategory": "Chef Combos & Meals",
+    "subCategory": "Combos",
     "subCategoryId": "combos",
     "price": 199,
     "description": "Golden crispy fries paired with any artisanal sparkling refresher. Available only when you order burger or wrap.",
@@ -4658,7 +4667,7 @@ export const SEED_PRODUCTS: MenuItem[] = [
     "id": "prod-savories-89",
     "name": "Fries + Lemonade",
     "category": "savories",
-    "subCategory": "Chef Combos & Meals",
+    "subCategory": "Combos",
     "subCategoryId": "combos",
     "price": 209,
     "description": "Golden crispy fries paired with a chilled zesty lemonade. Available only when you order burger or wrap.",

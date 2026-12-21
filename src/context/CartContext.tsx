@@ -174,12 +174,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {}
   };
 
-  // Calculations (Takeaway adds ₹10 per item and has no GST; Dine-In applies 5% GST)
+  // Calculations (Takeaway adds ₹10 per item; 5% GST applies ONLY to product items, not the ₹10 takeaway fee)
   const totalItemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const baseSubtotal = items.reduce((sum, item) => sum + item.totalPrice, 0);
   const takeawayCharge = isTakeaway ? totalItemCount * TAKEAWAY_FEE_PER_ITEM : 0;
   const subtotal = baseSubtotal + takeawayCharge;
-  const taxAmount = isTakeaway ? 0 : Math.round(subtotal * 0.05 * 100) / 100;
+  const taxAmount = Math.round(baseSubtotal * 0.05 * 100) / 100;
   const totalAmount = Math.round((subtotal + taxAmount) * 100) / 100;
 
   return (
